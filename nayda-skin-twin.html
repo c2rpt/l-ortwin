@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>NAYDA SKIN TWIN — Your skin. Your digital twin. Your future.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef5f7; --bg2:#e3eef2; --card:#ffffff; --card2:#f7fbfc;
+  --ink:#0a2440; --ink2:#47617c; --ink3:#7d94ab;
+  --navy:#071e3d; --navy2:#0b2f5c; --turq:#0bb3ae; --turq-d:#078a87; --turq-soft:#dff6f5;
+  --orange:#ff7a45; --orange-soft:#ffe9df; --amber:#f2a93b; --red:#e4574d; --green:#1d9e75;
+  --line:#dbe7ee; --shadow:0 18px 45px -18px rgba(7,30,61,.22); --shadow-s:0 8px 24px -12px rgba(7,30,61,.18);
+  --r:20px; --sidebar:258px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#061527; --bg2:#081c33; --card:#0b2747; --card2:#0e2f54; --ink:#eef6fb; --ink2:#b7cbdd; --ink3:#8ba6bd;
+    --line:#1c4066; --turq-soft:#0a3a3f; --orange-soft:#3d2417; --shadow:0 18px 45px -18px rgba(0,0,0,.6); --shadow-s:0 8px 24px -12px rgba(0,0,0,.5);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+h1,h2,h3,h4{font-family:"Sora",sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+p{margin:0;line-height:1.6}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;min-height:40px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(11,179,174,.55);outline-offset:2px}
+svg.ic{width:20px;height:20px;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 30px 70px}
+
+/* ---------- Sidebar / shell ---------- */
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:linear-gradient(180deg,var(--navy) 0%,#0a2c57 70%,#083a52 100%);
+  color:#eaf4fb;padding:24px 18px;display:flex;flex-direction:column;gap:18px;z-index:60;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 6px}
+.brand .mark{width:44px;height:44px;flex:none}
+.brand b{font-family:"Sora",sans-serif;font-size:19px;letter-spacing:.14em;display:block}
+.brand span{font-size:10.5px;letter-spacing:.34em;color:#8fd8d5;font-weight:700}
+.persona-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:12px}
+.persona-box small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9fc3dd;font-weight:800;margin-bottom:9px}
+.persona-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:12px;color:#dcebf7;transition:.2s}
+.persona-btn:hover{background:rgba(255,255,255,.09)}
+.persona-btn.on{background:linear-gradient(90deg,rgba(11,179,174,.32),rgba(11,179,174,.12));box-shadow:inset 0 0 0 1px rgba(11,179,174,.55);color:#fff}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:none}
+.av-s{background:linear-gradient(135deg,#0bb3ae,#0b6e8c)} .av-a{background:linear-gradient(135deg,#ff7a45,#d14d7e)}
+.persona-btn b{font-size:13.5px;display:block;line-height:1.2}
+.persona-btn span{font-size:11.5px;color:#a9c6dc}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#c4d9ea;font-weight:700;font-size:14px;text-align:left;transition:.18s;width:100%}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button.on{background:#fff;color:var(--navy);box-shadow:var(--shadow-s)}
+.nav button.on .ic{color:var(--turq-d)}
+.nav .tag{margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:.08em;background:var(--orange);color:#fff;border-radius:99px;padding:2px 7px}
+.side-note{margin-top:auto;background:rgba(11,179,174,.14);border:1px solid rgba(11,179,174,.35);border-radius:14px;padding:12px 13px;font-size:12px;line-height:1.55;color:#cdeef0}
+.side-note b{color:#fff}
+main{margin-left:var(--sidebar)}
+.topbar{display:none}
+.bottomnav{display:none}
+
+/* ---------- Generic ---------- */
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--turq-d)}
+.lead{color:var(--ink2);font-size:16.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:14px;font-weight:800;font-size:15px;transition:.2s;text-decoration:none}
+.btn-p{background:linear-gradient(90deg,var(--turq),#0891b2);color:#fff;box-shadow:0 12px 26px -10px rgba(11,179,174,.65)}
+.btn-p:hover{transform:translateY(-2px)}
+.btn-n{background:var(--navy);color:#fff}
+.btn-o{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-o:hover{box-shadow:inset 0 0 0 1.5px var(--turq)}
+.btn-org{background:linear-gradient(90deg,var(--orange),#f2542d);color:#fff;box-shadow:0 12px 26px -10px rgba(255,122,69,.65)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-s);padding:22px}
+.card h3{font-size:17px}
+.sub{color:var(--ink2);font-size:13.5px;line-height:1.55}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:34px 0 16px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(24px,3vw,32px);margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:99px;background:var(--turq-soft);color:var(--turq-d)}
+.chip.org{background:var(--orange-soft);color:#c24e1e}
+.chip.grey{background:var(--card2);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
+@media (prefers-color-scheme:dark){.chip.org{color:#ffb38f}}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:9px 16px;border-radius:99px;font-weight:800;font-size:13.5px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink2);transition:.18s}
+.pill:hover{color:var(--ink)}
+.pill.on{background:var(--navy);color:#fff;box-shadow:none}
+.bar{height:9px;border-radius:99px;background:var(--bg2);overflow:hidden;position:relative}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--turq),#0891b2);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar.org>i{background:linear-gradient(90deg,var(--amber),var(--orange))}
+.bar.red>i{background:linear-gradient(90deg,var(--orange),var(--red))}
+.kpi .lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);display:flex;justify-content:space-between;align-items:center}
+.kpi .val{font-family:"Sora",sans-serif;font-size:36px;font-weight:800;margin:8px 0 2px}
+.kpi .val small{font-size:15px;color:var(--ink3);font-weight:700}
+.delta{font-size:12px;font-weight:800}.delta.up{color:var(--green)}.delta.down{color:var(--orange)}
+.note{display:flex;gap:11px;background:var(--turq-soft);border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.note.warn{background:var(--orange-soft)}
+.note .ic{color:var(--turq-d);margin-top:1px}.note.warn .ic{color:var(--orange)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+input[type=range]{width:100%;accent-color:var(--turq);height:36px;cursor:pointer}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14.5px;background:var(--card2);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);
+  background:var(--navy);color:#fff;padding:14px 20px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:var(--shadow);z-index:200;transition:.35s;max-width:min(92vw,520px);text-align:center;opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- Hero ---------- */
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(11,179,174,.45),transparent 60%),radial-gradient(600px 400px at -10% 110%,rgba(255,122,69,.28),transparent 55%),linear-gradient(135deg,#071e3d,#0a3263 60%,#07415a);
+  border-radius:28px;color:#fff;padding:clamp(28px,4.5vw,54px);display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(36px,4.6vw,58px);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#2ee6df,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:#c3d9ec;margin:18px 0 26px;max-width:52ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn-o{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:12.5px;font-weight:700;color:#a9c6dc}
+.trust span{display:inline-flex;gap:7px;align-items:center}.trust .ic{width:16px;height:16px;color:#2ee6df}
+.twin-visual{position:relative;aspect-ratio:1;max-width:440px;margin:auto;width:100%}
+.twin-visual svg{width:100%;height:100%}
+.orbit{transform-origin:50% 50%;animation:spin 46s linear infinite}
+.orbit2{transform-origin:50% 50%;animation:spin 30s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float-card{position:absolute;background:rgba(255,255,255,.96);color:var(--navy);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:11.5px;font-weight:700}
+.float-card b{font-family:"Sora",sans-serif;font-size:19px;display:block}
+.float-card small{color:#5b7794;letter-spacing:.06em;text-transform:uppercase;font-size:9.5px}
+.fc1{top:4%;left:-2%}.fc2{bottom:10%;right:-2%}.fc3{bottom:-2%;left:8%}
+.dim-card{position:relative;overflow:hidden}
+.dim-card .num{font-family:"Sora",sans-serif;font-size:13px;font-weight:800;color:var(--turq-d);letter-spacing:.14em}
+.dim-card h3{margin:10px 0 8px;font-size:18px}
+.dim-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--turq-soft);color:var(--turq-d);margin-bottom:14px}
+.dim-card:nth-child(2) .dim-ic{background:#e0eaff;color:#2b5fc7}
+.dim-card:nth-child(3) .dim-ic{background:var(--orange-soft);color:#c24e1e}
+.dim-card:nth-child(4) .dim-ic{background:#efe4ff;color:#7c3aed}
+.loop{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.loop-step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;position:relative}
+.loop-step b{font-size:13.5px;display:block;margin:8px 0 5px;line-height:1.35}
+.loop-step p{font-size:12px;color:var(--ink2);line-height:1.5}
+.loop-step .n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.worker-card .head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.worker-card .avatar{width:52px;height:52px;font-size:17px}
+.ba-row{display:grid;grid-template-columns:118px 1fr 34px;gap:10px;align-items:center;font-size:12.5px;font-weight:700;margin:9px 0}
+.ba-row output{font-family:"Sora",sans-serif;font-weight:800;text-align:right}
+.synth{background:linear-gradient(135deg,var(--navy),#07415a);color:#fff;border-radius:24px;padding:clamp(26px,4vw,44px);text-align:center}
+.synth p{font-family:"Sora",sans-serif;font-size:clamp(19px,2.6vw,27px);font-weight:700;line-height:1.45;max-width:880px;margin:auto}
+.synth p em{font-style:normal;color:#2ee6df}
+.priv-item{display:flex;gap:12px}.priv-item .ic{color:var(--turq-d);margin-top:2px}
+.priv-item b{font-size:14.5px;display:block;margin-bottom:3px}.priv-item p{font-size:13px;color:var(--ink2)}
+
+/* ---------- Page heads / onboarding ---------- */
+.page-head{margin-bottom:22px}
+.page-head h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 10px}
+.progress{height:10px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--orange));border-radius:99px;transition:width .5s}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+.opt{text-align:left;background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:16px;transition:.18s;width:100%}
+.opt:hover{border-color:var(--turq)}
+.opt.on{border-color:var(--turq);background:var(--turq-soft);box-shadow:0 0 0 1px var(--turq)}
+.opt b{font-size:15px;display:block;margin-bottom:4px}
+.opt span{font-size:12.5px;color:var(--ink2);line-height:1.45;display:block}
+.opt .tick{float:right;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:12px}
+.opt.on .tick{background:var(--turq);border-color:var(--turq)}
+.toggle-row{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.toggle-row:last-child{border-bottom:none}
+.switch{width:54px;height:32px;border-radius:99px;background:var(--bg2);position:relative;flex:none;transition:.2s;box-shadow:inset 0 0 0 1.5px var(--line)}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:var(--shadow-s);transition:.2s}
+.switch[aria-pressed="true"]{background:var(--turq)}
+.switch[aria-pressed="true"]::after{left:26px}
+
+/* ---------- Dashboard / twin ---------- */
+.checkin-btns{display:flex;gap:9px;flex-wrap:wrap}
+.feel{padding:11px 17px;border-radius:99px;font-weight:800;font-size:13.5px;background:var(--card2);box-shadow:inset 0 0 0 1.5px var(--line);transition:.18s}
+.feel:hover{box-shadow:inset 0 0 0 1.5px var(--turq)}
+.feel.on{background:var(--navy);color:#fff;box-shadow:none}
+.chart-box{width:100%}
+.chart-box svg{width:100%;height:auto;display:block}
+.insight{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}
+.insight:last-child{border-bottom:none;padding-bottom:2px}
+.insight .dot{width:38px;height:38px;border-radius:12px;background:var(--turq-soft);color:var(--turq-d);display:grid;place-items:center;flex:none}
+.insight b{font-size:14.5px;display:block;margin-bottom:3px}
+.insight p{font-size:13px;color:var(--ink2)}
+.sens-row{margin:16px 0}
+.sens-row .top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:7px;gap:10px}
+.sens-row .top span{color:var(--ink3);font-weight:600;font-size:12px}
+.ci{position:relative;height:9px;background:var(--bg2);border-radius:99px}
+.ci .range{position:absolute;top:0;height:100%;border-radius:99px;background:rgba(11,179,174,.28)}
+.ci .point{position:absolute;top:50%;width:17px;height:17px;border-radius:50%;background:var(--turq);border:3px solid var(--card);transform:translate(-50%,-50%);box-shadow:var(--shadow-s)}
+.ci.hot .range{background:rgba(255,122,69,.3)} .ci.hot .point{background:var(--orange)}
+.heat{display:grid;grid-template-columns:44px repeat(6,1fr);gap:5px;font-size:11px;font-weight:700;color:var(--ink3);align-items:center}
+.heat .cell{height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:11px}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 20px}
+.tl-item::before{content:"";position:absolute;left:-24px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--turq);border:3px solid var(--card);box-shadow:0 0 0 2px var(--turq)}
+.tl-item.org::before{background:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+.tl-item small{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.tl-item b{display:block;font-size:14.5px;margin:3px 0}
+.tl-item p{font-size:13px;color:var(--ink2)}
+.ring-wrap{display:flex;align-items:center;gap:20px}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-family:"Sora",sans-serif;font-size:32px}
+.ring .c span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:800}
+
+/* ---------- Simulation ---------- */
+.scen{cursor:pointer;text-align:left;width:100%;transition:.2s}
+.scen:hover{transform:translateY(-3px)}
+.scen.on{box-shadow:0 0 0 2px var(--turq),var(--shadow-s)}
+.scen .letter{width:34px;height:34px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;margin-bottom:12px}
+.scen.on .letter{background:var(--turq)}
+.scen h3{font-size:16px;margin-bottom:6px}
+.slider-row{margin:18px 0}
+.slider-row .top{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:2px}
+.slider-row output{font-family:"Sora",sans-serif;font-weight:800;color:var(--turq-d)}
+.slider-row small{color:var(--ink3);font-size:12px}
+.gauge{height:16px;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--amber) 55%,var(--red));position:relative;margin:14px 0 8px}
+.gauge .needle{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--navy);transform:translate(-50%,-50%);transition:left .5s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-s)}
+.cmp-row{display:grid;grid-template-columns:1.4fr repeat(3,.8fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.cmp-row:last-child{border-bottom:none}
+.cmp-row.head{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.cmp-row b{font-family:"Sora"}
+
+/* ---------- Station ---------- */
+.station{background:linear-gradient(160deg,#0a2c57,#071e3d 60%,#06303f);color:#fff;border-radius:26px;padding:clamp(22px,3.5vw,38px);box-shadow:var(--shadow)}
+.nfc-pad{width:190px;height:190px;margin:8px auto;border-radius:50%;display:grid;place-content:center;text-align:center;gap:6px;color:#fff;position:relative;
+  background:radial-gradient(circle at 50% 40%,rgba(46,230,223,.35),rgba(11,179,174,.12) 60%,transparent 72%);border:2px dashed rgba(46,230,223,.6);transition:.25s}
+.nfc-pad:hover{transform:scale(1.03)}
+.nfc-pad .ic{width:52px;height:52px;margin:auto;color:#2ee6df}
+.nfc-pad b{font-family:"Sora",sans-serif;font-size:15px}.nfc-pad span{font-size:11.5px;color:#a9c6dc}
+.nfc-pad.scanning{animation:pulse 1s ease infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,230,223,.45)}50%{box-shadow:0 0 0 26px rgba(46,230,223,0)}}
+.log-item{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.log-item:last-child{border-bottom:none}
+.log-item time{font-family:"Sora",sans-serif;font-weight:700;color:var(--ink3);font-size:12.5px;flex:none;width:52px}
+.log-item .ic{color:var(--turq-d)}
+.act-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:16px;background:var(--card2);border:1.5px solid var(--line);font-weight:800;font-size:13px;transition:.18s;width:100%}
+.act-btn:hover{border-color:var(--turq);transform:translateY(-2px)}
+.act-btn .ic{color:var(--turq-d);width:24px;height:24px}
+
+/* ---------- Derm / products ---------- */
+.photo-tile{border-radius:16px;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:12px;color:#fff;font-size:12px;font-weight:800;position:relative;overflow:hidden}
+.photo-tile span{background:rgba(7,30,61,.72);padding:5px 10px;border-radius:8px;backdrop-filter:blur(4px)}
+.pt1{background:linear-gradient(140deg,#c98a5e,#a96a42 55%,#8a5230)}
+.pt2{background:linear-gradient(140deg,#dca273,#bd7c4e 55%,#9c5f36)}
+.pt3{background:linear-gradient(140deg,#e8b98c,#cf925f 55%,#ab7443)}
+.appt{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.appt:last-child{border-bottom:none}
+.prod{position:relative;display:flex;flex-direction:column}
+.prod .brandline{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.prod .brandname{font-family:"Sora",sans-serif;font-weight:800;letter-spacing:.06em;font-size:15px}
+.bottle{height:150px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px;position:relative;overflow:hidden}
+.bottle svg{height:118px}
+.b-cerave{background:linear-gradient(150deg,#e8f2fb,#cfe4f6)} .b-lrp{background:linear-gradient(150deg,#eaf6ff,#d3ecff)} .b-vichy{background:linear-gradient(150deg,#e6f7f4,#c9eee8)} .b-none{background:linear-gradient(150deg,var(--card2),var(--bg2))}
+.spec{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.spec span{color:var(--ink3);font-weight:700}.spec b{text-align:right}
+.prod .price{font-family:"Sora",sans-serif;font-size:24px;font-weight:800;margin:14px 0 2px}
+.prod .price small{font-size:12px;color:var(--ink3);font-weight:700}
+.prod .btn{margin-top:16px;width:100%}
+.prod.selected{box-shadow:0 0 0 2px var(--turq),var(--shadow-s)}
+footer{margin-top:44px;color:var(--ink3);font-size:12.5px;line-height:1.65;border-top:1px solid var(--line);padding-top:20px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){.g4{grid-template-columns:repeat(2,1fr)}.loop{grid-template-columns:repeat(3,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .sidebar{display:none;width:min(300px,86vw);box-shadow:var(--shadow)}
+  .sidebar.open{display:flex}
+  main{margin-left:0}
+  .wrap{padding:16px 16px 110px}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;padding:12px 16px}
+  .topbar .mark{width:34px;height:34px}
+  .topbar b{font-family:"Sora",sans-serif;letter-spacing:.12em;font-size:15px}
+  .topbar span{font-size:9px;letter-spacing:.3em;color:#8fd8d5;font-weight:800;display:block}
+  .topbar .menu{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.1)}
+  .scrim{position:fixed;inset:0;background:rgba(4,18,36,.55);z-index:55;display:none}
+  .scrim.on{display:block}
+  .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:58;background:var(--card);border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottomnav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--ink3);padding:7px 2px;border-radius:12px;min-height:52px}
+  .bottomnav button.on{color:var(--turq-d);background:var(--turq-soft)}
+  .hero{grid-template-columns:1fr;padding:28px 22px}
+  .twin-visual{max-width:330px}
+  .g2,.g3{grid-template-columns:1fr}
+  .loop{grid-template-columns:repeat(2,1fr)}
+  .cmp-row{grid-template-columns:1.2fr repeat(3,.8fr);font-size:12.5px;gap:8px}
+  .ba-row{grid-template-columns:96px 1fr 30px}
+  .ring-wrap{flex-direction:column;text-align:center}
+  .card{padding:18px}
+}
+@media (max-width:900px){#dashMain,#twinTop,#simMain,#stationGrid,#dermGrid{grid-template-columns:1fr!important}}
+@media (max-width:480px){.g4{grid-template-columns:1fr 1fr}.kpi .val{font-size:29px}.loop{grid-template-columns:1fr 1fr}.fc1{left:0}.fc2{right:0}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+<symbol id="i-twin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></symbol>
+<symbol id="i-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/></symbol>
+<symbol id="i-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v6a4 4 0 0 0 8 0V3"/><path d="M9 13v3a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2.2"/><path d="M5 3H4M14 3h-1"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 13H6.2L5 8Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5C12 3.5 6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M2 12.5h15a3 3 0 1 1-3 3M3 17h7"/></symbol>
+<symbol id="i-glove" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21v-8.5M8 12.5V6a1.8 1.8 0 0 1 3.6 0V5a1.8 1.8 0 0 1 3.6 0v1a1.8 1.8 0 0 1 3.6 0v6.5c0 5-3 8.5-7.3 8.5H8Z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8L19 16.5Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-temp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0V4Z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/></symbol>
+</svg>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="24" r="14" fill="none" stroke="#2ee6df" stroke-width="3.5"/><circle cx="30" cy="24" r="14" fill="none" stroke="#ff7a45" stroke-width="3.5" opacity=".9"/><circle cx="24.5" cy="24" r="3.4" fill="#fff"/></svg>
+    <div><b>NAYDA</b><span>SKIN TWIN</span></div>
+  </div>
+  <div class="persona-box">
+    <small>Demo profile — switch worker</small>
+    <button class="persona-btn on" data-persona="salma"><span class="avatar av-s">SB</span><span><b>Salma Benali</b><span>ICU nurse · phototype IV</span></span></button>
+    <button class="persona-btn" data-persona="amine"><span class="avatar av-a">AE</span><span><b>Amine El Fassi</b><span>Lab technician · phototype II</span></span></button>
+  </div>
+  <nav class="nav" id="mainNav">
+    <button data-view="home" class="on"><svg class="ic"><use href="#i-home"/></svg>Welcome</button>
+    <button data-view="profile"><svg class="ic"><use href="#i-user"/></svg>Skin Profile</button>
+    <button data-view="dashboard"><svg class="ic"><use href="#i-grid"/></svg>Dashboard</button>
+    <button data-view="twin"><svg class="ic"><use href="#i-twin"/></svg>AI Skin Twin<span class="tag">CORE</span></button>
+    <button data-view="simulation"><svg class="ic"><use href="#i-chart"/></svg>Simulation<span class="tag">CORE</span></button>
+    <button data-view="station"><svg class="ic"><use href="#i-nfc"/></svg>NFC Station</button>
+    <button data-view="derm"><svg class="ic"><use href="#i-steth"/></svg>Dermatologist</button>
+    <button data-view="products"><svg class="ic"><use href="#i-bag"/></svg>Recommendations</button>
+  </nav>
+  <div class="side-note"><b>Not a diagnostic tool.</b> NAYDA estimates patterns to support prevention. Only a dermatologist can diagnose or prescribe.</div>
+</aside>
+
+<main>
+<header class="topbar">
+  <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="24" r="14" fill="none" stroke="#2ee6df" stroke-width="3.5"/><circle cx="30" cy="24" r="14" fill="none" stroke="#ff7a45" stroke-width="3.5" opacity=".9"/><circle cx="24.5" cy="24" r="3.4" fill="#fff"/></svg>
+  <div><b>NAYDA</b><span>SKIN TWIN</span></div>
+  <button class="menu" id="menuBtn" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+</header>
+
+<div class="wrap">
+
+<!-- ================= HOME ================= -->
+<section class="view on" id="view-home">
+  <div class="hero">
+    <div>
+      <p class="eyebrow" style="color:#2ee6df">AI-powered skin health · L'Oréal Dermatological Beauty concept</p>
+      <h1 style="margin-top:14px">Your skin.<br>Your <em>digital twin</em>.<br>Your future.</h1>
+      <p class="lead">NAYDA SKIN TWIN builds a living digital model of your skin — learning from daily exposures, environment and your own feedback — so prevention becomes personal, continuous and measurable. Not a one-time assessment. An evolving understanding.</p>
+      <div class="hero-cta">
+        <button class="btn btn-p" data-go="profile">Get Started <svg class="ic"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn-o" data-go="dashboard">Explore the Demo</button>
+      </div>
+      <div class="trust">
+        <span><svg class="ic"><use href="#i-shield"/></svg>No medical diagnosis</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>No facial recognition</span>
+        <span><svg class="ic"><use href="#i-lock"/></svg>You control your data</span>
+      </div>
+    </div>
+    <div class="twin-visual" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="core" cx="50%" cy="45%"><stop offset="0%" stop-color="#2ee6df"/><stop offset="55%" stop-color="#0bb3ae"/><stop offset="100%" stop-color="#0b6e8c"/></radialGradient>
+          <linearGradient id="ring1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6df"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="178" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="138" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5" stroke-dasharray="3 7"/>
+        <circle cx="200" cy="200" r="98" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
+        <g class="orbit">
+          <circle cx="200" cy="200" r="178" fill="none" stroke="url(#ring1)" stroke-width="3" stroke-dasharray="180 940" stroke-linecap="round"/>
+          <circle cx="378" cy="200" r="9" fill="#ff7a45"/><circle cx="200" cy="22" r="6" fill="#2ee6df"/>
+          <circle cx="74" cy="326" r="7" fill="#7dd3fc"/>
+        </g>
+        <g class="orbit2">
+          <circle cx="200" cy="200" r="138" fill="none" stroke="#ff7a45" stroke-width="2.5" stroke-dasharray="90 780" stroke-linecap="round" opacity=".85"/>
+          <circle cx="200" cy="62" r="7" fill="#fff"/><circle cx="320" cy="268" r="6" fill="#2ee6df"/>
+        </g>
+        <circle cx="200" cy="200" r="62" fill="url(#core)"/>
+        <circle cx="200" cy="200" r="62" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+        <path d="M158 208c14-22 28 12 42-6s28 8 42-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="200" cy="200" r="4.5" fill="#fff"/>
+        <text x="200" y="240" text-anchor="middle" fill="rgba(255,255,255,.85)" font-family="Sora" font-size="11" font-weight="700" letter-spacing="3">SKIN TWIN</text>
+      </svg>
+      <div class="float-card fc1"><small>Barrier baseline</small><b data-bind="barrier">58 / 100</b></div>
+      <div class="float-card fc2"><small>Twin confidence</small><b data-bind="confidence">82%</b></div>
+      <div class="float-card fc3"><small>Exposure today</small><b data-bind="burdenToday">High · 76</b></div>
+    </div>
+  </div>
+
+  <div class="sec-head"><div><p class="eyebrow">The innovation</p><h2>One twin, four dimensions</h2></div>
+  <button class="btn btn-o" data-go="twin">Open the AI Skin Twin <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+  <div class="grid g4">
+    <article class="card dim-card"><div class="dim-ic"><svg class="ic"><use href="#i-user"/></svg></div><span class="num">01</span><h3>Skin Identity</h3><p class="sub">Skin type, phototype I–VI, sensitivity, history and routine — the starting point of your personal baseline.</p></article>
+    <article class="card dim-card"><div class="dim-ic"><svg class="ic"><use href="#i-nfc"/></svg></div><span class="num">02</span><h3>Exposure Intelligence</h3><p class="sub">Washing, disinfection, glove use and environment, timestamped at the NFC station — no smartphone required.</p></article>
+    <article class="card dim-card"><div class="dim-ic"><svg class="ic"><use href="#i-spark"/></svg></div><span class="num">03</span><h3>Skin Response Learning</h3><p class="sub">Your daily feedback — tightness, redness, discomfort, or no reaction — teaches the twin how <em>your</em> skin responds, and with what delay.</p></article>
+    <article class="card dim-card"><div class="dim-ic"><svg class="ic"><use href="#i-chart"/></svg></div><span class="num">04</span><h3>Predictive Simulation</h3><p class="sub">Compare tomorrow's scenarios before living them: change one factor, see the estimated burden, with honest uncertainty.</p></article>
+  </div>
+
+  <div class="sec-head"><div><p class="eyebrow">How the twin learns</p><h2>A learning loop, not a snapshot</h2></div></div>
+  <div class="loop">
+    <div class="loop-step"><span class="n">1</span><b>Initial profile</b><p>Skin identity, routine, work environment.</p></div>
+    <div class="loop-step"><span class="n">2</span><b>Baseline observation</b><p>A personal observation period before any estimate.</p></div>
+    <div class="loop-step"><span class="n">3</span><b>Daily exposures</b><p>Actions, products, environment, optional photos.</p></div>
+    <div class="loop-step"><span class="n">4</span><b>Your feedback</b><p>Tightness, redness, discomfort — or no reaction. Calm days count too.</p></div>
+    <div class="loop-step"><span class="n">5</span><b>Pattern &amp; delay</b><p>The model compares exposures with reactions over time.</p></div>
+    <div class="loop-step"><span class="n">6</span><b>Updated twin</b><p>Sensitivities and confidence evolve with data quality.</p></div>
+  </div>
+  <p class="sub" style="margin-top:14px">Early on, the twin relies on validated scientific rules. Personalisation grows only as your data quantity and quality grow — and every estimate carries a confidence level.</p>
+
+  <div class="sec-head"><div><p class="eyebrow">Demonstration scenario</p><h2>Two workers, two different skins</h2></div>
+  <button class="btn btn-org" data-go="simulation">Run the simulation <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+  <div class="grid g2">
+    <article class="card worker-card">
+      <div class="head"><span class="avatar av-s">SB</span><div><h3>Salma Benali, 34 — ICU nurse</h3><p class="sub">Phototype IV · dry, sensitive skin · 25+ handwashes per shift in dry, air-conditioned wards.</p></div></div>
+      <p class="sub" style="margin-bottom:8px"><b style="color:var(--ink)">What her twin learned:</b> washing frequency and dry air drive her tightness, with a reaction delay of about one day. Gloves bother her far less.</p>
+      <div class="ba-row"><span>Usual day</span><div class="bar red"><i style="width:84%"></i></div><output>84</output></div>
+      <div class="ba-row"><span>+ Care breaks</span><div class="bar org"><i style="width:62%"></i></div><output>62</output></div>
+      <div class="ba-row"><span>+ Adjusted routine</span><div class="bar"><i style="width:47%"></i></div><output>47</output></div>
+      <p class="sub" style="margin-top:8px">Estimated exposure burden: <b>high → moderate → lower</b>. Illustrative simulation, not medical proof.</p>
+      <button class="btn btn-o" style="margin-top:14px" data-demo-persona="salma">Explore Salma's twin</button>
+    </article>
+    <article class="card worker-card">
+      <div class="head"><span class="avatar av-a">AE</span><div><h3>Amine El Fassi, 29 — lab technician</h3><p class="sub">Phototype II · combination skin · long glove occlusion, solvents, high UV on his commute.</p></div></div>
+      <p class="sub" style="margin-bottom:8px"><b style="color:var(--ink)">What his twin learned:</b> glove occlusion time and certain products drive his discomfort the same evening. Washing frequency matters much less.</p>
+      <div class="ba-row"><span>Usual day</span><div class="bar red"><i style="width:76%"></i></div><output>76</output></div>
+      <div class="ba-row"><span>+ Care breaks</span><div class="bar org"><i style="width:64%"></i></div><output>64</output></div>
+      <div class="ba-row"><span>+ Alternation</span><div class="bar"><i style="width:50%"></i></div><output>50</output></div>
+      <p class="sub" style="margin-top:8px">Same workplace logic, different learned pattern — so a different best scenario. That is the point of a twin.</p>
+      <button class="btn btn-o" style="margin-top:14px" data-demo-persona="amine">Explore Amine's twin</button>
+    </article>
+  </div>
+
+  <div class="sec-head"><div><p class="eyebrow">Privacy &amp; responsible AI</p><h2>Trust is the product</h2></div></div>
+  <div class="grid g3">
+    <div class="card priv-item"><svg class="ic"><use href="#i-lock"/></svg><div><b>Your data, your control</b><p>Explicit consent, export and deletion at any time. You choose exactly what your dermatologist sees.</p></div></div>
+    <div class="card priv-item"><svg class="ic"><use href="#i-shield"/></svg><div><b>Employers see aggregates only</b><p>Anonymised group statistics above strict thresholds — never photos, never named health data. Participation is voluntary; refusing has no professional consequence.</p></div></div>
+    <div class="card priv-item"><svg class="ic"><use href="#i-user"/></svg><div><b>Inclusive by design</b><p>No mandatory facial recognition, no colour reading. Validation includes subgroup analysis across phototypes I–VI, silent-mode testing and uncertainty calibration — a feature that misses its thresholds does not launch.</p></div></div>
+    <div class="card priv-item"><svg class="ic"><use href="#i-steth"/></svg><div><b>No diagnosis, no prescription</b><p>NAYDA supports prevention and follow-up. Diagnosis and treatment remain exclusively with dermatologists.</p></div></div>
+    <div class="card priv-item"><svg class="ic"><use href="#i-bag"/></svg><div><b>Honest commerce</b><p>Commercial recommendations are labelled, alternatives are shown, and “buy nothing” is always an option. L'Oréal never accesses individual records.</p></div></div>
+    <div class="card priv-item"><svg class="ic"><use href="#i-check"/></svg><div><b>B2B2C, free for workers</b><p>Employers fund stations and subscription; workers use NAYDA free and keep control of their data. Consultations are billed separately.</p></div></div>
+  </div>
+
+  <div class="synth" style="margin-top:34px">
+    <p>NAYDA SKIN TWIN turns daily data and individual reactions into an <em>evolving understanding of the skin</em> — to better prevent, better follow, and better talk with the dermatologist.</p>
+    <div style="margin-top:24px"><button class="btn btn-p" data-go="profile">Create my Skin Twin <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+  </div>
+</section>
+
+<!-- ================= PROFILE ================= -->
+<section class="view" id="view-profile">
+  <div class="page-head"><p class="eyebrow">Step 1 · Skin Identity</p><h2>Your Personal Skin Profile</h2>
+  <p class="lead" style="max-width:64ch">Seven short questions seed your twin's baseline. Nothing here is a diagnosis — it is the starting point the model will refine with your daily feedback.</p></div>
+  <div class="card" style="max-width:860px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <b id="obStepLabel">Question 1 of 7</b><span class="chip" id="obPct">14%</span>
+    </div>
+    <div class="progress"><i id="obBar" style="width:14%"></i></div>
+    <div id="obBody" style="margin-top:8px"></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn btn-o" id="obBack">Back</button>
+      <button class="btn btn-p" id="obNext">Continue <svg class="ic"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+  <div class="note" style="max-width:860px;margin-top:18px"><svg class="ic"><use href="#i-lock"/></svg><p><b>Demo mode:</b> answers stay in this tab only and are never sent anywhere. In the real product, explicit consent comes before any data collection, and you can export or delete everything at any time.</p></div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="view" id="view-dashboard">
+  <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap">
+    <div><p class="eyebrow">Personal dashboard · demo data</p><h2 id="dashTitle">Good evening, Salma</h2>
+    <p class="lead" id="dashSub">ICU nurse · day 64 of your twin · baseline established</p></div>
+    <span class="chip" id="dashSync"><svg class="ic" style="width:15px;height:15px"><use href="#i-check"/></svg> Station synced 12 min ago</span>
+  </div>
+
+  <div class="grid g4">
+    <div class="card kpi"><div class="lab">Barrier index <span class="delta up" id="kBarrierDelta">▲ 4 this week</span></div><div class="val"><span data-bind="barrierNum">58</span><small> / 100</small></div><div class="bar"><i id="kBarrierBar" style="width:58%"></i></div><p class="sub" style="margin-top:8px">Estimated, ±6 · vs your baseline</p></div>
+    <div class="card kpi"><div class="lab">Hydration estimate</div><div class="val"><span data-bind="hydration">42</span><small> / 100</small></div><div class="bar org"><i id="kHydBar" style="width:42%"></i></div><p class="sub" style="margin-top:8px" id="kHydNote">Below your usual range after dry-air shifts</p></div>
+    <div class="card kpi"><div class="lab">Exposure burden today</div><div class="val"><span data-bind="burdenNum">76</span><small> / 100</small></div><div class="bar red"><i id="kBurdenBar" style="width:76%"></i></div><p class="sub" style="margin-top:8px" id="kBurdenNote">26 washes · 3.5 h gloves · 31% humidity</p></div>
+    <div class="card kpi"><div class="lab">Twin confidence</div><div class="val"><span data-bind="confidenceNum">82</span><small>%</small></div><div class="bar"><i id="kConfBar" style="width:82%"></i></div><p class="sub" style="margin-top:8px"><span data-bind="days">64</span> days of feedback · still learning</p></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1.65fr 1fr;margin-top:18px" id="dashMain">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
+        <div><h3>Historical trend — barrier vs burden</h3><p class="sub">When burden stays high for 2–3 days, your barrier estimate dips with a delay.</p></div>
+        <div class="pill-row" id="rangePills">
+          <button class="pill" data-days="7">7 days</button>
+          <button class="pill on" data-days="14">14 days</button>
+          <button class="pill" data-days="28">28 days</button>
+        </div>
+      </div>
+      <div class="chart-box" id="trendChart" style="margin-top:14px"></div>
+      <div class="legend"><span><i style="background:#0bb3ae"></i>Barrier index (est.)</span><span><i style="background:#ff7a45"></i>Exposure burden</span><span><i style="background:rgba(11,179,174,.25)"></i>Uncertainty band</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Today's skin check-in</h3>
+      <p class="sub" style="margin:6px 0 14px">Thirty seconds. “No reaction” days teach the twin just as much as difficult days.</p>
+      <div class="checkin-btns" id="feelBtns">
+        <button class="feel" data-feel="No reaction">No reaction</button>
+        <button class="feel" data-feel="Tightness">Tightness</button>
+        <button class="feel" data-feel="Redness">Redness</button>
+        <button class="feel" data-feel="Discomfort">Discomfort</button>
+        <button class="feel" data-feel="Dry patches">Dry patches</button>
+      </div>
+      <div class="slider-row"><div class="top"><label for="feelIntensity">Intensity</label><output id="feelIntensityOut">3 / 10</output></div>
+      <input type="range" id="feelIntensity" min="0" max="10" value="3"></div>
+      <button class="btn btn-p" id="saveCheckin" style="width:100%">Save check-in &amp; teach my twin</button>
+      <p class="sub" id="checkinMsg" style="margin-top:12px"></p>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Exposure history — last 7 days</h3>
+      <p class="sub" style="margin:6px 0 12px">Tap a day to see what the station recorded.</p>
+      <div class="chart-box" id="exposureChart"></div>
+      <div class="legend"><span><i style="background:#0b2f5c"></i>Handwashes</span><span><i style="background:#0bb3ae"></i>Glove hours ×4</span><span><i style="background:#ff7a45"></i>Barrier-care breaks ×6</span></div>
+      <div class="note" style="margin-top:14px"><svg class="ic"><use href="#i-clock"/></svg><p id="exposureDetail">Select a day above.</p></div>
+    </div>
+    <div class="card">
+      <h3>Personalised insights</h3>
+      <div id="insightList" style="margin-top:6px"></div>
+      <button class="btn btn-o" data-go="simulation" style="margin-top:16px">Test tomorrow's scenario <svg class="ic"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+
+  <div class="sec-head"><div><p class="eyebrow">Environmental factors</p><h2 style="font-size:24px">Around you today</h2></div></div>
+  <div class="grid g4" id="envGrid"></div>
+</section>
+
+<!-- ================= TWIN ================= -->
+<section class="view" id="view-twin">
+  <div class="page-head"><p class="eyebrow">Skin Response Learning · the core engine</p><h2>Your AI Skin Twin</h2>
+  <p class="lead" style="max-width:70ch">Not an avatar of your face — a dynamic data model of how <em>your</em> skin behaves. It starts from validated scientific rules, then personalises as your feedback accumulates.</p></div>
+
+  <div class="grid" style="grid-template-columns:1fr 1.4fr" id="twinTop">
+    <div class="card">
+      <h3>Model confidence</h3>
+      <p class="sub" style="margin:6px 0 18px">Confidence grows with data quantity <em>and</em> quality — consistent check-ins matter more than raw volume.</p>
+      <div class="ring-wrap">
+        <div class="ring">
+          <svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="var(--bg2)" stroke-width="12"/><circle id="confRing" cx="66" cy="66" r="56" fill="none" stroke="#0bb3ae" stroke-width="12" stroke-linecap="round" stroke-dasharray="351.8" stroke-dashoffset="63"/></svg>
+          <div class="c"><b><span data-bind="confidenceNum">82</span>%</b><span>confidence</span></div>
+        </div>
+        <div style="flex:1;min-width:180px">
+          <div class="spec"><span>Days of feedback</span><b data-bind="days">64</b></div>
+          <div class="spec"><span>Check-in consistency</span><b data-bind="consistency">87%</b></div>
+          <div class="spec"><span>Personalisation</span><b data-bind="personalisation">High</b></div>
+          <div class="spec"><span>Typical estimate error</span><b data-bind="errorBand">±6 pts</b></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-p" id="learnBtn">Simulate 7 more days of feedback</button>
+        <button class="btn btn-o" id="learnReset">Reset demo</button>
+      </div>
+      <p class="sub" id="learnMsg" style="margin-top:12px">Watch the sensitivities and confidence update as new feedback arrives.</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+        <div><h3>Estimated sensitivity by factor</h3><p class="sub">Point estimate with uncertainty range. Wider bar = the twin is less sure.</p></div>
+        <span class="chip org">Estimates, not measurements</span>
+      </div>
+      <div id="sensList" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>Exposure pattern — typical week</h3>
+      <p class="sub" style="margin:6px 0 14px">Burden intensity by day and shift phase, learned from station timestamps.</p>
+      <div class="heat" id="heatGrid"></div>
+      <div class="legend" style="margin-top:12px"><span><i style="background:#bfe9e7"></i>Low</span><span><i style="background:#f2a93b"></i>Moderate</span><span><i style="background:#e4574d"></i>High</span></div>
+    </div>
+    <div class="card">
+      <h3>Historical reactions the twin learned from</h3>
+      <div class="timeline" id="reactionTimeline" style="margin-top:16px"></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>How learning works</h3>
+      <div style="margin-top:12px;display:grid;gap:13px">
+        <p class="sub"><b style="color:var(--ink)">1 · Baseline first.</b> An initial observation period establishes your personal normal before any estimate is shown.</p>
+        <p class="sub"><b style="color:var(--ink)">2 · Exposures + feedback.</b> Station timestamps, products and environment are paired with your daily feedback — including “no reaction”.</p>
+        <p class="sub"><b style="color:var(--ink)">3 · Delay matters.</b> The model tests whether reactions follow exposures immediately or 24–48 h later, per person.</p>
+        <p class="sub"><b style="color:var(--ink)">4 · Honest uncertainty.</b> Every sensitivity carries a range. Silent-mode validation and uncertainty calibration gate every release.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>What your twin will never do</h3>
+      <div style="margin-top:12px;display:grid;gap:13px">
+        <p class="sub"><b style="color:var(--ink)">Diagnose.</b> No condition names, no probability of disease — pattern estimates for prevention only.</p>
+        <p class="sub"><b style="color:var(--ink)">Prescribe.</b> Product suggestions are dermocosmetic care, clearly labelled; treatment is your dermatologist's call.</p>
+        <p class="sub"><b style="color:var(--ink)">Report you to your employer.</b> Only anonymised aggregates above group thresholds ever leave your account.</p>
+        <p class="sub"><b style="color:var(--ink)">Recognise your face.</b> Photos are optional, never mandatory, and never used for facial recognition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIMULATION ================= -->
+<section class="view" id="view-simulation">
+  <div class="page-head"><p class="eyebrow">Predictive Simulation · change one factor at a time</p><h2>What if tomorrow looked different?</h2>
+  <p class="lead" style="max-width:70ch" id="simIntro">For Salma, a nurse with frequent handwashing and glove use in a dry ward. Compare three protocol-compliant scenarios — hygiene is never the variable we remove.</p></div>
+
+  <div class="grid g3" id="scenCards">
+    <button class="card scen on" data-scen="A"><span class="letter">A</span><h3>Normal working day</h3><p class="sub">Usual shift: frequent washing + gloves, dry environment, care only at home in the evening.</p><p style="margin-top:12px"><span class="chip org" data-scen-chip="A">Burden —</span></p></button>
+    <button class="card scen" data-scen="B"><span class="letter">B</span><h3>+ Barrier-care breaks</h3><p class="sub">Same working day, with appropriate barrier care during scheduled breaks.</p><p style="margin-top:12px"><span class="chip" data-scen-chip="B">Burden —</span></p></button>
+    <button class="card scen" data-scen="C"><span class="letter">C</span><h3>+ Adjusted care routine</h3><p class="sub">Care breaks plus an adjusted routine and protocol-compliant alternation — hygiene protocols fully maintained.</p><p style="margin-top:12px"><span class="chip" data-scen-chip="C">Burden —</span></p></button>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1fr 1.5fr;margin-top:18px" id="simMain">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Scenario controls</h3><span class="chip grey" id="simMode">Scenario A</span></div>
+      <div class="slider-row"><div class="top"><label for="sWash">Handwashes / disinfections</label><output id="oWash">26</output></div>
+        <input type="range" id="sWash" min="0" max="40" value="26"><small>Per shift, as required by hygiene protocol</small></div>
+      <div class="slider-row"><div class="top"><label for="sGlove">Glove occlusion</label><output id="oGlove">3.5 h</output></div>
+        <input type="range" id="sGlove" min="0" max="12" step="0.5" value="3.5"><small>Total hours in gloves per shift</small></div>
+      <div class="slider-row"><div class="top"><label for="sCare">Barrier-care breaks</label><output id="oCare">0</output></div>
+        <input type="range" id="sCare" min="0" max="6" value="0"><small>Short care moments during breaks</small></div>
+      <div class="slider-row"><div class="top"><label for="sHum">Ambient humidity</label><output id="oHum">31%</output></div>
+        <input type="range" id="sHum" min="15" max="80" value="31"><small>Ward / workplace air</small></div>
+      <div class="toggle-row"><div><b style="font-size:14.5px">Adjusted evening routine</b><p class="sub">Barrier-focused care matched to your profile</p></div>
+        <button class="switch" id="tRoutine" aria-pressed="false" aria-label="Toggle adjusted evening routine"></button></div>
+      <div class="toggle-row"><div><b style="font-size:14.5px">Protocol-compliant alternation</b><p class="sub">Alternate tasks to shorten continuous glove stretches</p></div>
+        <button class="switch" id="tAlt" aria-pressed="false" aria-label="Toggle protocol-compliant alternation"></button></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
+        <div><h3>Estimated exposure burden</h3><p class="sub">Illustrative estimate from <span data-bind="firstName">Salma</span>'s learned sensitivities.</p></div>
+        <span class="chip org">Not a medical prediction</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:14px">
+        <span style="font-family:"Sora",sans-serif;font-size:54px;font-weight:800;line-height:1" id="simScore">84</span>
+        <span class="sub">/ 100 · <b id="simLabel" style="color:var(--red)">High</b> · uncertainty <b id="simUnc">±8</b></span>
+      </div>
+      <div class="gauge"><span class="needle" id="simNeedle" style="left:84%"></span></div>
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--ink3)"><span>LOWER</span><span>MODERATE</span><span>HIGH</span></div>
+      <h3 style="margin-top:22px;font-size:15px">Potential skin-response trend across the shift</h3>
+      <div class="chart-box" id="simChart" style="margin-top:8px"></div>
+      <div class="legend"><span><i style="background:#ff7a45"></i>Scenario A</span><span><i style="background:#f2a93b"></i>Scenario B</span><span><i style="background:#0bb3ae"></i>Scenario C</span><span><i style="background:#0b2f5c"></i>Your current settings</span></div>
+      <div class="note warn" style="margin-top:16px"><svg class="ic"><use href="#i-shield"/></svg><p>These are <b>illustrative estimates</b> to compare scenarios — not medical predictions and not proof of effect. Real responses vary; your twin updates from your actual feedback.</p></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Before / after — scenario comparison for <span data-bind="firstName">Salma</span></h3>
+    <div style="margin-top:8px">
+      <div class="cmp-row head"><span>Measure (estimated)</span><span>A · Usual</span><span>B · + Breaks</span><span>C · + Routine</span></div>
+      <div class="cmp-row"><span>Exposure burden</span><b id="cmpA">—</b><b id="cmpB">—</b><b id="cmpC">—</b></div>
+      <div class="cmp-row"><span>End-of-shift tightness risk</span><span id="cmpTA">—</span><span id="cmpTB">—</span><span id="cmpTC">—</span></div>
+      <div class="cmp-row"><span>Next-morning recovery</span><span id="cmpRA">—</span><span id="cmpRB">—</span><span id="cmpRC">—</span></div>
+      <div class="cmp-row"><span>Estimate confidence</span><span id="cmpConf" style="grid-column:2/5">—</span></div>
+    </div>
+    <p class="sub" style="margin-top:10px">Switch worker in the sidebar to see how the same scenarios produce different estimates — because each twin has learned a different skin.</p>
+  </div>
+</section>
+
+<!-- ================= STATION ================= -->
+<section class="view" id="view-station">
+  <div class="page-head"><p class="eyebrow">Exposure Intelligence · workplace hardware</p><h2>NFC Connected Station</h2>
+  <p class="lead" style="max-width:70ch">Installed at wash stations. Your badge is only a pseudonymous identifier — it does not measure skin and contains no health data. The station timestamps the actions <em>you</em> validate, alongside ambient temperature and humidity. Usable without a smartphone.</p></div>
+
+  <div class="grid" style="grid-template-columns:1fr 1.35fr" id="stationGrid">
+    <div class="station">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <b style="font-family:Sora">Station · Ward 4B wash point</b>
+        <span class="chip" id="syncChip" style="background:rgba(46,230,223,.18);color:#2ee6df">Encrypted sync · online</span>
+      </div>
+      <button class="nfc-pad" id="nfcPad" aria-label="Simulate NFC badge scan">
+        <svg class="ic"><use href="#i-nfc"/></svg><b id="nfcTitle">Tap to simulate scan</b><span id="nfcSub">Hold badge near the reader</span>
+      </button>
+      <div id="badgeInfo" style="text-align:center;min-height:52px">
+        <p style="color:#a9c6dc;font-size:13.5px">No badge identified yet.</p>
+      </div>
+      <div class="grid g2" style="gap:12px;margin-top:14px">
+        <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px">
+          <small style="letter-spacing:.12em;font-size:10.5px;color:#9fc3dd;font-weight:800">TEMPERATURE</small>
+          <div style="font-family:"Sora",sans-serif;font-size:30px;font-weight:800;margin-top:4px"><span id="stTemp">23.4</span>°C</div>
+        </div>
+        <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px">
+          <small style="letter-spacing:.12em;font-size:10.5px;color:#9fc3dd;font-weight:800">HUMIDITY</small>
+          <div style="font-family:"Sora",sans-serif;font-size:30px;font-weight:800;margin-top:4px"><span id="stHum">31</span>%</div>
+          <small style="color:#ffb38f;font-weight:700" id="stHumNote">Dry air — barrier stress factor</small>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn btn-o" id="offlineBtn" style="background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)">Simulate offline mode</button>
+        <span class="chip grey" id="queueChip" style="align-self:center">Offline queue: 0 events</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>Log an action</h3>
+        <p class="sub" style="margin:6px 0 16px">After scanning, validate what you just did. The station adds the timestamp and ambient readings automatically.</p>
+        <div class="grid g4" style="gap:12px" id="actionGrid">
+          <button class="act-btn" data-action="Handwash"><svg class="ic"><use href="#i-drop"/></svg>Handwash</button>
+          <button class="act-btn" data-action="Disinfection"><svg class="ic"><use href="#i-spark"/></svg>Disinfection</button>
+          <button class="act-btn" data-action="Gloves on"><svg class="ic"><use href="#i-glove"/></svg>Gloves on</button>
+          <button class="act-btn" data-action="Barrier care"><svg class="ic"><use href="#i-shield"/></svg>Barrier care</button>
+        </div>
+        <div class="grid g4" style="gap:12px;margin-top:16px;text-align:center">
+          <div><div style="font-family:"Sora",sans-serif;font-size:26px;font-weight:800" id="cntWash">18</div><p class="sub">Washes today</p></div>
+          <div><div style="font-family:"Sora",sans-serif;font-size:26px;font-weight:800" id="cntDis">8</div><p class="sub">Disinfections</p></div>
+          <div><div style="font-family:"Sora",sans-serif;font-size:26px;font-weight:800" id="cntGlove">2.5 h</div><p class="sub">Glove time</p></div>
+          <div><div style="font-family:"Sora",sans-serif;font-size:26px;font-weight:800" id="cntCare">1</div><p class="sub">Care breaks</p></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Today's activity log</h3><span class="chip">Pseudonymous · NST-4821</span></div>
+        <div id="stationLog" style="margin-top:8px"></div>
+        <div class="note" style="margin-top:14px"><svg class="ic"><use href="#i-lock"/></svg><p>Events are encrypted in transit and at rest. Your employer receives only anonymised aggregates above group thresholds — never this log, never your name.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DERMATOLOGIST ================= -->
+<section class="view" id="view-derm">
+  <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap">
+    <div><p class="eyebrow">Professional portal</p><h2>Dermatologist Portal</h2>
+    <p class="lead">Dr. Lina Haddad — viewing only what each patient explicitly shared.</p></div>
+    <div class="pill-row" id="dermPatients">
+      <button class="pill on" data-derm="salma">Salma Benali</button>
+      <button class="pill" data-derm="amine">Amine El Fassi</button>
+    </div>
+  </div>
+  <div class="note warn" style="margin-bottom:18px"><svg class="ic"><use href="#i-steth"/></svg><p><b>Clinical boundary:</b> NAYDA provides history and pattern estimates. Only the dermatologist can make diagnoses and prescribe treatment.</p></div>
+
+  <div class="grid" style="grid-template-columns:1.35fr 1fr" id="dermGrid">
+    <div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+          <div><h3 id="dermName">Salma Benali — shared history</h3><p class="sub" id="dermMeta">Shared by patient · exposures, feedback, photos · revocable anytime</p></div>
+          <span class="chip">Consent active</span>
+        </div>
+        <div class="chart-box" id="dermChart" style="margin-top:14px"></div>
+        <div class="legend"><span><i style="background:#0bb3ae"></i>Barrier index (est.)</span><span><i style="background:#ff7a45"></i>Exposure burden</span></div>
+        <div class="timeline" id="dermTimeline" style="margin-top:20px"></div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3>Submitted photographs</h3>
+        <p class="sub" style="margin:6px 0 14px">Optional, patient-submitted, hands only in this demo. No facial recognition is ever applied.</p>
+        <div class="grid g3" style="gap:12px">
+          <div class="photo-tile pt1"><span>Hands · 12 days ago</span></div>
+          <div class="photo-tile pt2"><span>Hands · 5 days ago</span></div>
+          <div class="photo-tile pt3"><span>Hands · yesterday</span></div>
+        </div>
+        <p class="sub" style="margin-top:10px">Demo tiles — in the product these are the patient's own encrypted photos, visible only with explicit sharing consent.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Professional observations</h3>
+        <div id="obsList" style="margin-top:6px"></div>
+        <label for="obsInput" style="font-weight:800;font-size:13.5px;display:block;margin:16px 0 8px">Add an observation</label>
+        <textarea id="obsInput" rows="3" placeholder="e.g. Barrier trend improving since care breaks introduced. Review again in 3 weeks."></textarea>
+        <button class="btn btn-n" id="obsAdd" style="margin-top:12px;width:100%">Add observation</button>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3>Appointments</h3>
+        <div id="apptList" style="margin-top:4px"></div>
+        <p class="sub" style="margin-top:10px">Consultations are billed separately from the NAYDA subscription.</p>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3>Progress follow-up</h3>
+        <div style="margin-top:10px">
+          <div class="spec"><span>Twin confidence</span><b data-bind="confidence">82%</b></div>
+          <div class="spec"><span>Check-in adherence</span><b data-bind="consistency">87%</b></div>
+          <div class="spec"><span>Care-break adoption</span><b id="dermAdoption">3 / 5 shifts</b></div>
+          <div class="spec"><span>Patient-reported discomfort</span><b id="dermDiscomfort">Down 2 pts / 4 wks</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="view" id="view-products">
+  <div class="page-head"><p class="eyebrow">Dermocosmetic care · honest commerce</p><h2>Recommendations for <span data-bind="firstName">Salma</span></h2>
+  <p class="lead" style="max-width:70ch" id="prodIntro">Matched to a dry, sensitive profile with high washing exposure. Ranked by tolerance and evidence first — commercial relationships are labelled, alternatives shown, and buying nothing is always a valid plan.</p></div>
+
+  <div class="pill-row" id="budgetPills" style="margin-bottom:18px">
+    <button class="pill on" data-budget="all">All budgets</button>
+    <button class="pill" data-budget="150">Under 150 MAD</button>
+    <button class="pill" data-budget="250">Under 250 MAD</button>
+    <button class="pill" data-budget="none">Buy nothing</button>
+  </div>
+
+  <div class="grid g4" id="prodGrid" style="align-items:stretch"></div>
+
+  <div class="note" style="margin-top:20px"><svg class="ic"><use href="#i-bag"/></svg><p id="planSummary"><b>Your current plan:</b> nothing selected yet. Choose a product — or choose “buy nothing” and let your twin keep learning from your current routine.</p></div>
+  <p class="sub" style="margin-top:14px">Demo prices in Moroccan dirhams, for illustration. Brand roles: <b>CeraVe</b> leads on skin barrier and daily care; <b>La Roche-Posay</b> on sensitive skin and photoprotection; <b>Vichy</b> on daily-factor and seasonal routines. L'Oréal has no access to individual records, and recommendations never use employer data.</p>
+</section>
+
+<footer>
+  <b style="color:var(--ink2)">NAYDA SKIN TWIN</b> — interactive prototype for the L'Oréal Brandstorm 2027 jury demonstration. All people, data, prices and estimates on this page are fictional demo content. NAYDA is a prevention and follow-up support tool: it does not diagnose, does not prescribe, and does not replace a dermatologist. Simulation results are illustrative estimates with stated uncertainty, not medical predictions.
+</footer>
+</div>
+</main>
+
+<nav class="bottomnav" id="bottomNav" aria-label="Primary">
+  <button data-view="home" class="on"><svg class="ic"><use href="#i-home"/></svg>Home</button>
+  <button data-view="dashboard"><svg class="ic"><use href="#i-grid"/></svg>Dashboard</button>
+  <button data-view="twin"><svg class="ic"><use href="#i-twin"/></svg>Twin</button>
+  <button data-view="simulation"><svg class="ic"><use href="#i-chart"/></svg>Simulate</button>
+  <button data-view="more"><svg class="ic"><use href="#i-menu"/></svg>More</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},3400)}
+
+function trend(base,amp,seed,n,drift){var a=[];for(var i=0;i<n;i++){a.push(Math.round(clamp(base+Math.sin(i/3.1+seed)*amp+Math.sin(i/1.7+seed*2)*amp*.45+drift*i/n,8,97)))}return a}
+
+var PERSONAS={
+ salma:{id:"salma",firstName:"Salma",name:"Salma Benali",role:"ICU nurse",meta:"Phototype IV · dry, sensitive skin",days:64,confidence:82,consistency:"87%",personalisation:"High",errorBand:"±6 pts",
+  barrier:58,hydration:42,burdenToday:76,burdenNote:"26 washes · 3.5 h gloves · 31% humidity",hydNote:"Below your usual range after dry-air shifts",barrierDelta:"▲ 4 this week",
+  sens:[["Handwashing / disinfection",86,7,"Reacts with ~24 h delay"],["Dry indoor air",78,9,"Worse below 35% humidity"],["Glove occlusion",54,11,"Moderate, mostly long stretches"],["Fragranced products",38,13,"Limited data — wide range"],["Sun / UV",44,12,"Commute exposure mainly"]],
+  washSens:86,gloveSens:54,drySens:78,careValue:7.5,routineValue:6,baseExposure:0,
+  barrierTrend:trend(56,9,1.2,28,7),burdenTrend:trend(70,14,4.0,28,-4),
+  exposure:[{d:"Thu",w:24,g:3,c:1},{d:"Fri",w:28,g:4,c:0},{d:"Sat",w:9,g:1,c:2},{d:"Sun",w:7,g:0.5,c:3},{d:"Mon",w:26,g:3.5,c:1},{d:"Tue",w:27,g:4,c:2},{d:"Wed",w:26,g:3.5,c:1}],
+  insights:[["i-drop","Dry air is amplifying washing","On shifts below 35% humidity, your next-day tightness is roughly twice as likely. Care breaks on those days matter most."],
+   ["i-clock","Your delay is about 24 hours","Reactions follow heavy washing days the next morning — so tonight's routine is tomorrow's prevention."],
+   ["i-check","Care breaks are working","Shifts with 3 care breaks show a barrier estimate 6–9 points higher the following day. Keep them scheduled, not optional."]],
+  reactions:[["12 days ago","Tightness 7/10 after 3 consecutive shifts","28 washes/day, humidity 29%. Twin raised washing sensitivity 81 → 85.",0],
+   ["8 days ago","No reaction on a rest day","Calm-day data: confirmed recovery speed after 48 h off.",0],
+   ["4 days ago","Mild redness, same evening","New fragranced soap at home. Product sensitivity flagged, low confidence.",1],
+   ["Yesterday","Tightness 4/10 despite heavy shift","3 care breaks taken. First evidence breaks offset burden for you.",0]],
+  env:[["i-temp","Ward temperature","23.4°C","Stable"],["i-drop","Humidity","31%","Dry — barrier stress"],["i-sun","UV index (commute)","5 · Moderate","Photoprotection advised"],["i-wind","Air quality","Good","Low pollution today"]],
+  dermAdoption:"3 / 5 shifts",dermDiscomfort:"Down 2 pts / 4 wks",
+  dermTimeline:[["6 weeks ago","Baseline established","64-day twin, confidence 82%. Patient shared exposures + feedback.",0],
+   ["3 weeks ago","Pattern flagged by twin","Washing + dry air, 24 h delay. Care-break plan agreed with patient.",1],
+   ["This week","Barrier estimate recovering","58/100 and rising since care breaks adopted.",0]],
+  obs:[["Dr. Haddad · 3 weeks ago","Pattern consistent with cumulative washing exposure in dry air. Barrier-care breaks during shifts; review trend in 3 weeks. No treatment change."]],
+  prodIntro:"Matched to a dry, sensitive profile with high washing exposure. Ranked by tolerance and evidence first — commercial relationships are labelled, alternatives shown, and buying nothing is always a valid plan."},
+ amine:{id:"amine",firstName:"Amine",name:"Amine El Fassi",role:"Lab technician",meta:"Phototype II · combination skin",days:47,confidence:74,consistency:"79%",personalisation:"Growing",errorBand:"±9 pts",
+  barrier:71,hydration:61,burdenToday:69,burdenNote:"14 washes · 7 h gloves · 46% humidity",hydNote:"Within your usual range",barrierDelta:"▲ 2 this week",
+  sens:[["Glove occlusion",82,8,"Reacts the same evening"],["Sun / UV",73,10,"Fair skin, outdoor commute"],["Certain products / solvents",66,12,"Two products flagged so far"],["Handwashing / disinfection",48,10,"Tolerates frequency well"],["Dry indoor air",41,14,"Lab air is rarely very dry"]],
+  washSens:48,gloveSens:82,drySens:41,careValue:5,routineValue:4,baseExposure:8,
+  barrierTrend:trend(68,7,2.6,28,5),burdenTrend:trend(64,12,0.8,28,-3),
+  exposure:[{d:"Thu",w:13,g:7,c:1},{d:"Fri",w:15,g:7.5,c:0},{d:"Sat",w:5,g:1,c:1},{d:"Sun",w:4,g:0,c:2},{d:"Mon",w:14,g:7,c:1},{d:"Tue",w:16,g:8,c:1},{d:"Wed",w:14,g:7,c:2}],
+  insights:[["i-glove","Glove stretches, not washing, drive your days","Discomfort follows continuous glove stretches over 90 minutes — alternation helps more than extra care breaks."],
+   ["i-sun","UV is your silent factor","Phototype II plus a 40-minute outdoor commute: your twin weights photoprotection highly on sunny days."],
+   ["i-spark","Two products under watch","Reactions clustered after one solvent-based cleaner. The twin needs 2–3 more data points before it is confident."]],
+  reactions:[["10 days ago","Discomfort 6/10 after 8 h glove day","Longest continuous stretch 2 h 40. Occlusion sensitivity raised 76 → 82.",1],
+   ["6 days ago","No reaction despite 16 washes","Confirms washing frequency is not your main driver.",0],
+   ["3 days ago","Redness after sunny commute","No photoprotection that morning. UV sensitivity flagged.",1],
+   ["Yesterday","Calm evening after alternation day","Glove stretches kept under 75 min. Alternation evidence growing.",0]],
+  env:[["i-temp","Lab temperature","21.8°C","Stable"],["i-drop","Humidity","46%","Comfortable range"],["i-sun","UV index (commute)","7 · High","Photoprotection important"],["i-wind","Air quality","Moderate","Pollen elevated"]],
+  dermAdoption:"2 / 5 shifts",dermDiscomfort:"Stable / 4 wks",
+  dermTimeline:[["5 weeks ago","Baseline established","47-day twin, confidence 74%. Patient shared exposures + feedback.",0],
+   ["2 weeks ago","Occlusion pattern flagged","Same-evening reactions after long glove stretches.",1],
+   ["This week","Alternation trial under way","Barrier estimate stable at 71/100.",0]],
+  obs:[["Dr. Haddad · 2 weeks ago","Occlusion pattern plausible. Task alternation where protocol allows; photoprotection for commute. Review in 4 weeks."]],
+  prodIntro:"Matched to combination, phototype II skin with long glove occlusion and high UV exposure. Photoprotection ranks first; commercial relationships are labelled and buying nothing is always a valid plan."}
+};
+var BASE=JSON.parse(JSON.stringify(PERSONAS));
+var state={persona:"salma",range:14,feel:null,scanned:false,offline:false,queue:0,plan:null,budget:"all"};
+function P(){return PERSONAS[state.persona]}
+
+/* ---------- charts ---------- */
+function lineChart(el,series,opts){
+  opts=opts||{};var W=640,H=opts.h||250,pl=38,pr=14,pt=16,pb=30;
+  var n=Math.max.apply(null,series.map(function(s){return s.data.length}));
+  function X(i){return pl+(W-pl-pr)*i/(n-1)} function Y(v){return pt+(H-pt-pb)*(1-v/100)}
+  var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(opts.label||"Line chart")+'">';
+  [0,50,100].forEach(function(g){out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(Y(g)+4)+'" text-anchor="end" font-size="11" fill="var(--ink3)" font-weight="700">'+g+'</text>'});
+  if(opts.band){var b=opts.band,top=b.data.map(function(v,i){return X(i)+","+Y(clamp(v+b.w,0,100))}).join(" ");
+    var bot=b.data.map(function(v,i){return X(i)+","+Y(clamp(v-b.w,0,100))}).reverse().join(" ");
+    out+='<polygon points="'+top+" "+bot+'" fill="rgba(11,179,174,.16)"/>'}
+  series.forEach(function(s){
+    var pts=s.data.map(function(v,i){return X(i)+","+Y(v)}).join(" ");
+    out+='<polyline points="'+pts+'" fill="none" stroke="'+s.color+'" stroke-width="'+(s.w||3)+'" stroke-linejoin="round" stroke-linecap="round"'+(s.dash?' stroke-dasharray="7 6"':'')+'/>';
+    var last=s.data[s.data.length-1];
+    out+='<circle cx="'+X(s.data.length-1)+'" cy="'+Y(last)+'" r="5" fill="'+s.color+'" stroke="var(--card)" stroke-width="2.5"/>';
+    out+='<text x="'+(X(s.data.length-1)-4)+'" y="'+(Y(last)-12)+'" text-anchor="end" font-size="13" font-weight="800" fill="'+s.color+'">'+last+'</text>';
+  });
+  var labels=opts.labels||[];
+  labels.forEach(function(l,i){if(l)out+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--ink3)" font-weight="700">'+l+'</text>'});
+  out+='</svg>';el.innerHTML=out;
+}
+function exposureChart(){
+  var p=P(),W=640,H=240,pl=34,pr=10,pt=14,pb=30,max=34;
+  function Y(v){return pt+(H-pt-pb)*(1-v/max)}
+  var bw=(W-pl-pr)/p.exposure.length;
+  var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Exposure history bar chart">';
+  [0,15,30].forEach(function(g){out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="var(--line)"/><text x="'+(pl-7)+'" y="'+(Y(g)+4)+'" text-anchor="end" font-size="11" fill="var(--ink3)" font-weight="700">'+g+'</text>'});
+  p.exposure.forEach(function(d,i){
+    var x=pl+bw*i+bw*0.14,w=bw*0.2;
+    [["#0b2f5c",d.w],["#0bb3ae",d.g*4],["#ff7a45",d.c*6]].forEach(function(pair,j){
+      out+='<rect x="'+(x+j*(w+3))+'" y="'+Y(pair[1])+'" width="'+w+'" height="'+(Y(0)-Y(pair[1]))+'" rx="4" fill="'+pair[0]+'"/>';
+    });
+    out+='<rect class="exp-hit" data-day="'+i+'" x="'+(pl+bw*i)+'" y="'+pt+'" width="'+bw+'" height="'+(H-pt-pb)+'" fill="transparent" style="cursor:pointer"><title>'+d.d+'</title></rect>';
+    out+='<text x="'+(pl+bw*i+bw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="var(--ink3)" font-weight="700">'+d.d+'</text>';
+  });
+  out+='</svg>';$("#exposureChart").innerHTML=out;
+  $$(".exp-hit").forEach(function(r){r.addEventListener("click",function(){showExposure(+r.getAttribute("data-day"))})});
+  showExposure(6);
+}
+function showExposure(i){
+  var d=P().exposure[i];
+  $("#exposureDetail").innerHTML="<b>"+d.d+"</b> — "+d.w+" handwashes/disinfections · "+d.g+" h in gloves · "+d.c+" barrier-care break"+(d.c===1?"":"s")+" recorded at the station.";
+}
+
+/* ---------- render persona ---------- */
+function renderBinds(){
+  var p=P();
+  var map={barrier:p.barrier+" / 100",barrierNum:p.barrier,hydration:p.hydration,burdenToday:(p.burdenToday>=70?"High":p.burdenToday>=50?"Moderate":"Lower")+" · "+p.burdenToday,
+    burdenNum:p.burdenToday,confidence:p.confidence+"%",confidenceNum:p.confidence,days:p.days,consistency:p.consistency,
+    personalisation:p.personalisation,errorBand:p.errorBand,firstName:p.firstName};
+  $$("[data-bind]").forEach(function(el){var k=el.getAttribute("data-bind");if(map[k]!==undefined)el.textContent=map[k]});
+  $("#dashTitle").textContent="Good evening, "+p.firstName;
+  $("#dashSub").textContent=p.role+" · day "+p.days+" of your twin · baseline established";
+  $("#kBarrierBar").style.width=p.barrier+"%";$("#kHydBar").style.width=p.hydration+"%";
+  $("#kBurdenBar").style.width=p.burdenToday+"%";$("#kConfBar").style.width=p.confidence+"%";
+  $("#kBarrierDelta").textContent=p.barrierDelta;$("#kHydNote").textContent=p.hydNote;$("#kBurdenNote").textContent=p.burdenNote;
+  $("#confRing").style.strokeDashoffset=(351.8*(1-p.confidence/100)).toFixed(1);
+  $("#dermAdoption").textContent=p.dermAdoption;$("#dermDiscomfort").textContent=p.dermDiscomfort;
+  $("#prodIntro").textContent=p.prodIntro;
+  $("#simIntro").textContent="For "+p.firstName+", a "+p.role.toLowerCase()+" — "+p.meta.toLowerCase()+". Compare three protocol-compliant scenarios; hygiene is never the variable we remove.";
+}
+function renderTrend(){
+  var p=P(),n=state.range;
+  var b=p.barrierTrend.slice(-n),u=p.burdenTrend.slice(-n);
+  var labels=b.map(function(_,i){return i===0?n+"d ago":i===n-1?"today":""});
+  lineChart($("#trendChart"),[{data:u,color:"#ff7a45"},{data:b,color:"#0bb3ae"}],
+    {band:{data:b,w:6},labels:labels,label:"Barrier index versus exposure burden over "+n+" days"});
+}
+function renderInsights(){
+  $("#insightList").innerHTML=P().insights.map(function(x){
+    return '<div class="insight"><span class="dot"><svg class="ic"><use href="#'+x[0]+'"/></svg></span><div><b>'+x[1]+'</b><p>'+x[2]+'</p></div></div>';
+  }).join("");
+}
+function renderEnv(){
+  $("#envGrid").innerHTML=P().env.map(function(e){
+    return '<div class="card kpi"><div class="lab">'+e[1]+'</div><div class="val" style="font-size:27px">'+e[2]+'</div><p class="sub">'+e[3]+'</p></div>';
+  }).join("");
+}
+function renderSens(){
+  $("#sensList").innerHTML=P().sens.map(function(s){
+    var lo=clamp(s[1]-s[2],0,100),hi=clamp(s[1]+s[2],0,100);
+    return '<div class="sens-row"><div class="top">'+s[0]+'<span>'+s[3]+' · ±'+s[2]+'</span></div>'+
+      '<div class="ci'+(s[1]>=70?" hot":"")+'"><span class="range" style="left:'+lo+'%;width:'+(hi-lo)+'%"></span><span class="point" style="left:'+s[1]+'%"></span></div>'+
+      '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);font-weight:700;margin-top:5px"><span>LOW</span><b style="color:var(--ink);font-size:13px">'+s[1]+' / 100</b><span>HIGH</span></div></div>';
+  }).join("");
+}
+function renderHeat(){
+  var days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],phases=["06h","09h","12h","15h","18h","21h"];
+  var seed=state.persona==="salma"?3:7;
+  var out="<span></span>"+phases.map(function(p){return "<span style='text-align:center'>"+p+"</span>"}).join("");
+  days.forEach(function(d,di){
+    out+="<span>"+d+"</span>";
+    phases.forEach(function(_,pi){
+      var weekend=di>4, v=weekend?18+((di*7+pi*3+seed)%22):38+((di*13+pi*17+seed*5)%55);
+      if(pi===2&&!weekend)v-=14;
+      var col=v>=72?"#e4574d":v>=52?"#f2a93b":v>=34?"#57c7c2":"#bfe9e7";
+      out+='<span class="cell" style="background:'+col+'" title="'+d+" "+phases[pi]+": burden "+v+'">'+v+'</span>';
+    });
+  });
+  $("#heatGrid").innerHTML=out;
+}
+function renderReactions(){
+  $("#reactionTimeline").innerHTML=P().reactions.map(function(r){
+    return '<div class="tl-item'+(r[3]?" org":"")+'"><small>'+r[0]+'</small><b>'+r[1]+'</b><p>'+r[2]+'</p></div>';
+  }).join("");
+}
+function renderDerm(){
+  var p=P();
+  $("#dermName").textContent=p.name+" — shared history";
+  var b=p.barrierTrend.slice(-14),u=p.burdenTrend.slice(-14);
+  lineChart($("#dermChart"),[{data:u,color:"#ff7a45"},{data:b,color:"#0bb3ae"}],
+    {h:210,labels:b.map(function(_,i){return i===0?"14d ago":i===13?"today":""}),label:"Shared barrier and burden trend"});
+  $("#dermTimeline").innerHTML=p.dermTimeline.map(function(r){
+    return '<div class="tl-item'+(r[3]?" org":"")+'"><small>'+r[0]+'</small><b>'+r[1]+'</b><p>'+r[2]+'</p></div>';
+  }).join("");
+  $("#obsList").innerHTML=p.obs.map(function(o){
+    return '<div class="insight"><span class="dot"><svg class="ic"><use href="#i-steth"/></svg></span><div><b>'+o[0]+'</b><p>'+o[1]+'</p></div></div>';
+  }).join("");
+  $$("#dermPatients .pill").forEach(function(b2){b2.classList.toggle("on",b2.getAttribute("data-derm")===state.persona)});
+}
+function renderAll(){
+  renderBinds();renderTrend();exposureChart();renderInsights();renderEnv();
+  renderSens();renderHeat();renderReactions();renderDerm();renderProducts();updateSim(true);
+  $$(".persona-btn").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-persona")===state.persona)});
+}
+</script>
+
+<script>
+"use strict";
+/* ---------- simulation ---------- */
+function presets(){
+  if(state.persona==="salma")return{
+    A:{wash:26,glove:3.5,care:0,hum:31,routine:false,alt:false},
+    B:{wash:26,glove:3.5,care:3,hum:31,routine:false,alt:false},
+    C:{wash:26,glove:3.5,care:3,hum:31,routine:true,alt:true}};
+  return{
+    A:{wash:14,glove:7,care:0,hum:46,routine:false,alt:false},
+    B:{wash:14,glove:7,care:2,hum:46,routine:false,alt:false},
+    C:{wash:14,glove:7,care:3,hum:46,routine:true,alt:true}};
+}
+function burden(s){
+  var p=P();
+  var v=20+p.baseExposure
+    +s.wash*p.washSens/100*1.6
+    +s.glove*p.gloveSens/100*6.2
+    +Math.max(0,55-s.hum)*p.drySens/100*1.0
+    -s.care*p.careValue
+    -(s.routine?p.routineValue:0)
+    -(s.alt?p.gloveSens/14:0);
+  return Math.round(clamp(v,4,97));
+}
+function curve(score){var a=[];for(var h=0;h<=12;h+=2){a.push(Math.round(clamp(score*(0.32+0.68*(1-Math.exp(-h/4.2))),2,98)))}return a}
+function riskLabel(v){return v>=72?"High":v>=52?"Moderate":"Lower"}
+function readSim(){
+  return{wash:+$("#sWash").value,glove:+$("#sGlove").value,care:+$("#sCare").value,hum:+$("#sHum").value,
+    routine:$("#tRoutine").getAttribute("aria-pressed")==="true",alt:$("#tAlt").getAttribute("aria-pressed")==="true"};
+}
+function setSim(s){
+  $("#sWash").value=s.wash;$("#sGlove").value=s.glove;$("#sCare").value=s.care;$("#sHum").value=s.hum;
+  $("#tRoutine").setAttribute("aria-pressed",s.routine);$("#tAlt").setAttribute("aria-pressed",s.alt);
+}
+function updateSim(keepMode){
+  var cur=readSim(),score=burden(cur),pre=presets();
+  var scores={A:burden(pre.A),B:burden(pre.B),C:burden(pre.C)};
+  $("#oWash").textContent=cur.wash;$("#oGlove").textContent=cur.glove+" h";
+  $("#oCare").textContent=cur.care;$("#oHum").textContent=cur.hum+"%";
+  $("#simScore").textContent=score;
+  var lab=riskLabel(score),labEl=$("#simLabel");labEl.textContent=lab;
+  labEl.style.color=lab==="High"?"var(--red)":lab==="Moderate"?"#c47b12":"var(--green)";
+  $("#simNeedle").style.left=score+"%";
+  var unc=Math.round(clamp(16-P().confidence/9,4,12));
+  $("#simUnc").textContent="±"+unc;
+  ["A","B","C"].forEach(function(k){
+    var chip=$('[data-scen-chip="'+k+'"]');
+    chip.textContent="Burden "+scores[k]+" · "+riskLabel(scores[k]).toLowerCase();
+    chip.className="chip"+(scores[k]>=72?" org":"");
+  });
+  lineChart($("#simChart"),[
+    {data:curve(scores.A),color:"#ff7a45",w:2.5},
+    {data:curve(scores.B),color:"#f2a93b",w:2.5},
+    {data:curve(scores.C),color:"#0bb3ae",w:2.5},
+    {data:curve(score),color:"#0b2f5c",w:3.5,dash:true}],
+    {h:230,labels:["06h","","08h","","10h","","12h","","14h","","16h","","18h"],label:"Estimated skin response trend by scenario"});
+  $("#cmpA").textContent=scores.A;$("#cmpB").textContent=scores.B;$("#cmpC").textContent=scores.C;
+  $("#cmpTA").textContent=riskLabel(scores.A);$("#cmpTB").textContent=riskLabel(scores.B);$("#cmpTC").textContent=riskLabel(scores.C);
+  function rec(v){return v>=72?"Slow — 48 h+":v>=52?"Overnight, mostly":"By next morning"}
+  $("#cmpRA").textContent=rec(scores.A);$("#cmpRB").textContent=rec(scores.B);$("#cmpRC").textContent=rec(scores.C);
+  $("#cmpConf").textContent=P().confidence+"% model confidence · ±"+unc+" pts on burden estimates";
+  if(!keepMode)$("#simMode").textContent="Custom scenario";
+}
+$$("#scenCards .scen").forEach(function(card){
+  card.addEventListener("click",function(){
+    var k=card.getAttribute("data-scen");
+    $$("#scenCards .scen").forEach(function(c){c.classList.toggle("on",c===card)});
+    setSim(presets()[k]);$("#simMode").textContent="Scenario "+k;updateSim(true);
+    toast("Scenario "+k+" loaded — estimated burden "+burden(presets()[k])+" ("+riskLabel(burden(presets()[k])).toLowerCase()+"). Illustrative estimate.");
+  });
+});
+["sWash","sGlove","sCare","sHum"].forEach(function(id){$("#"+id).addEventListener("input",function(){updateSim(false)})});
+["tRoutine","tAlt"].forEach(function(id){
+  $("#"+id).addEventListener("click",function(){
+    var el=$("#"+id);el.setAttribute("aria-pressed",el.getAttribute("aria-pressed")!=="true");updateSim(false);
+  });
+});
+
+/* ---------- products ---------- */
+var PRODUCTS={
+ salma:[
+  {brand:"CERAVE",cls:"b-cerave",color:"#1d6fb8",name:"Moisturising Cream — barrier care",role:"Skin barrier · daily care",price:139,tag:"Partner brand · commercial",match:"96% profile match",
+   why:"Ceramide-based daily barrier care, fragrance-free — fits high washing exposure and low product sensitivity.",
+   specs:[["Tolerance","High — fragrance-free"],["Evidence","Barrier-care standard"],["Budget fit","Best value"]]},
+  {brand:"LA ROCHE-POSAY",cls:"b-lrp",color:"#0b7fab",name:"Cicaplast Baume B5+ — soothing balm",role:"Sensitive skin · targeted care",price:189,tag:"Sponsored placement",match:"91% profile match",
+   why:"For tight, uncomfortable evenings after heavy shifts. Use on the most stressed areas, not as an all-over daily cream.",
+   specs:[["Tolerance","High — sensitive skin"],["Evidence","Dermatology staple"],["Budget fit","Mid-range"]]},
+  {brand:"VICHY",cls:"b-vichy",color:"#0a8a7a",name:"Minéral 89 — daily hydration booster",role:"Daily-factor · seasonal routine",price:229,tag:"Partner brand · commercial",match:"84% profile match",
+   why:"Light hydration layer for dry-air days. Pleasant, but your twin ranks barrier care above hydration boosters for your pattern.",
+   specs:[["Tolerance","Good"],["Evidence","Hydration support"],["Budget fit","Premium"]]}],
+ amine:[
+  {brand:"LA ROCHE-POSAY",cls:"b-lrp",color:"#0b7fab",name:"Anthelios UVMune 400 SPF50+",role:"Sensitive skin · photoprotection",price:219,tag:"Sponsored placement",match:"95% profile match",
+   why:"Phototype II with a high-UV commute: your twin's top-ranked daily factor. Light texture suits combination skin.",
+   specs:[["Tolerance","High — sensitive skin"],["Evidence","Very high UVA protection"],["Budget fit","Mid-range"]]},
+  {brand:"CERAVE",cls:"b-cerave",color:"#1d6fb8",name:"Moisturising Lotion — light daily care",role:"Skin barrier · daily care",price:129,tag:"Partner brand · commercial",match:"89% profile match",
+   why:"Light barrier support after glove-heavy days without occlusion of your own — important given your glove sensitivity.",
+   specs:[["Tolerance","High — fragrance-free"],["Evidence","Barrier-care standard"],["Budget fit","Best value"]]},
+  {brand:"VICHY",cls:"b-vichy",color:"#0a8a7a",name:"Capital Soleil UV-Age Daily SPF50+",role:"Daily-factor · seasonal routine",price:249,tag:"Partner brand · commercial",match:"82% profile match",
+   why:"Alternative photoprotection with a drier finish. Ranked below Anthelios for your UV sensitivity, shown for comparison.",
+   specs:[["Tolerance","Good"],["Evidence","Daily UV protection"],["Budget fit","Premium"]]}]
+};
+function bottleSVG(color){
+  return '<svg viewBox="0 0 80 120" aria-hidden="true"><rect x="30" y="6" width="20" height="16" rx="4" fill="'+color+'"/>'+
+  '<path d="M24 30c0-5 4-8 8-8h16c4 0 8 3 8 8v74a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10V30Z" fill="#fff" stroke="'+color+'" stroke-width="2.5"/>'+
+  '<rect x="24" y="52" width="32" height="30" fill="'+color+'" opacity=".16"/><circle cx="36" cy="67" r="8" fill="none" stroke="'+color+'" stroke-width="2.4"/><circle cx="45" cy="67" r="8" fill="none" stroke="#ff7a45" stroke-width="2.4"/></svg>';
+}
+function renderProducts(){
+  var list=PRODUCTS[state.persona].filter(function(p){
+    if(state.budget==="all")return true;
+    if(state.budget==="none")return false;
+    return p.price<+state.budget;
+  });
+  var html=list.map(function(p){
+    var sel=state.plan===p.name;
+    return '<article class="card prod'+(sel?" selected":"")+'">'+
+      '<div class="brandline"><span class="brandname">'+p.brand+'</span><span class="chip org">'+p.tag+'</span></div>'+
+      '<div class="bottle '+p.cls+'">'+bottleSVG(p.color)+'</div>'+
+      '<h3>'+p.name+'</h3><p class="sub" style="margin:5px 0 10px">'+p.role+' · <b style="color:var(--turq-d)">'+p.match+'</b></p>'+
+      '<p class="sub">'+p.why+'</p><div style="margin-top:12px">'+
+      p.specs.map(function(s){return '<div class="spec"><span>'+s[0]+'</span><b>'+s[1]+'</b></div>'}).join("")+'</div>'+
+      '<div class="price">'+p.price+' MAD <small>demo price</small></div>'+
+      '<button class="btn '+(sel?"btn-p":"btn-o")+'" data-plan="'+p.name+'">'+(sel?"✓ Selected for my plan":"Add to my plan")+'</button></article>';
+  }).join("");
+  var noneSel=state.plan==="none";
+  html+='<article class="card prod'+(noneSel?" selected":"")+'">'+
+    '<div class="brandline"><span class="brandname">BUY NOTHING</span><span class="chip">Always available</span></div>'+
+    '<div class="bottle b-none"><svg viewBox="0 0 80 120" aria-hidden="true"><circle cx="34" cy="60" r="24" fill="none" stroke="#0bb3ae" stroke-width="3.5"/><circle cx="48" cy="60" r="24" fill="none" stroke="#ff7a45" stroke-width="3.5" opacity=".85"/></svg></div>'+
+    '<h3>Keep your current routine</h3><p class="sub" style="margin:5px 0 10px">No purchase · twin keeps learning</p>'+
+    '<p class="sub">Often the right answer. Your twin will keep tracking exposures and feedback, and only suggest a change if your pattern says it would help.</p>'+
+    '<div style="margin-top:12px"><div class="spec"><span>Tolerance</span><b>Known — your routine</b></div><div class="spec"><span>Evidence</span><b>Your own data</b></div><div class="spec"><span>Budget fit</span><b>0 MAD</b></div></div>'+
+    '<div class="price">0 MAD <small>always an option</small></div>'+
+    '<button class="btn '+(noneSel?"btn-p":"btn-o")+'" data-plan="none">'+(noneSel?"✓ Selected for my plan":"Choose buy nothing")+'</button></article>';
+  $("#prodGrid").innerHTML=html;
+  $$("[data-plan]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.plan=b.getAttribute("data-plan");
+      $("#planSummary").innerHTML=state.plan==="none"
+        ?"<b>Your current plan:</b> buy nothing. Your twin keeps learning from your current routine — no purchase needed."
+        :"<b>Your current plan:</b> "+state.plan+". Added to your routine so the twin can learn whether it actually helps <em>you</em>.";
+      renderProducts();toast(state.plan==="none"?"Plan saved: buy nothing. A perfectly valid choice.":"Added to your plan — the twin will track its effect on your pattern.");
+    });
+  });
+}
+$$("#budgetPills .pill").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("#budgetPills .pill").forEach(function(x){x.classList.toggle("on",x===b)});
+    state.budget=b.getAttribute("data-budget");renderProducts();
+  });
+});
+
+/* ---------- onboarding ---------- */
+var STEPS=[
+ {q:"What is your skin type?",sub:"Your Skin Identity starting point. Phototype helps validation stay inclusive across I–VI — it is never read from a photo.",type:"single",key:"type",
+  opts:[["Dry","Tight after washing, visible dryness"],["Combination","Oily T-zone, drier cheeks"],["Oily","Shine through the day"],["Sensitive","Reacts easily to products or weather"]],
+  extra:{label:"Skin phototype (self-declared)",opts:["I","II","III","IV","V","VI"]}},
+ {q:"How sensitive is your skin?",sub:"How often does it react — tightness, redness, stinging — to everyday factors?",type:"single",key:"sensitivity",
+  opts:[["Very sensitive","Reacts most days"],["Sensitive","Reacts a few times a week"],["Fairly tolerant","Occasional reactions"],["Resilient","Rarely reacts"]]},
+ {q:"How dry does your skin usually feel?",sub:"Slide to your typical level. Your twin will refine this from daily feedback.",type:"slider",key:"dryness"},
+ {q:"Previous skin concerns?",sub:"Select all that apply. This is history for context — NAYDA never diagnoses.",type:"multi",key:"concerns",
+  opts:[["Dry patches",""],["Redness",""],["Itching / discomfort",""],["Cracked hands",""],["None",""]]},
+ {q:"Your current skincare routine?",sub:"What you already use matters more than what you might buy.",type:"multi",key:"routine",
+  opts:[["Gentle cleanser",""],["Moisturiser / barrier cream",""],["Sunscreen (SPF)",""],["Targeted treatment",""],["Almost nothing",""]]},
+ {q:"Your professional environment?",sub:"Exposure Intelligence starts here — the station refines it daily.",type:"single",key:"environment",
+  opts:[["Healthcare","Frequent washing, gloves, dry wards"],["Laboratory","Gloves, solvents, controlled air"],["Cleaning / hospitality","Water, detergents, wet work"],["Office / other","Air conditioning, screen days"]]},
+ {q:"Your daily exposure factors?",sub:"Select the ones that fill your typical day.",type:"multi",key:"exposures",
+  opts:[["Frequent handwashing",""],["Long glove use",""],["Dry / air-conditioned air",""],["Sun / outdoor time",""],["Cleaning products",""],["Fragranced products",""]]}
+];
+var ob={step:0,answers:{},phototype:null,consent:{station:true,photos:false,derm:false}};
+function renderOb(){
+  var done=ob.step>=STEPS.length;
+  var pct=done?100:Math.round((ob.step+1)/(STEPS.length+1)*100);
+  $("#obBar").style.width=pct+"%";$("#obPct").textContent=pct+"%";
+  $("#obStepLabel").textContent=done?"Your twin is ready to be created":"Question "+(ob.step+1)+" of "+STEPS.length;
+  $("#obBack").disabled=ob.step===0;
+  $("#obNext").innerHTML=done?'Create my Skin Twin <svg class="ic"><use href="#i-arrow"/></svg>':(ob.step===STEPS.length-1?'Review my profile <svg class="ic"><use href="#i-arrow"/></svg>':'Continue <svg class="ic"><use href="#i-arrow"/></svg>');
+  if(done){
+    var a=ob.answers;
+    function show(k){var v=a[k];return Array.isArray(v)?(v.length?v.join(", "):"—"):(v===undefined?"—":v)}
+    $("#obBody").innerHTML='<h3 style="font-size:21px;margin:16px 0 6px">Profile summary</h3><p class="sub">Your baseline observation period starts now. Early estimates rely on validated scientific rules; personalisation grows with your feedback.</p>'+
+      '<div style="margin:16px 0">'+
+      [["Skin type",show("type")+(ob.phototype?" · phototype "+ob.phototype:"")],["Sensitivity",show("sensitivity")],["Dryness",show("dryness")+" / 10"],
+       ["Concerns",show("concerns")],["Routine",show("routine")],["Environment",show("environment")],["Exposures",show("exposures")]]
+       .map(function(r){return '<div class="spec"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")+'</div>'+
+      '<h3 style="font-size:16px;margin-top:20px">Explicit consent — you decide</h3>'+
+      [["station","NFC station logging","Timestamp my validated actions at work"],["photos","Optional photos","I may submit photos; never facial recognition"],["derm","Share with my dermatologist","Only what I select, revocable anytime"]]
+       .map(function(c){return '<div class="toggle-row"><div><b style="font-size:14.5px">'+c[1]+'</b><p class="sub">'+c[2]+'</p></div><button class="switch" data-consent="'+c[0]+'" aria-pressed="'+ob.consent[c[0]]+'" aria-label="Toggle '+c[1]+'"></button></div>'}).join("");
+    $$("[data-consent]").forEach(function(sw){
+      sw.addEventListener("click",function(){
+        var k=sw.getAttribute("data-consent");ob.consent[k]=!ob.consent[k];sw.setAttribute("aria-pressed",ob.consent[k]);
+      });
+    });
+    return;
+  }
+  var s=STEPS[ob.step],html='<h3 style="font-size:21px;margin:16px 0 6px">'+s.q+'</h3><p class="sub">'+s.sub+'</p>';
+  if(s.type==="slider"){
+    var v=ob.answers.dryness===undefined?5:ob.answers.dryness;
+    html+='<div class="slider-row" style="max-width:520px"><div class="top"><span>Comfortable</span><output id="dryOut">'+v+' / 10</output><span>Very dry</span></div>'+
+      '<input type="range" id="dryRange" min="0" max="10" value="'+v+'" aria-label="Dryness level"></div>';
+  }else{
+    html+='<div class="opt-grid">'+s.opts.map(function(o){
+      var sel=s.type==="multi"?(ob.answers[s.key]||[]).indexOf(o[0])>=0:ob.answers[s.key]===o[0];
+      return '<button class="opt'+(sel?" on":"")+'" data-opt="'+o[0]+'"><span class="tick">'+(sel?"✓":"")+'</span><b>'+o[0]+'</b>'+(o[1]?'<span>'+o[1]+'</span>':"")+'</button>';
+    }).join("")+'</div>';
+  }
+  if(s.extra){
+    html+='<b style="font-size:14px">'+s.extra.label+'</b><div class="pill-row" style="margin-top:10px">'+
+      s.extra.opts.map(function(o){return '<button class="pill'+(ob.phototype===o?" on":"")+'" data-photo="'+o+'">'+o+'</button>'}).join("")+'</div>';
+  }
+  $("#obBody").innerHTML=html;
+  $$("#obBody [data-opt]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var v=b.getAttribute("data-opt");
+      if(s.type==="multi"){
+        var arr=ob.answers[s.key]||[];
+        if(v==="None")arr=["None"];else{arr=arr.filter(function(x){return x!=="None"});
+          var i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);}
+        ob.answers[s.key]=arr;
+      }else ob.answers[s.key]=v;
+      renderOb();
+    });
+  });
+  $$("#obBody [data-photo]").forEach(function(b){
+    b.addEventListener("click",function(){ob.phototype=b.getAttribute("data-photo");renderOb()});
+  });
+  var dr=$("#dryRange");
+  if(dr){ob.answers.dryness=+dr.value;dr.addEventListener("input",function(){ob.answers.dryness=+dr.value;$("#dryOut").textContent=dr.value+" / 10"})}
+}
+$("#obNext").addEventListener("click",function(){
+  if(ob.step>=STEPS.length){
+    go("dashboard");
+    toast("Your Skin Twin is created. Baseline observation started — demo data shown for "+P().firstName+".");
+    return;
+  }
+  var s=STEPS[ob.step];
+  if(s.type!=="slider"&&!ob.answers[s.key]||(Array.isArray(ob.answers[s.key])&&!ob.answers[s.key].length)){
+    toast("Choose an option to continue — or go back and adjust.");return;
+  }
+  ob.step++;renderOb();
+});
+$("#obBack").addEventListener("click",function(){if(ob.step>0){ob.step--;renderOb()}});
+
+/* ---------- dashboard interactions ---------- */
+$$("#rangePills .pill").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("#rangePills .pill").forEach(function(x){x.classList.toggle("on",x===b)});
+    state.range=+b.getAttribute("data-days");renderTrend();
+  });
+});
+$$("#feelBtns .feel").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("#feelBtns .feel").forEach(function(x){x.classList.toggle("on",x===b)});
+    state.feel=b.getAttribute("data-feel");
+  });
+});
+$("#feelIntensity").addEventListener("input",function(){$("#feelIntensityOut").textContent=this.value+" / 10"});
+$("#saveCheckin").addEventListener("click",function(){
+  if(!state.feel){toast("Pick how your skin feels today first — “no reaction” counts too.");return}
+  var p=P();p.days+=1;if(p.confidence<94&&p.days%3===0)p.confidence+=1;
+  $("#checkinMsg").innerHTML="Saved: <b>"+state.feel+"</b> ("+$("#feelIntensity").value+"/10). Day "+p.days+" of feedback — your twin just got a little smarter.";
+  renderBinds();toast("Check-in saved. Confidence now "+p.confidence+"% after "+p.days+" days.");
+});
+
+/* ---------- twin learning ---------- */
+$("#learnBtn").addEventListener("click",function(){
+  var p=P();p.days+=7;p.confidence=Math.min(94,p.confidence+2);
+  p.personalisation=p.confidence>=84?"Very high":"High";
+  p.errorBand="±"+Math.max(4,Math.round(16-p.confidence/9))+" pts";
+  p.sens=p.sens.map(function(s){return [s[0],clamp(s[1]+(s[1]>=60?1:-1),5,95),Math.max(4,s[2]-2),s[3]]});
+  renderBinds();renderSens();
+  $("#learnMsg").innerHTML="Seven days added: <b>"+p.days+" days</b> of feedback, confidence <b>"+p.confidence+"%</b>, uncertainty ranges narrowed. Estimates sharpen only as real feedback accumulates.";
+  toast("Twin updated — confidence "+p.confidence+"%, narrower uncertainty.");
+});
+$("#learnReset").addEventListener("click",function(){
+  PERSONAS=JSON.parse(JSON.stringify(BASE));renderAll();setSim(presets().A);
+  $$("#scenCards .scen").forEach(function(c,i){c.classList.toggle("on",i===0)});
+  $("#simMode").textContent="Scenario A";updateSim(true);
+  $("#learnMsg").textContent="Demo reset to the original learned state.";
+  toast("Demo reset.");
+});
+
+/* ---------- station ---------- */
+var LOG=[["07:02","Handwash","23.1°C · 32%"],["07:04","Gloves on","23.1°C · 32%"],["09:38","Disinfection","23.4°C · 31%"],
+["10:15","Barrier care","23.5°C · 30%"],["12:40","Handwash","23.6°C · 31%"],["13:02","Gloves on","23.6°C · 31%"]];
+var counts={wash:18,dis:8,glove:2.5,care:1};
+function renderLog(){
+  $("#stationLog").innerHTML=LOG.slice().reverse().map(function(l){
+    return '<div class="log-item"><time>'+l[0]+'</time><svg class="ic"><use href="#i-check"/></svg><span style="flex:1"><b>'+l[1]+'</b></span><span class="sub">'+l[2]+'</span></div>';
+  }).join("");
+  $("#cntWash").textContent=counts.wash;$("#cntDis").textContent=counts.dis;
+  $("#cntGlove").textContent=counts.glove+" h";$("#cntCare").textContent=counts.care;
+}
+$("#nfcPad").addEventListener("click",function(){
+  if(state.scanned){toast("Badge already identified — log an action, or tap again in the real station to end the session.");return}
+  var pad=$("#nfcPad");pad.classList.add("scanning");
+  $("#nfcTitle").textContent="Scanning…";$("#nfcSub").textContent="Reading pseudonymous badge";
+  setTimeout(function(){
+    pad.classList.remove("scanning");state.scanned=true;
+    $("#nfcTitle").textContent="Badge recognised";$("#nfcSub").textContent="Tap actions to log them";
+    $("#badgeInfo").innerHTML='<p style="font-size:15px"><b>'+P().firstName+'</b> · badge <b>NST-4821</b></p>'+
+      '<p style="color:#a9c6dc;font-size:12.5px;margin-top:4px">Pseudonymous ID only — the badge holds no health data and measures nothing.</p>';
+    toast("NFC scan simulated: badge NST-4821 identified.");
+  },1100);
+});
+$$("#actionGrid .act-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(!state.scanned){toast("Scan your badge first — tap the NFC reader to simulate.");return}
+    var act=b.getAttribute("data-action"),now=new Date();
+    var time=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+    LOG.push([time,act,$("#stTemp").textContent+"°C · "+$("#stHum").textContent+"%"]);
+    if(act==="Handwash")counts.wash++;if(act==="Disinfection")counts.dis++;
+    if(act==="Gloves on")counts.glove=Math.round((counts.glove+0.5)*10)/10;
+    if(act==="Barrier care")counts.care++;
+    if(state.offline){state.queue++;$("#queueChip").textContent="Offline queue: "+state.queue+" event"+(state.queue===1?"":"s")}
+    renderLog();
+    toast(act+" logged at "+time+(state.offline?" — queued for encrypted sync.":" — synced securely."));
+  });
+});
+$("#offlineBtn").addEventListener("click",function(){
+  state.offline=!state.offline;
+  if(state.offline){
+    $("#syncChip").textContent="Offline — queueing locally";
+    $("#syncChip").style.color="#ffb38f";this.textContent="Reconnect & sync";
+    toast("Offline mode: events queue encrypted on the station. No smartphone needed.");
+  }else{
+    var n=state.queue;state.queue=0;
+    $("#queueChip").textContent="Offline queue: 0 events";
+    $("#syncChip").textContent="Encrypted sync · online";$("#syncChip").style.color="#2ee6df";
+    this.textContent="Simulate offline mode";
+    toast(n?n+" queued event"+(n===1?"":"s")+" synced securely.":"Back online — nothing queued.");
+  }
+});
+setInterval(function(){
+  var t=23.4+Math.sin(Date.now()/9000)*0.4,h=Math.round(31+Math.sin(Date.now()/13000)*2);
+  $("#stTemp").textContent=t.toFixed(1);$("#stHum").textContent=h;
+},4000);
+
+/* ---------- dermatologist ---------- */
+var APPTS=[["Salma Benali","Follow-up · Thu 10:30","Trend review + care-break plan","pending"],
+["Amine El Fassi","First review · Fri 14:00","Occlusion pattern + photoprotection","pending"],
+["Salma Benali","Check-in · in 3 weeks","Barrier trend re-assessment","pending"]];
+function renderAppts(){
+  $("#apptList").innerHTML=APPTS.map(function(a,i){
+    return '<div class="appt"><div><b style="font-size:14.5px">'+a[0]+'</b><p class="sub">'+a[1]+' — '+a[2]+'</p></div>'+
+    (a[3]==="confirmed"?'<span class="chip">✓ Confirmed</span>':
+     a[3]==="rescheduled"?'<span class="chip org">Reschedule requested</span>':
+     '<span style="display:flex;gap:8px"><button class="btn btn-p" style="padding:9px 15px;font-size:13px" data-appt="'+i+':confirmed">Confirm</button>'+
+     '<button class="btn btn-o" style="padding:9px 15px;font-size:13px" data-appt="'+i+':rescheduled">Reschedule</button></span>')+'</div>';
+  }).join("");
+  $$("[data-appt]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var parts=b.getAttribute("data-appt").split(":");
+      APPTS[+parts[0]][3]=parts[1];renderAppts();
+      toast(parts[1]==="confirmed"?"Appointment confirmed — patient notified.":"Reschedule requested — patient will pick a new slot.");
+    });
+  });
+}
+$("#obsAdd").addEventListener("click",function(){
+  var v=$("#obsInput").value.trim();
+  if(!v){toast("Write an observation first.");return}
+  P().obs.unshift(["Dr. Haddad · just now",v.replace(/</g,"&lt;")]);
+  $("#obsInput").value="";renderDerm();
+  toast("Observation added to "+P().firstName+"'s shared record.");
+});
+$$("#dermPatients .pill").forEach(function(b){
+  b.addEventListener("click",function(){setPersona(b.getAttribute("data-derm"))});
+});
+
+/* ---------- navigation / persona ---------- */
+function go(view){
+  $$(".view").forEach(function(v){v.classList.toggle("on",v.id==="view-"+view)});
+  $$("#mainNav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-view")===view)});
+  $$("#bottomNav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-view")===view)});
+  $("#sidebar").classList.remove("open");$("#scrim").classList.remove("on");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$$("#mainNav button").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-view"))})});
+$$("#bottomNav button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.getAttribute("data-view");
+    if(v==="more"){$("#sidebar").classList.add("open");$("#scrim").classList.add("on")}
+    else go(v);
+  });
+});
+$("#menuBtn").addEventListener("click",function(){$("#sidebar").classList.add("open");$("#scrim").classList.add("on")});
+$("#scrim").addEventListener("click",function(){$("#sidebar").classList.remove("open");$("#scrim").classList.remove("on")});
+$$("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"))})});
+function setPersona(id){
+  state.persona=id;state.plan=null;
+  $("#planSummary").innerHTML="<b>Your current plan:</b> nothing selected yet. Choose a product — or choose “buy nothing” and let your twin keep learning from your current routine.";
+  setSim(presets().A);
+  $$("#scenCards .scen").forEach(function(c,i){c.classList.toggle("on",i===0)});
+  $("#simMode").textContent="Scenario A";
+  renderAll();
+}
+$$(".persona-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    setPersona(b.getAttribute("data-persona"));
+    toast("Now viewing "+P().name+" — "+P().role+". Same platform, different learned skin.");
+  });
+});
+$$("[data-demo-persona]").forEach(function(b){
+  b.addEventListener("click",function(){setPersona(b.getAttribute("data-demo-persona"));go("twin")});
+});
+
+/* ---------- init ---------- */
+renderOb();renderLog();renderAppts();setSim(presets().A);renderAll();
+</script>
+</body>
+</html>
