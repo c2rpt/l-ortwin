@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ortwin Admin — Dermatologist verification</title>
+<style>
+  :root{
+    --bg:#faf7f2; --card:#ffffff; --ink:#2b2135; --muted:#7a6f86;
+    --lav:#8b7bb8; --lav-soft:#efeaf8; --lav-deep:#6d5aa3;
+    --line:#e9e1d8; --ok:#1e7d4f; --ok-bg:#e6f4ec; --warn:#9a6a00; --warn-bg:#fdf3d7;
+    --bad:#b3261e; --bad-bg:#fdecea; --radius:16px;
+    --shadow:0 2px 14px rgba(43,33,53,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--lav-deep)}
+  header{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+  .logo{width:34px;height:34px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 35% 30%,#d9cdf2,#8b7bb8 70%)}
+  .brand{font-weight:800;letter-spacing:.14em;font-size:17px}
+  .brand small{display:block;letter-spacing:.22em;font-weight:600;font-size:10px;color:var(--muted)}
+  .spacer{flex:1}
+  .who{font-size:13px;color:var(--muted);text-align:right}
+  main{max-width:1080px;margin:0 auto;padding:24px 20px 70px}
+  h1{font-size:26px;margin:6px 0 4px}
+  h2{font-size:18px;margin:0 0 10px}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:14px;line-height:1.5}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px}
+  .center-card{max-width:430px;margin:8vh auto 0}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  input[type=email],input[type=password],input[type=text],input[type=search],textarea,select{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+    font-size:15px;background:#fff;color:var(--ink);outline:none}
+  input:focus,textarea:focus{border-color:var(--lav);box-shadow:0 0 0 3px var(--lav-soft)}
+  textarea{resize:vertical;min-height:64px;font-family:inherit}
+  .btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;
+    font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;line-height:1}
+  .btn:hover{border-color:var(--lav)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink);width:100%;
+    justify-content:center;padding:14px;margin-top:18px;font-size:15px}
+  .btn.approve{background:var(--ok);border-color:var(--ok);color:#fff}
+  .btn.reject{background:#fff;border-color:#eec5c2;color:var(--bad)}
+  .btn.small{padding:7px 12px;font-size:13px}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .note{font-size:13px;color:var(--muted);line-height:1.55;margin-top:14px}
+  .error{background:var(--bad-bg);color:var(--bad);border-radius:12px;
+    padding:12px 14px;font-size:14px;margin-top:14px;display:none}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow)}
+  .stat b{font-size:30px;display:block;line-height:1.1}
+  .stat span{font-size:13px;color:var(--muted)}
+  .stat.attention{border-color:#e8d48a;background:#fffdf4}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .toolbar input[type=search]{flex:1;min-width:200px;width:auto}
+  .doc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+  .doc-head{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .avatar{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;
+    justify-content:center;font-weight:800;color:#fff;font-size:16px;
+    background:linear-gradient(135deg,#a48fd0,#6d5aa3)}
+  .doc-head h3{margin:0;font-size:18px}
+  .doc-head .meta{color:var(--muted);font-size:13px;margin-top:2px}
+  .badge{margin-left:auto;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700}
+  .badge.pending{background:var(--warn-bg);color:var(--warn)}
+  .badge.verified{background:var(--ok-bg);color:var(--ok)}
+  .badge.rejected{background:var(--bad-bg);color:var(--bad)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin:16px 0}
+  .field{font-size:14px}
+  .field span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .field .val{word-break:break-word}
+  .copy{border:none;background:var(--lav-soft);color:var(--lav-deep);border-radius:6px;
+    padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer;margin-left:6px;vertical-align:middle}
+  .bio{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:0 0 14px}
+  .helpers{background:var(--lav-soft);border-radius:14px;padding:16px;margin:14px 0}
+  .helpers h4{margin:0 0 10px;font-size:14px}
+  .check{display:flex;gap:9px;align-items:flex-start;font-size:14px;padding:5px 0;cursor:pointer}
+  .check input{margin-top:2px;width:17px;height:17px;accent-color:var(--lav-deep)}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .links .btn{background:#fff}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .reject-box{display:none;margin-top:14px;background:#fff8f7;border:1px solid #f0d4d1;
+    border-radius:14px;padding:14px}
+  .empty{text-align:center;color:var(--muted);padding:46px 20px;font-size:15px}
+  .empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;
+    background:var(--lav-soft);color:var(--lav-deep)}
+  .pill.admin{background:var(--ink);color:#fff}
+  .table-wrap{overflow-x:auto}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-size:14px;
+    font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #modal{position:fixed;inset:0;background:rgba(43,33,53,.55);z-index:50;display:none;
+    align-items:center;justify-content:center;padding:18px}
+  #modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:18px;max-width:860px;width:100%;max-height:92vh;
+    overflow:auto;padding:18px}
+  .modal-box img{max-width:100%;border-radius:12px;display:block;margin:0 auto}
+  .modal-box iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:12px}
+  .hidden{display:none!important}
+  .spinner{width:34px;height:34px;border-radius:50%;border:4px solid var(--lav-soft);
+    border-top-color:var(--lav-deep);margin:40px auto;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:560px){ .badge{margin-left:0} h1{font-size:22px} main{padding:18px 14px 60px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo" aria-hidden="true"></div>
+    <div class="brand">ORTWIN<small>ADMIN</small></div>
+    <div class="spacer"></div>
+    <div class="who hidden" id="who"></div>
+    <button class="btn small hidden" id="signOutBtn" type="button">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <div id="loadingView"><div class="spinner" aria-label="Loading"></div></div>
+
+  <section id="loginView" class="hidden">
+    <div class="card center-card">
+      <h1>Admin sign in</h1>
+      <p class="sub">Review and verify dermatologist applications for Ortwin.</p>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="current-password" required>
+        <button class="btn primary" id="loginBtn" type="submit">Sign in</button>
+        <div class="error" id="loginError" role="alert"></div>
+      </form>
+      <p class="note">Use the email + password of an Ortwin account that has admin
+        access. If you normally sign in with Google, set a password for your account
+        in the Ortwin app first, then use it here.</p>
+      <p class="note">Access is enforced by the database (row-level security), not
+        just this page — a non-admin account cannot read applications or documents,
+        even with this file.</p>
+    </div>
+  </section>
+
+  <section id="deniedView" class="hidden">
+    <div class="card center-card">
+      <h1>No admin access</h1>
+      <p class="sub">This account is signed in, but it is not an Ortwin admin.
+        Ask the project owner to grant admin access, then sign in again.</p>
+      <button class="btn primary" id="deniedSignOut" type="button">Sign out</button>
+    </div>
+  </section>
+
+  <section id="appView" class="hidden">
+    <h1>Dermatologist verification</h1>
+    <p class="sub">Check the document, cross-check the licence with the national
+      register, then approve or reject. Approved doctors appear in the public
+      directory; rejected doctors see your note and can re-apply.</p>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs" role="tablist" aria-label="Admin sections">
+      <button class="tab active" data-view="queue" type="button">Review queue</button>
+      <button class="tab" data-view="users" type="button">Users</button>
+    </div>
+
+    <div id="queueView">
+      <div class="tabs" id="statusTabs" role="tablist" aria-label="Application status">
+        <button class="tab active" data-status="pending" type="button">Pending</button>
+        <button class="tab" data-status="verified" type="button">Verified</button>
+        <button class="tab" data-status="rejected" type="button">Rejected</button>
+        <button class="tab" data-status="all" type="button">All</button>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="queueSearch" placeholder="Search name, city, country, licence…">
+        <button class="btn" id="refreshBtn" type="button">↻ Refresh</button>
+      </div>
+      <div id="queueList"></div>
+    </div>
+
+    <div id="usersView" class="hidden">
+      <div class="toolbar">
+        <input type="search" id="userSearch" placeholder="Search username, name, city, country…">
+      </div>
+      <div class="card table-wrap" style="padding:6px 8px">
+        <table>
+          <thead><tr>
+            <th>User</th><th>Name</th><th>Location</th><th>Role</th><th>Admin</th><th>Joined</th>
+          </tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+        <div class="empty hidden" id="usersEmpty"><b>No users found</b>Try a different search.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Verification document">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <h2 style="margin:0;flex:1" id="modalTitle">Verification document</h2>
+      <a class="btn small" id="modalOpen" target="_blank" rel="noopener">Open in new tab</a>
+      <button class="btn small" id="modalClose" type="button">Close</button>
+    </div>
+    <div id="modalBody"></div>
+    <p class="note">Private document, shown through a signed link that expires in
+      10 minutes. Do not share it.</p>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+/* Ortwin Admin — single file. Only the publishable key ships here (public by
+   design); all real protection is Supabase RLS + the is_admin flag. */
+var SUPABASE_URL = "https://rtfqqslnyyviligdeifc.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_lqpWfmJNRI_jK0syNfRiUw_94CSd5tT";
+var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+var state = { user:null, profile:null, derms:[], users:[],
+              view:"queue", status:"pending", queueQuery:"", userQuery:"" };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function show(id){
+  ["loadingView","loginView","deniedView","appView"].forEach(function(v){
+    $(v).classList.toggle("hidden", v !== id);
+  });
+  var signedIn = !!state.user;
+  $("signOutBtn").classList.toggle("hidden", !signedIn);
+  $("who").classList.toggle("hidden", !signedIn);
+  if (signedIn) $("who").textContent = state.user.email || "";
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3400);
+}
+function fmtDate(v){
+  if (!v) return "—";
+  var d = new Date(v);
+  return isNaN(d) ? String(v) : d.toLocaleDateString(undefined,
+    { year:"numeric", month:"short", day:"numeric" });
+}
+function fullName(d){
+  return [d.first_name, d.last_name].filter(Boolean).join(" ").trim() || "Unnamed";
+}
+function initials(d){
+  return ((d.first_name||"?")[0] + ((d.last_name||"")[0] || "")).toUpperCase();
+}
+
+function gsearch(q){ return "https://www.google.com/search?q=" + encodeURIComponent(q); }
+var REGISTRIES = {
+  "morocco":{name:"Ordre National des Médecins (Morocco)",url:null,
+    q:"Ordre National des Médecins du Maroc annuaire médecin"},
+  "maroc":{alias:"morocco"},
+  "france":{name:"Annuaire Santé / RPPS (France)",url:"https://annuaire.sante.fr/"},
+  "belgium":{name:"INAMI / Ordre des médecins (Belgium)",url:null,
+    q:"INAMI recherche prestataire médecin Belgique numéro INAMI"},
+  "belgique":{alias:"belgium"}, "belgie":{alias:"belgium"},
+  "spain":{name:"CGCOM colegiados (Spain)",url:"https://www.cgcom.es/"},
+  "espagne":{alias:"spain"}, "espana":{alias:"spain"},
+  "italy":{name:"FNOMCeO albo medici (Italy)",url:"https://portale.fnomceo.it/"},
+  "italie":{alias:"italy"}, "italia":{alias:"italy"},
+  "germany":{name:"Bundesärztekammer / Ärztekammer (Germany)",
+    url:"https://www.bundesaerztekammer.de/"},
+  "allemagne":{alias:"germany"}, "deutschland":{alias:"germany"},
+  "united kingdom":{name:"GMC medical register (UK)",
+    url:"https://www.gmc-uk.org/registration-and-licensing/the-medical-register"},
+  "uk":{alias:"united kingdom"}, "great britain":{alias:"united kingdom"},
+  "royaume-uni":{alias:"united kingdom"}, "england":{alias:"united kingdom"},
+  "ireland":{name:"Medical Council register (Ireland)",
+    url:"https://www.medicalcouncil.ie/Check-the-Register/"},
+  "irlande":{alias:"ireland"},
+  "netherlands":{name:"BIG-register (Netherlands)",url:"https://english.bigregister.nl/"},
+  "pays-bas":{alias:"netherlands"}, "nederland":{alias:"netherlands"},
+  "switzerland":{name:"MedReg (Switzerland)",url:"https://www.medregom.admin.ch/"},
+  "suisse":{alias:"switzerland"}, "schweiz":{alias:"switzerland"},
+  "canada":{name:"Provincial medical register (Canada)",url:null,
+    q:"Canada provincial college of physicians register search doctor licence"},
+  "united states":{name:"FSMB Docinfo / state medical board (USA)",
+    url:"https://www.docinfo.org/"},
+  "usa":{alias:"united states"}, "united states of america":{alias:"united states"},
+  "etats-unis":{alias:"united states"},
+  "united arab emirates":{name:"DHA / DOH licence check (UAE)",url:null,
+    q:"UAE DHA DOH healthcare professional licence verification search"},
+  "uae":{alias:"united arab emirates"}, "emirats arabes unis":{alias:"united arab emirates"},
+  "saudi arabia":{name:"SCFHS (Saudi Arabia)",url:"https://www.scfhs.org.sa/"},
+  "arabie saoudite":{alias:"saudi arabia"},
+  "egypt":{name:"Egyptian Medical Syndicate (Egypt)",url:null,
+    q:"Egyptian Medical Syndicate doctor register search licence"},
+  "egypte":{alias:"egypt"},
+  "tunisia":{name:"Conseil National de l'Ordre des Médecins (Tunisia)",url:null,
+    q:"Conseil National Ordre des Médecins Tunisie annuaire médecin"},
+  "tunisie":{alias:"tunisia"},
+  "algeria":{name:"Conseil National de l'Ordre des Médecins (Algeria)",url:null,
+    q:"Ordre des médecins Algérie annuaire médecin inscrit"},
+  "algerie":{alias:"algeria"},
+  "senegal":{name:"Ordre National des Médecins (Senegal)",url:null,
+    q:"Ordre National des Médecins du Sénégal annuaire médecin"},
+  "cote d'ivoire":{name:"Ordre National des Médecins (Côte d'Ivoire)",url:null,
+    q:"Ordre National des Médecins Côte d'Ivoire annuaire médecin"},
+  "ivory coast":{alias:"cote d'ivoire"},
+  "nigeria":{name:"MDCN register (Nigeria)",url:"https://www.mdcn.gov.ng/"},
+  "south africa":{name:"HPCSA register (South Africa)",url:"https://www.hpcsa.co.za/"},
+  "afrique du sud":{alias:"south africa"},
+  "india":{name:"NMC Indian Medical Register (India)",
+    url:"https://www.nmc.org.in/information-desk/indian-medical-register/"},
+  "inde":{alias:"india"},
+  "pakistan":{name:"PMDC register (Pakistan)",url:"https://pmdc.pk/"},
+  "brazil":{name:"CFM busca médicos (Brazil)",url:"https://portal.cfm.org.br/busca-medicos/"},
+  "bresil":{alias:"brazil"}, "brasil":{alias:"brazil"},
+  "mexico":{name:"SEP cédula profesional (Mexico)",
+    url:"https://www.cedulaprofesional.sep.gob.mx/"},
+  "mexique":{alias:"mexico"},
+  "australia":{name:"AHPRA register (Australia)",
+    url:"https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx"},
+  "australie":{alias:"australia"}
+};
+function normCountry(c){
+  return String(c || "").trim().toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+function registryFor(country){
+  var entry = REGISTRIES[normCountry(country)];
+  if (entry && entry.alias) entry = REGISTRIES[entry.alias];
+  return entry || null;
+}
+function helperLinks(d){
+  var name = fullName(d);
+  var place = [d.city, d.country].filter(Boolean).join(" ");
+  var links = [];
+  var reg = registryFor(d.country);
+  if (reg && reg.url) {
+    links.push({ label:"🏛 " + reg.name, href:reg.url });
+  } else if (reg) {
+    links.push({ label:"🏛 " + reg.name + " (search)",
+      href:gsearch((reg.q || "") + " " + name) });
+  } else if (d.country) {
+    links.push({ label:"🏛 " + d.country + " medical register (search)",
+      href:gsearch(d.country + " national medical council register search doctor " + name) });
+  }
+  links.push({ label:"🔎 Google: doctor",
+    href:gsearch('"Dr ' + name + '" dermatologist ' + place) });
+  if (d.license_number) {
+    links.push({ label:"🔎 Google: licence number",
+      href:gsearch('"' + d.license_number + '" ' + (d.license_authority || d.country || "")) });
+  }
+  if (d.clinic_name) {
+    links.push({ label:"🔎 Google: clinic",
+      href:gsearch('"' + d.clinic_name + '" ' + place) });
+  }
+  return links;
+}
+
+async function loadAll(){
+  var dermRes = await sb.from("dermatologist_profiles").select("*")
+    .order("submitted_at", { ascending:false });
+  if (dermRes.error) throw dermRes.error;
+  state.derms = dermRes.data || [];
+  var userRes = await sb.from("profiles").select("*")
+    .order("created_at", { ascending:false });
+  if (userRes.error) throw userRes.error;
+  state.users = userRes.data || [];
+  renderAll();
+}
+function renderAll(){ renderStats(); renderQueue(); renderUsers(); }
+
+function renderStats(){
+  var pending = state.derms.filter(function(d){return d.verification_status==="pending";}).length;
+  var verified = state.derms.filter(function(d){return d.verification_status==="verified";}).length;
+  var rejected = state.derms.filter(function(d){return d.verification_status==="rejected";}).length;
+  var patients = state.users.filter(function(u){return (u.role||"patient")==="patient";}).length;
+  var doctors = state.users.filter(function(u){return u.role==="dermatologist";}).length;
+  var cards = [
+    { n:pending, label:"Pending review", cls: pending ? " attention" : "" },
+    { n:verified, label:"Verified dermatologists", cls:"" },
+    { n:rejected, label:"Rejected", cls:"" },
+    { n:state.users.length, label:"Total users", cls:"" },
+    { n:patients + " / " + doctors, label:"Patients / dermatologists", cls:"" }
+  ];
+  $("stats").innerHTML = cards.map(function(c){
+    return '<div class="stat' + c.cls + '"><b>' + esc(c.n) + "</b><span>" +
+      esc(c.label) + "</span></div>";
+  }).join("");
+}
+
+function field(label, value, copyable){
+  if (value == null || value === "" ||
+      (Array.isArray(value) && !value.length)) return "";
+  var text = Array.isArray(value) ? value.join(", ") : String(value);
+  return '<div class="field"><span>' + esc(label) + '</span><div class="val">' +
+    esc(text) + (copyable
+      ? '<button class="copy" type="button" data-copy="' + esc(text) + '">Copy</button>'
+      : "") + "</div></div>";
+}
+
+function dermCard(d){
+  var status = d.verification_status || "pending";
+  var links = helperLinks(d).map(function(l){
+    return '<a class="btn small" target="_blank" rel="noopener" href="' +
+      esc(l.href) + '">' + esc(l.label) + "</a>";
+  }).join("");
+  var checks = [
+    "Document name matches the applicant name",
+    "Licence / registration number looks real and matches the document",
+    "Issuing authority is a real medical council / authority for " + (d.country || "their country"),
+    "Document is in date (expiry checked if shown) and not obviously edited",
+    "Found in the national register, or a convincing reason it is not listed"
+  ].map(function(c){
+    return '<label class="check"><input type="checkbox"> <span>' + esc(c) + "</span></label>";
+  }).join("");
+  return '<article class="doc-card" data-uid="' + esc(d.user_id) + '">' +
+    '<div class="doc-head"><div class="avatar">' + esc(initials(d)) + "</div>" +
+      "<div><h3>Dr. " + esc(fullName(d)) + "</h3>" +
+      '<div class="meta">' + esc([d.specialty, d.city, d.country].filter(Boolean).join(" · ")) +
+      " · Applied " + esc(fmtDate(d.submitted_at || d.created_at)) + "</div></div>" +
+      '<span class="badge ' + esc(status) + '">' + esc(status) + "</span></div>" +
+    '<div class="grid">' +
+      field("First name", d.first_name, true) +
+      field("Last name", d.last_name, true) +
+      field("Country", d.country) +
+      field("City", d.city) +
+      field("Specialty", d.specialty) +
+      field("Clinic", d.clinic_name) +
+      field("Licence number", d.license_number, true) +
+      field("Issuing authority", d.license_authority, true) +
+      field("Professional email", d.professional_email, true) +
+      field("Languages", d.languages) +
+      field("Reviewed", d.reviewed_at ? fmtDate(d.reviewed_at) : "") +
+      field("Rejection note", status === "rejected" ? d.verification_note : "") +
+    "</div>" +
+    (d.bio ? '<p class="bio">' + esc(d.bio) + "</p>" : "") +
+    '<div class="helpers"><h4>✓ Verification checklist</h4>' + checks +
+      '<div class="links">' + links + "</div>" +
+      '<p class="note" style="margin:10px 0 0">Registry links open the official ' +
+      "register where one is known, otherwise a targeted search. Always confirm " +
+      "the licence there — a document alone can be faked.</p></div>" +
+    '<div class="actions">' +
+      (d.verification_doc_path
+        ? '<button class="btn" type="button" data-action="doc">📄 View document</button>'
+        : '<span class="note" style="margin:0">No document uploaded yet.</span>') +
+      (status !== "verified"
+        ? '<button class="btn approve" type="button" data-action="approve">✓ Approve</button>' : "") +
+      (status !== "rejected"
+        ? '<button class="btn reject" type="button" data-action="reject-toggle">✕ Reject…</button>' : "") +
+      (status !== "pending"
+        ? '<button class="btn" type="button" data-action="pending">↩ Back to pending</button>' : "") +
+    "</div>" +
+    '<div class="reject-box"><label style="margin-top:0" for="note-' + esc(d.user_id) +
+      '">Reason (shown to the doctor)</label>' +
+      '<textarea id="note-' + esc(d.user_id) +
+      '" placeholder="e.g. The document is unreadable — please upload a clear photo of your medical licence."></textarea>' +
+      '<div class="actions"><button class="btn reject" type="button" data-action="reject-confirm">' +
+      "Confirm rejection</button>" +
+      '<button class="btn" type="button" data-action="reject-cancel">Cancel</button></div></div>' +
+  "</article>";
+}
+
+function renderQueue(){
+  var q = state.queueQuery.trim().toLowerCase();
+  var list = state.derms.filter(function(d){
+    if (state.status !== "all" && (d.verification_status || "pending") !== state.status)
+      return false;
+    if (!q) return true;
+    return [fullName(d), d.city, d.country, d.license_number, d.specialty,
+            d.clinic_name, d.professional_email]
+      .filter(Boolean).join(" ").toLowerCase().indexOf(q) !== -1;
+  });
+  if (!list.length) {
+    var msg = state.status === "pending"
+      ? "<b>Nothing waiting 🎉</b>No dermatologist applications to review."
+      : "<b>No applications here</b>Nothing matches this tab" + (q ? " and search." : ".");
+    $("queueList").innerHTML = '<div class="card empty">' + msg + "</div>";
+    return;
+  }
+  $("queueList").innerHTML = list.map(dermCard).join("");
+}
+
+function renderUsers(){
+  var q = state.userQuery.trim().toLowerCase();
+  var list = state.users.filter(function(u){
+    if (!q) return true;
+    return [u.username, u.first_name, u.last_name, u.city, u.country, u.role]
+      .filter(Boolean).join(" ").toLowerCase().indexOf(q) !== -1;
+  });
+  $("usersEmpty").classList.toggle("hidden", list.length > 0);
+  $("usersBody").innerHTML = list.map(function(u){
+    var name = [u.first_name, u.last_name].filter(Boolean).join(" ");
+    var loc = [u.city, u.country].filter(Boolean).join(", ");
+    return "<tr><td>" + (u.username ? "@" + esc(u.username) : "—") + "</td>" +
+      "<td>" + esc(name || "—") + "</td><td>" + esc(loc || "—") + "</td>" +
+      '<td><span class="pill">' + esc(u.role || "patient") + "</span></td>" +
+      "<td>" + (u.is_admin ? '<span class="pill admin">admin</span>' : "—") + "</td>" +
+      "<td>" + esc(fmtDate(u.created_at)) + "</td></tr>";
+  }).join("");
+}
+
+async function setStatus(d, status, note){
+  var patch = { verification_status: status, reviewed_at: new Date().toISOString() };
+  if (status === "rejected") patch.verification_note = note || null;
+  if (status === "verified") patch.verification_note = null;
+  var res = await sb.from("dermatologist_profiles").update(patch)
+    .eq("user_id", d.user_id).select().single();
+  if (res.error) throw res.error;
+  var i = state.derms.findIndex(function(x){ return x.user_id === d.user_id; });
+  if (i >= 0) state.derms[i] = res.data;
+  renderAll();
+}
+async function viewDocument(d){
+  var res = await sb.storage.from("verification-docs")
+    .createSignedUrl(d.verification_doc_path, 600);
+  if (res.error) throw res.error;
+  var url = res.data.signedUrl;
+  $("modalTitle").textContent = "Document — Dr. " + fullName(d);
+  $("modalOpen").href = url;
+  var path = String(d.verification_doc_path || "").toLowerCase();
+  if (/\.(png|jpe?g|webp|gif|heic)$/.test(path)) {
+    $("modalBody").innerHTML = '<img alt="Verification document" src="' + esc(url) + '">';
+  } else if (/\.pdf$/.test(path)) {
+    $("modalBody").innerHTML = '<iframe title="Verification document" src="' + esc(url) + '"></iframe>';
+  } else {
+    $("modalBody").innerHTML = '<p class="note">Preview not available for this file ' +
+      'type — use “Open in new tab”.</p>';
+  }
+  $("modal").classList.add("open");
+}
+
+$("queueList").addEventListener("click", async function(e){
+  var copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    try { await navigator.clipboard.writeText(copyBtn.getAttribute("data-copy"));
+      toast("Copied ✓"); }
+    catch (_) { toast("Copy failed — select the text manually."); }
+    return;
+  }
+  var btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  var card = btn.closest("[data-uid]");
+  var d = state.derms.find(function(x){ return x.user_id === card.getAttribute("data-uid"); });
+  if (!d) return;
+  var action = btn.getAttribute("data-action");
+  if (action === "reject-toggle") {
+    card.querySelector(".reject-box").style.display = "block";
+    card.querySelector("textarea").focus();
+    return;
+  }
+  if (action === "reject-cancel") {
+    card.querySelector(".reject-box").style.display = "none";
+    return;
+  }
+  btn.disabled = true;
+  try {
+    if (action === "doc") await viewDocument(d);
+    else if (action === "approve") {
+      if (!confirm("Approve Dr. " + fullName(d) + "?\n\nThey will get the verified " +
+        "badge and appear in the public directory for " +
+        ([d.city, d.country].filter(Boolean).join(", ") || "their area") + ".")) return;
+      await setStatus(d, "verified");
+      toast("✓ Dr. " + fullName(d) + " is now verified.");
+    } else if (action === "reject-confirm") {
+      var note = card.querySelector("textarea").value.trim();
+      if (!note) { toast("Write a short reason — the doctor will see it."); return; }
+      await setStatus(d, "rejected", note);
+      toast("Application rejected. The doctor can see your note.");
+    } else if (action === "pending") {
+      await setStatus(d, "pending");
+      toast("Moved back to pending.");
+    }
+  } catch (err) {
+    toast("Something went wrong: " + (err && err.message ? err.message : err));
+  } finally { btn.disabled = false; }
+});
+
+document.querySelectorAll("[data-view]").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    state.view = tab.getAttribute("data-view");
+    document.querySelectorAll("[data-view]").forEach(function(t){
+      t.classList.toggle("active", t === tab); });
+    $("queueView").classList.toggle("hidden", state.view !== "queue");
+    $("usersView").classList.toggle("hidden", state.view !== "users");
+  });
+});
+document.querySelectorAll("#statusTabs .tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    state.status = tab.getAttribute("data-status");
+    document.querySelectorAll("#statusTabs .tab").forEach(function(t){
+      t.classList.toggle("active", t === tab); });
+    renderQueue();
+  });
+});
+$("queueSearch").addEventListener("input", function(e){
+  state.queueQuery = e.target.value; renderQueue(); });
+$("userSearch").addEventListener("input", function(e){
+  state.userQuery = e.target.value; renderUsers(); });
+$("refreshBtn").addEventListener("click", async function(){
+  this.disabled = true;
+  try { await loadAll(); toast("Refreshed ✓"); }
+  catch (err) { toast("Refresh failed: " + (err.message || err)); }
+  finally { this.disabled = false; }
+});
+$("modalClose").addEventListener("click", function(){
+  $("modal").classList.remove("open"); $("modalBody").innerHTML = ""; });
+$("modal").addEventListener("click", function(e){
+  if (e.target === this) { this.classList.remove("open"); $("modalBody").innerHTML = ""; } });
+
+async function signOut(){
+  await sb.auth.signOut();
+  state.user = null; state.profile = null; state.derms = []; state.users = [];
+  show("loginView");
+}
+$("signOutBtn").addEventListener("click", signOut);
+$("deniedSignOut").addEventListener("click", signOut);
+
+$("loginForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var btn = $("loginBtn"), errBox = $("loginError");
+  btn.disabled = true; btn.textContent = "Signing in…"; errBox.style.display = "none";
+  try {
+    var res = await sb.auth.signInWithPassword({
+      email: $("email").value.trim(), password: $("password").value });
+    if (res.error) throw res.error;
+    await enterApp(res.data.user);
+  } catch (err) {
+    errBox.textContent = (err && err.message) ||
+      "Sign-in failed. Check the email and password.";
+    errBox.style.display = "block";
+  } finally { btn.disabled = false; btn.textContent = "Sign in"; }
+});
+
+async function enterApp(user){
+  state.user = user;
+  show("loadingView");
+  var res = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  if (res.error) { /* defensive: PK might be user_id */
+    res = await sb.from("profiles").select("*").eq("user_id", user.id).maybeSingle();
+  }
+  if (res.error) throw res.error;
+  state.profile = res.data;
+  if (!res.data || res.data.is_admin !== true) { show("deniedView"); return; }
+  await loadAll();
+  show("appView");
+}
+
+(async function init(){
+  try {
+    var res = await sb.auth.getSession();
+    var user = res.data && res.data.session && res.data.session.user;
+    if (user) await enterApp(user);
+    else show("loginView");
+  } catch (err) {
+    show("loginView");
+    var errBox = $("loginError");
+    errBox.textContent = "Could not reach the server: " + (err.message || err);
+    errBox.style.display = "block";
+  }
+})();
+</script>
+</body>
+</html>
