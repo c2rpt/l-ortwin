@@ -409,10 +409,6 @@ select{font-family:inherit;font-size:14.5px;padding:12px 13px;border:1.5px solid
 .public-intro{margin:0 0 20px;text-align:center}
 .public-intro>p{color:var(--ink2);font-size:14.5px;line-height:1.6}
 .public-intro>p b{color:var(--ink)}
-.public-features{list-style:none;margin:16px 0 0;padding:14px 16px;display:grid;gap:9px;text-align:left;background:rgba(237,233,248,.55);border:1px solid var(--line);border-radius:20px}
-.public-features li{position:relative;padding-left:22px;color:var(--ink2);font-size:13.5px;line-height:1.45}
-.public-features li::before{content:"";position:absolute;left:2px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--violet)}
-.public-features b{color:var(--ink);font-weight:600}
 .public-note{margin-top:12px;font-size:12.5px;color:var(--ink2);line-height:1.55}
 .auth-card{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:22px}
 .auth-card h2{font-size:25px;margin-bottom:7px}.auth-card .lead{color:var(--ink2);font-size:14.5px;margin-bottom:18px}
@@ -732,7 +728,7 @@ input:focus{border-color:var(--lav2);outline:none;box-shadow:0 0 0 3px rgba(108,
 [dir="rtl"] .row,[dir="rtl"] .acc-head,[dir="rtl"] .factor,[dir="rtl"] .scen,[dir="rtl"] .derm-card,
 [dir="rtl"] .feel,[dir="rtl"] .choice,[dir="rtl"] .prod-card,[dir="rtl"] .frow2,[dir="rtl"] .lang-opt{text-align:right}
 [dir="rtl"] .cmp-table th,[dir="rtl"] .cmp-table td{text-align:right}
-[dir="rtl"] .public-features,[dir="rtl"] .legal-doc{text-align:right}
+[dir="rtl"] .legal-doc{text-align:right}
 [dir="rtl"] .row .val,[dir="rtl"] .acc-head .chev,[dir="rtl"] .factor .fword,[dir="rtl"] .scen .pick,
 [dir="rtl"] .derm-card .chev,[dir="rtl"] .feel .check,[dir="rtl"] .sheet-close,[dir="rtl"] .add-btn,
 [dir="rtl"] .evidence-btn,[dir="rtl"] .home-top .avatar,[dir="rtl"] .ob-top span,[dir="rtl"] .quality .qcount,
@@ -742,8 +738,6 @@ input:focus{border-color:var(--lav2);outline:none;box-shadow:0 0 0 3px rgba(108,
 [dir="rtl"] .timeline{padding-left:0;padding-right:22px}
 [dir="rtl"] .timeline::before{left:auto;right:5px}
 [dir="rtl"] .tl::before{left:auto;right:-21px}
-[dir="rtl"] .public-features li{padding-left:0;padding-right:22px}
-[dir="rtl"] .public-features li::before{left:auto;right:2px}
 [dir="rtl"] .legal-doc ul{padding-left:0;padding-right:20px}
 [dir="rtl"] .input-wrap input{padding-right:14px;padding-left:52px}
 [dir="rtl"] .eye{right:auto;left:5px}
@@ -850,8 +844,6 @@ input[type=text],input[type=email],input[type=password],input[type=search],texta
   .welcome-wrap .auth-logo{width:50px;height:50px;margin-bottom:11px}
   .public-intro{margin-bottom:16px}
   .public-intro>p{font-size:14px}
-  .public-features{padding:12px 14px;gap:8px;border-radius:17px;margin-top:13px}
-  .public-features li{font-size:13px}
   .auth-card{border-radius:24px;padding:19px}
   .auth-card h2{font-size:22px}
   .auth-card .lead{font-size:14px;margin-bottom:15px}
@@ -983,7 +975,6 @@ input[type=text],input[type=email],input[type=password],input[type=search],texta
 [data-theme="dark"] .prod-card{background:var(--card)} /* product photos stay on white tiles */
 [data-theme="dark"] .derm-report{background:var(--card)}
 [data-theme="dark"] .auth-card{background:rgba(34,30,46,.9)}
-[data-theme="dark"] .public-features{background:rgba(46,40,71,.55)}
 [data-theme="dark"] .status-card{background:linear-gradient(165deg,#2b2447 0%,#22314a 58%,#21382c 100%);border-color:var(--line)}
 [data-theme="dark"] .twin-viz,[data-theme="dark"] .twin-hero{background:linear-gradient(170deg,#2b2447,#1f2c44 62%,#21382c);border-color:var(--line)}
 [data-theme="dark"] .sim-banner{background:linear-gradient(160deg,#2b2447,#21382c)}
@@ -1070,11 +1061,6 @@ input[type=text],input[type=email],input[type=password],input[type=search],texta
       <div class="auth-brand"><svg class="auth-logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="50" r="25" fill="none" stroke="#6c5fb5" stroke-width="7"/><circle cx="62" cy="50" r="25" fill="none" stroke="#a99fd8" stroke-width="7"/><circle cx="51" cy="50" r="4" fill="#2a2733"/></svg><h1>ORTWIN</h1><div class="sub">SKIN TWIN</div><p class="serif">Get to know your skin.</p></div>
       <div class="public-intro">
         <p><b>Ortwin</b> is your personal Skin Twin. It learns how your skin responds to daily life by connecting your check-ins and exposures to the patterns that follow.</p>
-        <ul class="public-features">
-          <li><b>Daily check-ins</b> — how your skin feels, plus sleep, stress and routine.</li>
-          <li><b>Exposure tracking</b> — handwashing, gloves, UV, dry air and more.</li>
-          <li><b>Patterns &amp; simulations</b> — see what your Twin is learning and test &ldquo;what if&rdquo; changes.</li>
-        </ul>
         <p class="public-note">A student prototype created for L'Oréal Brandstorm 2027. Ortwin is not a medical device and does not diagnose or treat skin conditions.</p>
       </div>
       <noscript><p class="public-note" style="text-align:center">Ortwin needs JavaScript to run — please enable it to create an account, log in, or explore the demo.</p></noscript>
@@ -1118,9 +1104,7 @@ var I18N_DICT=[
 ["(optional)","(facultatif)","(اختياري)"],["(comma separated)","(séparés par des virgules)","(مفصولة بفواصل)"],["optional","facultatif","اختياري"],
 ["Get to know your skin.","Apprenez à connaître votre peau.","تعرّف على بشرتك."],
 ["is your personal Skin Twin. It learns how your skin responds to daily life by connecting your check-ins and exposures to the patterns that follow.","est votre Skin Twin personnel. Il apprend comment votre peau réagit au quotidien en reliant vos bilans et vos expositions aux tendances qui suivent.","هو توأم بشرتك الشخصي. يتعلّم كيف تستجيب بشرتك للحياة اليومية بربط تقاريرك اليومية وتعرّضاتك بالأنماط التي تليها."],
-["Daily check-ins","Bilans quotidiens","التقارير اليومية"],["— how your skin feels, plus sleep, stress and routine.","— comment votre peau se sent, plus le sommeil, le stress et la routine.","— كيف تشعر بشرتك، إضافة إلى النوم والتوتر والروتين."],
-["Exposure tracking","Suivi des expositions","تتبّع التعرّضات"],["— handwashing, gloves, UV, dry air and more.","— lavage des mains, gants, UV, air sec et plus.","— غسل اليدين والقفازات والأشعة فوق البنفسجية والهواء الجاف وغيرها."],
-["Patterns & simulations","Tendances et simulations","الأنماط والمحاكاة"],["— see what your Twin is learning and test “what if” changes.","— voyez ce que votre Twin apprend et testez des scénarios « et si… ».","— اكتشف ما يتعلّمه توأمك وجرّب تغييرات «ماذا لو»."],
+["Daily check-ins","Bilans quotidiens","التقارير اليومية"],["Exposure tracking","Suivi des expositions","تتبّع التعرّضات"],
 ["A student prototype created for L'Oréal Brandstorm 2027. Ortwin is not a medical device and does not diagnose or treat skin conditions.","Un prototype étudiant créé pour L'Oréal Brandstorm 2027. Ortwin n'est pas un dispositif médical et ne diagnostique ni ne traite les affections cutanées.","نموذج أولي طلابي أُنشئ لمسابقة L'Oréal Brandstorm 2027. Ortwin ليس جهازاً طبياً ولا يشخّص حالات البشرة ولا يعالجها."],
 ["A student prototype created for L’Oréal Brandstorm 2027. Ortwin is not a medical device and does not diagnose or treat skin conditions.","Un prototype étudiant créé pour L'Oréal Brandstorm 2027. Ortwin n'est pas un dispositif médical et ne diagnostique ni ne traite les affections cutanées.","نموذج أولي طلابي أُنشئ لمسابقة L'Oréal Brandstorm 2027. Ortwin ليس جهازاً طبياً ولا يشخّص حالات البشرة ولا يعالجها."],
 ["Ortwin needs JavaScript to run — please enable it to create an account, log in, or explore the demo.","Ortwin a besoin de JavaScript — activez-le pour créer un compte, vous connecter ou explorer la démo.","يحتاج Ortwin إلى JavaScript ليعمل — فعّله لإنشاء حساب أو تسجيل الدخول أو استكشاف العرض التجريبي."],
@@ -3232,7 +3216,7 @@ function renderAuth(){
     html='<div class="auth-wrap"><div class="loading-screen">'+brandHTML("Get to know your skin.")+'<p class="muted">Checking your secure session…</p></div></div>';
   } else if(s==="welcome"){
     html='<div class="auth-wrap welcome-wrap">'+brandHTML("Get to know your skin.")+
-      '<div class="public-intro">'+'<p><b>Ortwin</b> is your personal Skin Twin. It learns how your skin responds to daily life by connecting your check-ins and exposures to the patterns that follow.</p>'+'<ul class="public-features">'+'<li><b>Daily check-ins</b> — how your skin feels, plus sleep, stress and routine.</li>'+'<li><b>Exposure tracking</b> — handwashing, gloves, UV, dry air and more.</li>'+'<li><b>Patterns &amp; simulations</b> — see what your Twin is learning and test &ldquo;what if&rdquo; changes.</li>'+'</ul>'+'<p class="public-note">A student prototype created for L&rsquo;Oréal Brandstorm 2027. Ortwin is not a medical device and does not diagnose or treat skin conditions.</p>'+'</div>'+
+      '<div class="public-intro">'+'<p><b>Ortwin</b> is your personal Skin Twin. It learns how your skin responds to daily life by connecting your check-ins and exposures to the patterns that follow.</p>'+'<p class="public-note">A student prototype created for L&rsquo;Oréal Brandstorm 2027. Ortwin is not a medical device and does not diagnose or treat skin conditions.</p>'+'</div>'+
       '<div class="auth-actions">'+authMessages()+
       '<button class="btn btn-p" data-action="auth-screen" data-arg="register">Create an account</button>'+
       '<button class="btn btn-soft" data-action="auth-screen" data-arg="register-derm">'+icon("i-steth")+'Sign up as a dermatologist</button>'+
