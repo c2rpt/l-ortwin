@@ -104,6 +104,14 @@
   .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;
     background:var(--lav-soft);color:var(--lav-deep)}
   .pill.admin{background:var(--ink);color:#fff}
+  .pill.owner{background:linear-gradient(135deg,#c9a227,#8a6d1a);color:#fff;
+    box-shadow:0 1px 6px rgba(160,120,20,.35)}
+  .role-badge{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;
+    font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+  .role-badge.owner{background:linear-gradient(135deg,#c9a227,#8a6d1a);color:#fff}
+  .role-badge.admin{background:var(--ink);color:#fff}
+  .btn.promote{background:var(--lav-deep);border-color:var(--lav-deep);color:#fff}
+  .btn.demote{background:#fff;border-color:#eec5c2;color:var(--bad)}
   .table-wrap{overflow-x:auto}
   #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
     background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-size:14px;
@@ -162,7 +170,7 @@
     <div class="card center-card">
       <h1>No admin access</h1>
       <p class="sub">This account is signed in, but it is not an Ortwin admin.
-        Ask the project owner to grant admin access, then sign in again.</p>
+        Ask the owner to promote your account to admin, then sign in again.</p>
       <button class="btn primary" id="deniedSignOut" type="button">Sign out</button>
     </div>
   </section>
@@ -198,10 +206,11 @@
       <div class="toolbar">
         <input type="search" id="userSearch" placeholder="Search username, name, city, country…">
       </div>
+      <p class="note hidden" id="promoteNote" style="margin:0 0 12px"></p>
       <div class="card table-wrap" style="padding:6px 8px">
         <table>
           <thead><tr>
-            <th>User</th><th>Name</th><th>Location</th><th>Role</th><th>Admin</th><th>Joined</th>
+            <th>User</th><th>Name</th><th>Location</th><th>Role</th><th>Access</th><th>Joined</th><th></th>
           </tr></thead>
           <tbody id="usersBody"></tbody>
         </table>
@@ -249,7 +258,13 @@ function show(id){
   var signedIn = !!state.user;
   $("signOutBtn").classList.toggle("hidden", !signedIn);
   $("who").classList.toggle("hidden", !signedIn);
-  if (signedIn) $("who").textContent = state.user.email || "";
+  if (signedIn) {
+    var isOwner = !!(state.profile && state.profile.is_owner === true);
+    var isAdmin = !!(state.profile && state.profile.is_admin === true);
+    $("who").innerHTML = esc(state.user.email || "") +
+      (isOwner ? '<span class="role-badge owner">★ Owner</span>'
+       : isAdmin ? '<span class="role-badge admin">Admin</span>' : "");
+  }
 }
 var toastTimer = null;
 function toast(msg){
@@ -393,12 +408,14 @@ function renderStats(){
   var rejected = state.derms.filter(function(d){return d.verification_status==="rejected";}).length;
   var patients = state.users.filter(function(u){return (u.role||"patient")==="patient";}).length;
   var doctors = state.users.filter(function(u){return u.role==="dermatologist";}).length;
+  var admins = state.users.filter(function(u){return u.is_admin === true || u.is_owner === true;}).length;
   var cards = [
     { n:pending, label:"Pending review", cls: pending ? " attention" : "" },
     { n:verified, label:"Verified dermatologists", cls:"" },
     { n:rejected, label:"Rejected", cls:"" },
     { n:state.users.length, label:"Total users", cls:"" },
-    { n:patients + " / " + doctors, label:"Patients / dermatologists", cls:"" }
+    { n:patients + " / " + doctors, label:"Patients / dermatologists", cls:"" },
+    { n:admins, label:"Admins (incl. owner)", cls:"" }
   ];
   $("stats").innerHTML = cards.map(function(c){
     return '<div class="stat' + c.cls + '"><b>' + esc(c.n) + "</b><span>" +
@@ -498,8 +515,17 @@ function renderQueue(){
   $("queueList").innerHTML = list.map(dermCard).join("");
 }
 
+function profileId(u){ return u.id || u.user_id || ""; }
+function isOwnerUser(){ return !!(state.profile && state.profile.is_owner === true); }
+
 function renderUsers(){
   var q = state.userQuery.trim().toLowerCase();
+  var owner = isOwnerUser();
+  var note = $("promoteNote");
+  note.classList.remove("hidden");
+  note.textContent = owner
+    ? "As owner, you can promote users to admin or remove admin access. Admins can review dermatologists and see the user list; only you can change who is an admin."
+    : "Only the owner can promote admins.";
   var list = state.users.filter(function(u){
     if (!q) return true;
     return [u.username, u.first_name, u.last_name, u.city, u.country, u.role]
@@ -509,11 +535,23 @@ function renderUsers(){
   $("usersBody").innerHTML = list.map(function(u){
     var name = [u.first_name, u.last_name].filter(Boolean).join(" ");
     var loc = [u.city, u.country].filter(Boolean).join(", ");
+    var access = u.is_owner === true
+      ? '<span class="pill owner">★ Owner</span>'
+      : u.is_admin === true ? '<span class="pill admin">admin</span>' : "—";
+    var action = "";
+    if (owner && u.is_owner !== true) {
+      action = u.is_admin === true
+        ? '<button class="btn small demote" type="button" data-admin-action="demote" data-uid="' +
+            esc(profileId(u)) + '">Remove admin</button>'
+        : '<button class="btn small promote" type="button" data-admin-action="promote" data-uid="' +
+            esc(profileId(u)) + '">Make admin</button>';
+    }
     return "<tr><td>" + (u.username ? "@" + esc(u.username) : "—") + "</td>" +
       "<td>" + esc(name || "—") + "</td><td>" + esc(loc || "—") + "</td>" +
       '<td><span class="pill">' + esc(u.role || "patient") + "</span></td>" +
-      "<td>" + (u.is_admin ? '<span class="pill admin">admin</span>' : "—") + "</td>" +
-      "<td>" + esc(fmtDate(u.created_at)) + "</td></tr>";
+      "<td>" + access + "</td>" +
+      "<td>" + esc(fmtDate(u.created_at)) + "</td>" +
+      "<td>" + action + "</td></tr>";
   }).join("");
 }
 
@@ -546,6 +584,38 @@ async function viewDocument(d){
   }
   $("modal").classList.add("open");
 }
+
+$("usersBody").addEventListener("click", async function(e){
+  var btn = e.target.closest("[data-admin-action]");
+  if (!btn) return;
+  if (!isOwnerUser()) { toast("Only the owner can promote admins."); return; }
+  var uid = btn.getAttribute("data-uid");
+  var makeAdmin = btn.getAttribute("data-admin-action") === "promote";
+  var u = state.users.find(function(x){ return String(profileId(x)) === String(uid); });
+  if (!u) return;
+  var label = u.username ? "@" + u.username
+    : ([u.first_name, u.last_name].filter(Boolean).join(" ") || "this user");
+  var msg = makeAdmin
+    ? "Make " + label + " an admin?\n\nThey will be able to sign in here, " +
+      "review dermatologist applications and documents, approve/reject doctors, " +
+      "and see the user list. Only you, the owner, can undo this."
+    : "Remove admin access from " + label + "?\n\nThey will immediately lose " +
+      "access to this admin site. Their Ortwin account stays unchanged.";
+  if (!confirm(msg)) return;
+  btn.disabled = true;
+  try {
+    var res = await sb.rpc("set_admin",
+      { target_user: uid, make_admin: makeAdmin });
+    if (res.error) throw res.error;
+    toast(makeAdmin ? "✓ " + label + " is now an admin."
+                    : label + " is no longer an admin.");
+    await loadAll();
+  } catch (err) {
+    toast("Could not update admin access: " +
+      (err && err.message ? err.message : err));
+    btn.disabled = false;
+  }
+});
 
 $("queueList").addEventListener("click", async function(e){
   var copyBtn = e.target.closest("[data-copy]");
@@ -658,7 +728,8 @@ async function enterApp(user){
   }
   if (res.error) throw res.error;
   state.profile = res.data;
-  if (!res.data || res.data.is_admin !== true) { show("deniedView"); return; }
+  if (!res.data || (res.data.is_admin !== true && res.data.is_owner !== true)) {
+    show("deniedView"); return; }
   await loadAll();
   show("appView");
 }
