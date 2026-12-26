@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>NAYDA SKIN TWIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2; --card:#fff; --ink:#2a2733; --ink2:#625e70; --ink3:#97929f;
+  --lav:#ede9f8; --lav2:#d9d1f0; --violet:#6c5fb5; --violet-d:#55479c;
+  --blue:#e2ebf5; --blue-d:#4a6fa5; --sage:#e5f0e8; --sage-d:#3e7d5a;
+  --peach:#fbeee2; --peach-d:#ad6834; --rose:#f9e8ea; --rose-d:#a8505f;
+  --line:#ece7de; --shadow:0 1px 2px rgba(42,39,51,.04),0 14px 32px -18px rgba(42,39,51,.18);
+  --nav-h:74px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font-family:"DM Sans",-apple-system,system-ui,sans-serif;color:var(--ink);font-size:16px;
+  background:radial-gradient(720px 520px at 18% 8%,#e9e3f6 0,transparent 60%),
+             radial-gradient(760px 560px at 86% 92%,#dfe9f4 0,transparent 60%),#f3efe8}
+h1,h2,h3{margin:0;line-height:1.18;letter-spacing:-.015em;font-weight:600}
+p{margin:0;line-height:1.55}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:15px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(108,95,181,.45);outline-offset:2px}
+svg.ic{width:21px;height:21px;flex:none}
+.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:0}
+.muted{color:var(--ink2)} .small{font-size:13.5px}
+.tiny{font-size:12px;color:var(--ink3);line-height:1.55}
+
+/* ---------- phone shell ---------- */
+.stage{min-height:100dvh;display:grid;place-items:center;padding:26px 16px}
+.phone{position:relative;width:min(412px,100vw);height:min(880px,calc(100dvh - 52px));min-height:560px;
+  background:var(--bg);border-radius:46px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 0 0 10px #211e2a,0 0 0 12px #3a3648,0 44px 90px -30px rgba(42,39,51,.5)}
+.screens{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;
+  padding-top:max(env(safe-area-inset-top,0px),10px)}
+.screens::-webkit-scrollbar{display:none}
+.view{display:none;padding:14px 20px 28px}
+.view.on{display:block;animation:screenIn .32s ease}
+@keyframes screenIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media (max-width:520px){
+  .stage{padding:0}
+  .phone{width:100vw;height:100dvh;min-height:0;border-radius:0;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- bottom nav ---------- */
+.bottomnav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30;
+  padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottomnav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;
+  border-radius:18px;font-size:10.5px;font-weight:600;color:var(--ink3);min-height:56px;transition:color .18s,background .18s}
+.bottomnav button .ic{width:23px;height:23px}
+.bottomnav button.on{color:var(--violet-d);background:var(--lav)}
+.bottomnav button:active{transform:scale(.96)}
+
+/* ---------- shared bits ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:14px 22px;
+  border-radius:99px;font-weight:600;font-size:16px;transition:background .18s,transform .12s;text-decoration:none}
+.btn:active{transform:scale(.985)}
+.btn-p{background:var(--violet);color:#fff;box-shadow:0 14px 26px -12px rgba(108,95,181,.65)}
+.btn-p:hover{background:var(--violet-d)}
+.btn-o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-soft{background:var(--lav);color:var(--violet-d)}
+.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--lav);color:var(--violet-d)}
+.tag.blue{background:var(--blue);color:var(--blue-d)} .tag.sage{background:var(--sage);color:var(--sage-d)}
+.tag.peach{background:var(--peach);color:var(--peach-d)} .tag.grey{background:#f1ede5;color:var(--ink2)}
+.icon-tile{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;flex:none}
+.icon-tile.lav{background:var(--lav);color:var(--violet-d)} .icon-tile.blue{background:var(--blue);color:var(--blue-d)}
+.icon-tile.sage{background:var(--sage);color:var(--sage-d)} .icon-tile.peach{background:var(--peach);color:var(--peach-d)}
+.icon-tile.rose{background:var(--rose);color:var(--rose-d)}
+.screen-head{margin:8px 2px 18px}
+.screen-head h1{font-size:30px}
+.screen-head p{color:var(--ink2);margin-top:6px;font-size:15px}
+.note{display:flex;gap:11px;background:var(--blue);border-radius:18px;padding:14px 16px;font-size:13.5px;line-height:1.55}
+.note .ic{color:var(--blue-d);width:19px;height:19px;margin-top:1px}
+.note.warm{background:var(--peach)} .note.warm .ic{color:var(--peach-d)}
+.note.good{background:var(--sage)} .note.good .ic{color:var(--sage-d)}
+details.more{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+details.more summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--violet-d);padding:11px 0;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";margin-left:auto;font-size:19px;font-weight:400;color:var(--ink3)}
+details.more[open] summary::after{content:"–"}
+details.more .more-body{padding:2px 0 8px;color:var(--ink2);font-size:14px;line-height:1.6}
+.track{display:block;height:8px;border-radius:99px;background:#f0ece3;overflow:hidden}
+.track>i{display:block;height:100%;border-radius:99px;transition:width .7s ease}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:10px 16px;border-radius:99px;font-weight:500;font-size:13.5px;background:#fff;
+  box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink2);transition:.15s}
+.chip.on{background:var(--ink);color:#fff;box-shadow:none}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}
+.av-s{background:linear-gradient(140deg,#8aa8cf,#5f7fa8)} .av-a{background:linear-gradient(140deg,#d29a78,#b06f4c)}
+.toast{position:absolute;left:50%;bottom:calc(var(--nav-h) + 18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:99px;font-weight:500;
+  font-size:14px;box-shadow:var(--shadow);z-index:90;transition:.32s;width:max-content;max-width:88%;text-align:center;opacity:0;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- home ---------- */
+.home-top{display:flex;align-items:center;gap:10px;margin:2px 2px 16px}
+.home-top .mark{width:30px;height:30px}
+.home-top b{letter-spacing:.17em;font-size:14px;display:block;line-height:1.1}
+.home-top span{font-size:8px;letter-spacing:.3em;color:var(--violet);font-weight:700}
+.home-top .avatar{margin-left:auto;width:42px;height:42px;font-size:13px}
+.greet{font-size:29px}
+.greet-sub{color:var(--ink2);margin:6px 0 16px;font-size:15.5px}
+.status-card{text-align:center;padding:20px 22px 20px;
+  background:linear-gradient(165deg,#f1edfb 0%,#e7edf7 58%,#eef3ee 100%);border-color:#e3ddf2}
+.status-card .lbl{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--violet-d)}
+.orb{position:relative;width:100px;height:100px;margin:14px auto 12px}
+.orb .core{position:absolute;inset:14px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 32% 28%,#b7a9e6,#7a6cc4 55%,#5b4ea6);
+  box-shadow:0 18px 34px -14px rgba(108,95,181,.7);animation:breathe 4.5s ease-in-out infinite}
+.orb .core .ic{width:36px;height:36px}
+.orb .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(108,95,181,.4);animation:spin 26s linear infinite}
+.orb .ring2{position:absolute;inset:6px;border-radius:50%;border:1.5px solid rgba(74,111,165,.28)}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status-card h2{font-size:25px}
+.status-card p{color:var(--ink2);font-size:14.5px;margin-top:7px}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.mini-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+  padding:14px;text-align:left;width:100%;min-height:104px;display:flex;flex-direction:column;gap:6px}
+.mini-card:active{transform:scale(.98)}
+.mini-card small{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+.mini-card b{font-size:15.5px;line-height:1.3}
+.mini-card p{font-size:12.5px;color:var(--ink2);line-height:1.45}
+.home-insight{display:flex;gap:11px;align-items:flex-start;padding:16px 6px 2px;color:var(--ink2);font-size:14px}
+.home-insight .ic{color:var(--violet);width:19px;height:19px;margin-top:2px}
+
+/* ---------- twin ---------- */
+.twin-viz{padding:10px 8px 4px;background:linear-gradient(170deg,#f4f1fc,#edf1f8);border-color:#e4def3}
+.twin-viz svg{width:100%;height:auto;display:block}
+.viz-node{cursor:pointer}
+.viz-node circle.halo{fill:#fff;stroke:var(--line);stroke-width:1.5;transition:.2s}
+.viz-node.on circle.halo{stroke:var(--violet);stroke-width:2.5}
+.viz-node text{font-family:"DM Sans",sans-serif;font-size:10.5px;font-weight:600;fill:var(--ink2);text-anchor:middle}
+.viz-node.on text{fill:var(--violet-d)}
+.viz-core{animation:breathe 5s ease-in-out infinite;transform-origin:180px 118px}
+.viz-ring{animation:spin 34s linear infinite;transform-origin:180px 118px}
+.factor-detail{padding:4px 14px 16px;text-align:center}
+.factor-detail b{font-size:16px}
+.factor-detail p{color:var(--ink2);font-size:14px;margin-top:5px}
+.flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0 4px;padding-top:4px}
+.flow::before{content:"";position:absolute;left:12%;right:12%;top:25px;height:2px;background:var(--lav2);border-radius:2px}
+.flow .dot{position:absolute;top:21px;left:12%;width:10px;height:10px;border-radius:50%;background:var(--violet);
+  box-shadow:0 0 0 4px rgba(108,95,181,.18);animation:travel 4.8s ease-in-out infinite}
+@keyframes travel{0%{left:11%}33%{left:37%}66%{left:62%}100%{left:86%}}
+.flow-step{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px}
+.flow-step .icon-tile{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--lav2);z-index:1}
+.flow-step b{font-size:11.5px;line-height:1.3;font-weight:600;color:var(--ink2)}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);margin-top:12px;overflow:hidden}
+.acc-head{width:100%;display:flex;align-items:center;gap:13px;padding:17px 18px;text-align:left;min-height:64px}
+.acc-head b{font-size:16.5px}
+.acc-head .chev{margin-left:auto;color:var(--ink3);transition:transform .25s;font-size:20px;line-height:1}
+.acc.open .acc-head .chev{transform:rotate(90deg)}
+.acc-body{display:none;padding:0 18px 18px}
+.acc.open .acc-body{display:block;animation:screenIn .28s ease}
+.factor{width:100%;text-align:left;display:block;padding:13px 2px;border-bottom:1px solid var(--line)}
+.factor:last-of-type{border-bottom:none}
+.factor .frow{display:flex;align-items:center;gap:12px}
+.factor b{font-size:15px}
+.factor .fword{margin-left:auto;font-size:12.5px;font-weight:700;white-space:nowrap}
+.factor .track{margin-top:10px;height:7px}
+.factor.strong .track>i{background:var(--violet)} .factor.strong .fword{color:var(--violet-d)}
+.factor.moderate .track>i{background:#a99fd8} .factor.moderate .fword{color:var(--ink2)}
+.factor.lighter .track>i{background:#cfd9e8} .factor.lighter .fword{color:var(--ink3)}
+.factor .fdetail{display:none;margin-top:11px;color:var(--ink2);font-size:13.5px;line-height:1.6;background:var(--lav);border-radius:14px;padding:12px 14px}
+.factor.open .fdetail{display:block}
+.timeline{position:relative;padding-left:22px}
+.timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+.tl{position:relative;padding:0 0 18px}
+.tl:last-child{padding-bottom:2px}
+.tl::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--lav2)}
+.tl.hot::before{border-color:#d99a6c}
+.tl small{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+.tl b{display:block;font-size:15px;margin:2px 0}
+.tl p{font-size:13.5px;color:var(--ink2)}
+.why-step{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.why-step:last-child{border-bottom:none}
+.why-step .n{width:26px;height:26px;border-radius:50%;background:var(--lav);color:var(--violet-d);display:grid;place-items:center;font-weight:700;font-size:12.5px}
+.why-step b{font-size:14px;display:block;margin-bottom:2px}
+.why-step p{font-size:13.5px;color:var(--ink2)}
+.dots{display:inline-flex;gap:6px;vertical-align:middle}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--violet)}
+.learn-event{display:grid;grid-template-columns:56px 1fr;gap:11px;background:var(--bg);border:1px solid var(--line);
+  border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:8px}
+.learn-event time{font-weight:700;color:var(--violet-d);font-size:12px;padding-top:1px}
+.learn-event b{display:block;font-size:13px}
+.learn-event span{color:var(--ink2)}
+.skeleton{display:grid;gap:9px}
+.skeleton i{display:block;height:46px;border-radius:14px;background:var(--lav);opacity:.55;animation:shimmer 1.1s ease-in-out infinite alternate}
+@keyframes shimmer{to{opacity:.25}}
+
+/* ---------- simulate ---------- */
+.scen{width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:26px;
+  box-shadow:var(--shadow);padding:18px;margin-bottom:12px;display:block;transition:border-color .18s,background .18s}
+.scen:active{transform:scale(.99)}
+.scen.on{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),var(--shadow)}
+.scen .srow{display:flex;gap:14px;align-items:flex-start}
+.scen h3{font-size:17px}
+.scen p{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.scen .pick{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);
+  display:grid;place-items:center;color:#fff;flex:none}
+.scen .pick .ic{width:14px;height:14px;opacity:0}
+.scen.on .pick{background:var(--violet);border-color:var(--violet)}
+.scen.on .pick .ic{opacity:1}
+.scen .strain{display:flex;align-items:center;gap:12px;margin-top:15px}
+.scen .strain .track{flex:1}
+.scen .strain b{font-size:13.5px;white-space:nowrap}
+.compare-row{display:grid;grid-template-columns:104px 1fr 34px;gap:11px;align-items:center;padding:9px 0;font-size:13px}
+.compare-row b{font-weight:600;line-height:1.3}
+.compare-row .val{text-align:right;font-weight:700}
+.day-point{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.day-point:last-child{border-bottom:none;padding-bottom:2px}
+.day-point small{flex:none;width:86px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
+.day-point b{font-size:14.5px;display:block}
+.day-point p{font-size:13px;color:var(--ink2);margin-top:2px}
+
+/* ---------- care ---------- */
+.rec{background:var(--card);border:1.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+  padding:16px;margin-bottom:12px;display:flex;gap:15px}
+.rec.selected{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),var(--shadow)}
+.rec-art{width:86px;flex:none;border-radius:19px;display:grid;place-items:center;padding:12px 6px;align-self:stretch}
+.rec-art svg{width:44px;height:76px}
+.rec h3{font-size:16px;margin:7px 0 5px}
+.rec .why{color:var(--ink2);font-size:13.5px}
+.rec-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.price{font-weight:700;font-size:15px}
+.price small{color:var(--ink3);font-weight:500;font-size:11.5px;display:block}
+.add-btn{min-height:44px;padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;margin-left:auto}
+.derm-card{width:100%;text-align:left;display:flex;gap:15px;align-items:center}
+.derm-card .chev{margin-left:auto;color:var(--ink3);font-size:22px}
+
+/* ---------- profile ---------- */
+.profile-head{display:flex;gap:15px;align-items:center;margin:6px 2px 18px}
+.profile-head .avatar{width:60px;height:60px;font-size:18px}
+.profile-head h1{font-size:23px}
+.profile-head p{color:var(--ink2);font-size:13.5px;margin-top:3px}
+.segment{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#efe9df;border-radius:16px;padding:4px;margin-bottom:18px}
+.segment button{min-height:48px;border-radius:13px;font-weight:600;font-size:14px;color:var(--ink2);padding:6px 4px;line-height:1.25}
+.segment button small{display:block;font-size:11px;font-weight:500;color:var(--ink3)}
+.segment button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.group-lbl{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:20px 6px 8px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.row{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;text-align:left;min-height:66px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row:active{background:var(--bg)}
+.row b{font-size:15px;display:block}
+.row p{font-size:12.5px;color:var(--ink2);margin-top:1px}
+.row .val{margin-left:auto;font-size:13px;color:var(--ink3);font-weight:600;white-space:nowrap}
+.row .chev{color:var(--ink3);font-size:19px;flex:none}
+.row .icon-tile{width:40px;height:40px;border-radius:13px}
+
+/* ---------- sheets ---------- */
+.sheet-wrap{position:absolute;inset:0;z-index:60;display:none}
+.sheet-wrap.open{display:block}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(38,34,50,.42);animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:93%;background:var(--bg);border-radius:32px 32px 0 0;
+  display:flex;flex-direction:column;animation:sheetUp .34s cubic-bezier(.32,.9,.35,1);box-shadow:0 -18px 50px rgba(42,39,51,.3)}
+@keyframes sheetUp{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+.sheet-handle{width:42px;height:5px;border-radius:99px;background:#d8d2c6;margin:11px auto 4px;flex:none}
+.sheet-head{display:flex;align-items:center;gap:12px;padding:10px 20px 6px;flex:none}
+.sheet-head h2{font-size:22px}
+.sheet-close{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#efe9df;display:grid;place-items:center;
+  font-size:17px;color:var(--ink2);flex:none}
+.sheet-body{overflow-y:auto;padding:10px 20px 22px;scrollbar-width:none}
+.sheet-body::-webkit-scrollbar{display:none}
+.sheet-foot{flex:none;padding:12px 20px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--bg);border-top:1px solid var(--line)}
+.feel{display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
+  border-radius:20px;padding:15px 17px;margin-bottom:10px;min-height:66px;transition:border-color .15s,background .15s}
+.feel.on{border-color:var(--violet);background:var(--lav)}
+.feel b{font-size:16px;font-weight:600}
+.feel .check{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;flex:none}
+.feel .check .ic{width:14px;height:14px;opacity:0}
+.feel.on .check{background:var(--violet);border-color:var(--violet)}
+.feel.on .check .ic{opacity:1}
+.field-lbl{display:block;font-weight:600;font-size:14.5px;margin:20px 0 10px}
+.field-lbl span{color:var(--ink3);font-weight:400}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;font-family:inherit;
+  font-size:15px;background:#fff;color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--lav2);outline:none;box-shadow:0 0 0 3px rgba(108,95,181,.18)}
+.intensity{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.intensity button{min-height:50px;border-radius:15px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);
+  font-weight:600;font-size:14px;color:var(--ink2)}
+.intensity button.on{background:var(--violet);color:#fff;box-shadow:none}
+.success{text-align:center;padding:26px 8px 10px}
+.success .big-check{width:82px;height:82px;margin:0 auto 18px;border-radius:50%;background:var(--sage);color:var(--sage-d);
+  display:grid;place-items:center;animation:pop .4s cubic-bezier(.3,1.4,.5,1)}
+.success .big-check .ic{width:38px;height:38px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.success h3{font-size:22px}
+.success p{color:var(--ink2);margin-top:8px;font-size:14.5px}
+.set-row{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:none}
+.set-row b{font-size:15px;display:block;margin-bottom:2px}
+.set-row p{font-size:13px;color:var(--ink2)}
+.switch{width:52px;height:31px;border-radius:99px;background:#e3ded2;position:relative;flex:none;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3.5px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 4px rgba(0,0,0,.18);transition:left .2s}
+.switch[aria-pressed="true"]{background:var(--violet)}
+.switch[aria-pressed="true"]::after{left:24px}
+select{font-family:inherit;font-size:14.5px;padding:12px 13px;border:1.5px solid var(--line);border-radius:13px;
+  background:#fff;color:var(--ink);max-width:56%}
+.nfc-pad{width:168px;height:168px;margin:8px auto;border-radius:50%;display:grid;place-content:center;text-align:center;gap:5px;
+  background:var(--lav);border:2px dashed var(--lav2);color:var(--violet-d)}
+.nfc-pad .ic{width:44px;height:44px;margin:auto}
+.nfc-pad b{font-size:15px}.nfc-pad span{font-size:12px;color:var(--ink2)}
+.nfc-pad.scanning{animation:pulse 1s ease infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(108,95,181,.3)}50%{box-shadow:0 0 0 22px rgba(108,95,181,0)}}
+.log-item{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.log-item:last-child{border-bottom:none}
+.log-item time{font-weight:700;color:var(--ink3);font-size:12.5px;flex:none;width:46px}
+.log-item .ic{color:var(--violet);width:18px;height:18px}
+.act-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.act{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 4px;border-radius:16px;background:#fff;
+  border:1.5px solid var(--line);font-weight:600;font-size:12px;min-height:76px}
+.act .ic{color:var(--violet-d);width:22px;height:22px}
+.stat-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.stat-table td{padding:10px 0;border-bottom:1px solid var(--line)}
+.stat-table tr:last-child td{border-bottom:none}
+.stat-table td:last-child{text-align:right;font-weight:600}
+.stat-table td:first-child{color:var(--ink2)}
+.photo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photo-tile{border-radius:15px;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:9px;color:#fff;font-weight:600}
+.photo-tile span{background:rgba(38,35,49,.65);padding:4px 7px;border-radius:7px;font-size:10px;line-height:1.35}
+.pt1{background:#b98a68}.pt2{background:#c79a76}.pt3{background:#d3ab87}
+.history-item{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.history-item:last-child{border-bottom:none}
+.history-item time{font-size:12px;font-weight:700;color:var(--ink3);flex:none;width:66px;padding-top:3px}
+.history-item b{font-size:14.5px;display:block}
+.history-item p{font-size:13px;color:var(--ink2)}
+.photo-types{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:14px 0}
+.photo-types div{border-radius:13px;padding:12px 2px;text-align:center;font-weight:700;font-size:13px;color:#fff}
+.photo-types div.me{box-shadow:0 0 0 2.5px var(--violet);transform:translateY(-3px)}
+.photo-types small{display:block;font-size:9.5px;font-weight:600;opacity:.85;margin-top:2px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-twin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+<symbol id="i-sim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16l4.5-6 3.5 3.5L19 6"/></symbol>
+<symbol id="i-care" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5C12 3.5 6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M2 12.5h15a3 3 0 1 1-3 3M3 17h7"/></symbol>
+<symbol id="i-glove" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21v-8.5M8 12.5V6a1.8 1.8 0 0 1 3.6 0V5a1.8 1.8 0 0 1 3.6 0v1a1.8 1.8 0 0 1 3.6 0v6.5c0 5-3 8.5-7.3 8.5H8Z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></symbol>
+<symbol id="i-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/></symbol>
+<symbol id="i-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v6a4 4 0 0 0 8 0V3"/><path d="M9 13v3a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 11 10 5 20 4c-.5 10-6 15-13 15"/><path d="M5 19c2-5 5-8 9-10"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H7M3.5 12l2-3.5"/><path d="M12 8v4.5l3 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/></symbol>
+</svg>
+
+<div class="stage">
+<div class="phone" id="phone">
+  <div class="screens" id="screens">
+    <section class="view" id="view-home" aria-label="Home"></section>
+    <section class="view" id="view-twin" aria-label="My Twin"></section>
+    <section class="view" id="view-simulate" aria-label="Simulate"></section>
+    <section class="view" id="view-care" aria-label="Care"></section>
+    <section class="view" id="view-profile" aria-label="Profile"></section>
+  </div>
+  <nav class="bottomnav" id="bottomNav" aria-label="Main navigation"></nav>
+  <div class="sheet-wrap" id="sheetWrap" role="dialog" aria-modal="true" aria-label="Panel">
+    <div class="sheet-backdrop" data-action="close-sheet"></div>
+    <div class="sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="sheetTitle"></h2>
+        <button class="sheet-close" data-action="close-sheet" aria-label="Close">✕</button></div>
+      <div class="sheet-body" id="sheetBody"></div>
+      <div class="sheet-foot" id="sheetFoot" style="display:none"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+</div>
+
+<script>
+"use strict";
+/* ============ Demo data (fictional, in-memory only) ============ */
+var PEOPLE = {
+  salma: {
+    id:"salma", name:"Salma Benali", first:"Salma", initials:"SB", av:"av-s",
+    role:"ICU nurse", phototype:"IV", skinType:"Dry, sensitive",
+    statusShort:"Doing okay",
+    statusLine:"A little dry after yesterday's long shift. That is your usual next-day pattern.",
+    exposureLevel:"Higher today", exposureText:"Frequent handwashing, dry ward air",
+    latestInsight:"Dry air is affecting you more lately",
+    homeInsight:"Your skin has been reacting more to dry air recently.",
+    learned:"Frequent handwashing and dry ward air are what your skin reacts to most — and it usually shows up the next day, not straight away.",
+    factors:[
+      {icon:"i-drop", tile:"blue", name:"Handwashing", full:"Frequent handwashing", level:"strong", word:"Strongest link", width:88,
+       detail:"On your busiest washing days, you most often report tight, dry skin the next morning. This is the clearest pattern your twin has found."},
+      {icon:"i-wind", tile:"lav", name:"Dry air", full:"Dry, air-conditioned air", level:"strong", word:"Strong link", width:74,
+       detail:"Long shifts in dry ward air tend to come before your driest days, especially combined with frequent washing."},
+      {icon:"i-glove", tile:"sage", name:"Gloves", full:"Wearing gloves", level:"lighter", word:"Lighter link", width:34,
+       detail:"Gloves bother your skin far less than washing does. Your twin has not found a strong pattern here yet."},
+      {icon:"i-sun", tile:"peach", name:"Sun", full:"Sun on the way to work", level:"moderate", word:"Moderate link", width:52,
+       detail:"Sunny commutes sometimes come before warmer, more reactive skin — but the pattern is still weak, so your twin is still learning here."}
+    ],
+    history:[
+      {when:"Yesterday", hot:true, title:"Long shift, very frequent handwashing", text:"You reported tight, dry skin this morning — about a day later, which matches your usual timing."},
+      {when:"Last week", hot:false, title:"Two calmer shifts with care breaks", text:"You reported normal skin both following mornings. Calm days teach your twin just as much as difficult ones."},
+      {when:"Two weeks ago", hot:true, title:"Dry ward air all week", text:"Dryness built up gradually over several days rather than appearing all at once."}
+    ],
+    stillLearning:"How much sun and new products affect your skin. A few more weeks of check-ins will make these estimates clearer.",
+    confidenceWord:"Getting clearer", confidenceDots:4, days:64, confidencePct:82, burdenToday:76,
+    confidenceText:"Learned from 64 days of check-ins. Fairly confident about handwashing and dry air; still unsure about sun and new products.",
+    why:[
+      {t:"What happened", p:"Yesterday you had a long ICU shift with very frequent handwashing in dry, air-conditioned air."},
+      {t:"What you told us", p:"This morning you said your skin felt dry and tight."},
+      {t:"What your twin noticed", p:"This has happened after similar shifts before, usually with about a one-day delay. Glove use alone has not shown the same pattern."},
+      {t:"What this means", p:"Washing frequency and dry air likely matter most for you. It is a pattern estimate, not a diagnosis — if discomfort persists, a dermatologist should look at it."}
+    ],
+    scenarios:[
+      {id:"usual", icon:"i-clock", tile:"peach", title:"My usual day", short:"Usual day", desc:"A normal long shift: frequent handwashing, dry ward air, no extra breaks.", strain:"Higher strain", width:84, color:"#d99a6c", score:84,
+       day:[["During the shift","Mostly fine","Washing is frequent, but your skin usually reacts later."],
+            ["That evening","Slight tightness may start","Dryness often begins quietly after you get home."],
+            ["Next morning","Tight, dry skin is likely","This is when your skin usually shows the effect most."]],
+       explain:"Nothing changes, so your twin expects the same next-morning dryness you have reported after similar shifts."},
+      {id:"breaks", icon:"i-leaf", tile:"sage", title:"More protective care breaks", short:"Care breaks", desc:"The same shift and the same hygiene — plus two short barrier-care breaks.", strain:"Moderate strain", width:62, color:"#8fb89e", score:62,
+       day:[["During the shift","Mostly fine","Hygiene stays exactly as required; breaks are added, nothing is removed."],
+            ["That evening","Less tightness expected","Barrier care during the day may soften the evening dryness."],
+            ["Next morning","Milder dryness likely","Your past calmer mornings often followed days with care breaks."]],
+       explain:"Adding protective breaks — never removing hygiene — is linked in your history to calmer skin the next day."},
+      {id:"adjusted", icon:"i-moon", tile:"lav", title:"Adjusted skincare routine", short:"Adjusted routine", desc:"Protective breaks, plus a gentler evening routine matched to your skin.", strain:"Lower strain", width:47, color:"#a99fd8", score:47,
+       day:[["During the shift","Mostly fine","Same hygiene, with care breaks built into the day."],
+            ["That evening","More comfortable","A gentler evening routine supports your barrier overnight."],
+            ["Next morning","Closest to normal","This combination gives your skin the best chance of a calm morning."]],
+       explain:"This combines both changes — the gentlest option your twin can estimate for you. Still an estimate, not a guarantee."}
+    ],
+    care:[
+      {brand:"CeraVe", art:"#e2ebf5", bottle:"#4a6fa5", tag:"Sponsored",
+       title:"Barrier hand cream, twice a day",
+       why:"Your skin reacts most to frequent washing, so barrier support after shifts matches your pattern. CeraVe focuses on barrier care with ceramides.",
+       price:"From 89 DH"},
+      {brand:"La Roche-Posay", art:"#e8f1fb", bottle:"#2f5d8a", tag:"Sponsored",
+       title:"Gentle, fragrance-free cleanser for home",
+       why:"At home you can choose milder cleansing than at work, giving your skin a rest. La Roche-Posay specialises in sensitive skin.",
+       price:"From 119 DH"},
+      {brand:"Vichy", art:"#e5f0e8", bottle:"#3e7d5a", tag:"Sponsored",
+       title:"Daily sun protection for your commute",
+       why:"Your twin is still learning how sun affects you, and daily protection is a sensible habit either way. Vichy focuses on daily routines.",
+       price:"From 149 DH"}
+    ],
+    careIdea:"Two short barrier-care breaks during your shift are linked to calmer skin tomorrow morning.",
+    profile:{skin:"Dry", sensitivity:"Sensitive", dryness:"Often dry", concerns:"Tightness after shifts", routine:"Basic moisturiser", work:"Hospital — intensive care", exposures:"Handwashing, dry air"},
+    learnWeek:[
+      ["Day 65","Busy shift, frequent washing","You reported tight skin the next morning — the usual pattern held."],
+      ["Day 67","Two care breaks taken","Next morning felt normal. Another calm day for the model to learn from."],
+      ["Day 69","Sunny commute, no reaction","Slightly weakens the sun pattern; your twin needs more sunny days to be sure."],
+      ["Day 71","Dry ward air, mild dryness","Consistent with dry air being your second-strongest factor."]
+    ],
+    learnSummary:"Handwashing and dry air still look like your main factors, the one-day delay held, and the sun pattern looks slightly weaker than before."
+  },
+  amine: {
+    id:"amine", name:"Amine El Fassi", first:"Amine", initials:"AE", av:"av-a",
+    role:"Lab technician", phototype:"II", skinType:"Combination, reactive",
+    statusShort:"Comfortable",
+    statusLine:"Yesterday's glove time was shorter than usual, and your skin tends to thank you the same evening.",
+    exposureLevel:"Moderate today", exposureText:"Long glove stretches in the lab",
+    latestInsight:"Gloves affect you the same evening",
+    homeInsight:"Long glove stretches are still your strongest pattern.",
+    learned:"Long stretches in gloves and certain products are what your skin reacts to most — usually the same evening, not the next day.",
+    factors:[
+      {icon:"i-glove", tile:"peach", name:"Gloves", full:"Long time in gloves", level:"strong", word:"Strongest link", width:86,
+       detail:"After your longest glove stretches, you most often report warm, uncomfortable skin that same evening. This is your clearest pattern."},
+      {icon:"i-spark", tile:"lav", name:"Products", full:"Certain products and solvents", level:"strong", word:"Strong link", width:72,
+       detail:"Some lab products seem to come before your more reactive evenings. Your twin is still working out which ones matter most."},
+      {icon:"i-drop", tile:"blue", name:"Handwashing", full:"Frequent handwashing", level:"lighter", word:"Lighter link", width:38,
+       detail:"Unlike many people, washing frequency does not seem to drive your reactions. Your twin found only a weak pattern here."},
+      {icon:"i-sun", tile:"peach", name:"Sun", full:"Sun on the way to work", level:"moderate", word:"Moderate link", width:58,
+       detail:"Your fair skin (phototype II) reacts to sun more easily, and sunny commutes sometimes come before warmer skin in the evening."}
+    ],
+    history:[
+      {when:"Yesterday", hot:false, title:"Shorter glove stretches than usual", text:"You reported comfortable skin in the evening — consistent with glove time being your main factor."},
+      {when:"Last week", hot:true, title:"One very long glove session", text:"You reported uncomfortable, warm skin the same evening, about seven hours after the session."},
+      {when:"Two weeks ago", hot:true, title:"New lab product introduced", text:"Two reactive evenings followed. Your twin flagged it, but needs more days before drawing conclusions."}
+    ],
+    stillLearning:"Which specific products bother your skin, and how much sun adds on top of glove time.",
+    confidenceWord:"Getting clearer", confidenceDots:4, days:58, confidencePct:79, burdenToday:64,
+    confidenceText:"Learned from 58 days of check-ins. Fairly confident about glove time; still unsure about individual products.",
+    why:[
+      {t:"What happened", p:"Last week you had one unusually long, uninterrupted session wearing gloves."},
+      {t:"What you told us", p:"That evening, about seven hours later, you said your skin felt warm and uncomfortable."},
+      {t:"What your twin noticed", p:"Similar evenings have followed your longest glove stretches before. Washing frequency on those days was unremarkable."},
+      {t:"What this means", p:"Glove time likely matters most for you, with a same-day delay. It is a pattern estimate, not a diagnosis — persistent discomfort deserves a dermatologist's eye."}
+    ],
+    scenarios:[
+      {id:"usual", icon:"i-clock", tile:"peach", title:"My usual day", short:"Usual day", desc:"A normal lab day with long, uninterrupted stretches in gloves.", strain:"Higher strain", width:76, color:"#d99a6c", score:76,
+       day:[["During the day","Mostly fine","Discomfort usually arrives later, not during the session."],
+            ["That evening","Warm, uncomfortable skin likely","This is when your skin usually shows the effect."],
+            ["Next morning","Mostly recovered","Your reactions tend to settle overnight."]],
+       explain:"This is your current pattern: long glove stretches followed by uncomfortable evenings."},
+      {id:"breaks", icon:"i-leaf", tile:"sage", title:"More protective care breaks", short:"Care breaks", desc:"The same lab work, with short breaks and task changes between glove sessions.", strain:"Moderate strain", width:64, color:"#8fb89e", score:64,
+       day:[["During the day","Mostly fine","Safety procedures stay exactly as required; breaks are added, nothing is removed."],
+            ["That evening","Milder discomfort expected","Shorter stretches are linked to calmer evenings in your history."],
+            ["Next morning","Comfortable","Little carry-over is expected."]],
+       explain:"Breaking up glove time — never removing required protection — is linked in your history to more comfortable evenings."},
+      {id:"adjusted", icon:"i-moon", tile:"lav", title:"Adjusted skincare routine", short:"Adjusted routine", desc:"Protective breaks, plus alternating tasks and a routine matched to your skin.", strain:"Lower strain", width:50, color:"#a99fd8", score:50,
+       day:[["During the day","Mostly fine","Glove tasks alternate with glove-free tasks where safe."],
+            ["That evening","Closest to comfortable","This combination gives your skin the easiest evening."],
+            ["Next morning","Comfortable","No carry-over expected."]],
+       explain:"This combines both changes — the gentlest option your twin can estimate for you. Still an estimate, not a guarantee."}
+    ],
+    care:[
+      {brand:"La Roche-Posay", art:"#e8f1fb", bottle:"#2f5d8a", tag:"Sponsored",
+       title:"Soothing cream for reactive evenings",
+       why:"Your skin feels warm and uncomfortable after long glove days, so calming evening care matches your pattern. La Roche-Posay specialises in reactive skin.",
+       price:"From 129 DH"},
+      {brand:"Vichy", art:"#e5f0e8", bottle:"#3e7d5a", tag:"Sponsored",
+       title:"Daily sun protection for your commute",
+       why:"With phototype II skin, sun adds up quickly, and your twin sees a moderate link. Vichy focuses on daily routines and photoprotection.",
+       price:"From 149 DH"},
+      {brand:"CeraVe", art:"#e2ebf5", bottle:"#4a6fa5", tag:"Sponsored",
+       title:"Light, non-greasy moisturiser",
+       why:"Combination skin often prefers lighter textures, and barrier support helps on glove-heavy weeks. CeraVe focuses on barrier care with ceramides.",
+       price:"From 89 DH"}
+    ],
+    careIdea:"Alternating glove tasks with short glove-free tasks is linked to more comfortable evenings for you.",
+    profile:{skin:"Combination", sensitivity:"Reactive", dryness:"Sometimes dry", concerns:"Warmth after glove use", routine:"Light moisturiser", work:"Laboratory", exposures:"Gloves, solvents, sun"},
+    learnWeek:[
+      ["Day 59","Long glove session","Uncomfortable evening about seven hours later — the usual timing held."],
+      ["Day 61","Tasks alternated, shorter stretches","Comfortable evening. Another calm day for the model to learn from."],
+      ["Day 63","Sunny commute plus gloves","Warmer skin than gloves alone usually cause; sun may add on top."],
+      ["Day 65","Frequent washing, no reaction","Confirms washing is a lighter factor for you."]
+    ],
+    learnSummary:"Glove time still looks like your main factor with a same-evening delay, and sun may add a little on top of it."
+  }
+};
+var FEELINGS = [
+  {id:"normal", label:"Normal", icon:"i-check", tile:"sage"},
+  {id:"dry", label:"Dry or tight", icon:"i-drop", tile:"blue"},
+  {id:"redness", label:"Redness", icon:"i-spark", tile:"rose"},
+  {id:"discomfort", label:"Discomfort", icon:"i-wind", tile:"peach"},
+  {id:"patches", label:"Dry patches", icon:"i-leaf", tile:"lav"}
+];
+var EXPOSURES = ["Lots of handwashing","Long time in gloves","Dry indoor air","Strong sun","A new product","Nothing unusual"];
+var NAV = [
+  {id:"home", label:"Home", icon:"i-home"},
+  {id:"twin", label:"My Twin", icon:"i-twin"},
+  {id:"simulate", label:"Simulate", icon:"i-sim"},
+  {id:"care", label:"Care", icon:"i-care"},
+  {id:"profile", label:"Profile", icon:"i-user"}
+];
+var state = {
+  view:"home", persona:"salma", sheet:null,
+  checkin:{feeling:null, intensity:null, exposures:[], comment:"", saved:false},
+  history:{salma:[], amine:[]},
+  scenario:{salma:"usual", amine:"usual"},
+  careChoice:{salma:null, amine:null},
+  appointment:{salma:null, amine:null},
+  learnedWeek:{salma:false, amine:false}, learning:false,
+  twinOpen:"affects", factorSel:0,
+  nfcLog:[
+    {time:"07:58", icon:"i-nfc", text:"Badge recognised at the station"},
+    {time:"08:04", icon:"i-drop", text:"Handwashing logged"},
+    {time:"10:32", icon:"i-glove", text:"Gloves on — session started"},
+    {time:"12:15", icon:"i-leaf", text:"Barrier-care break logged"}
+  ],
+  consent:{checkins:true, exposures:true, photos:false, dermShare:true, research:false},
+  profileEdits:{}
+};
+function person(){ return PEOPLE[state.persona]; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function icon(id){ return '<svg class="ic" aria-hidden="true"><use href="#'+id+'"/></svg>'; }
+function tile(iconId,cls){ return '<span class="icon-tile '+(cls||"lav")+'">'+icon(iconId)+"</span>"; }
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},3200);
+}
+function daysLearned(p){ return p.days + (state.learnedWeek[p.id] ? 7 : 0); }
+
+/* ============ navigation ============ */
+function renderNav(){
+  document.getElementById("bottomNav").innerHTML = NAV.map(function(n){
+    return '<button data-action="nav" data-arg="'+n.id+'" class="'+(state.view===n.id?"on":"")+'" '+
+      'aria-current="'+(state.view===n.id?"page":"false")+'" aria-label="'+n.label+'">'+icon(n.icon)+n.label+"</button>";
+  }).join("");
+}
+function go(view){
+  state.view=view;
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("on", v.id==="view-"+view); });
+  renderNav(); renderView(view);
+  document.getElementById("screens").scrollTop=0;
+}
+function renderView(view){
+  if(view==="home") renderHome();
+  else if(view==="twin") renderTwin();
+  else if(view==="simulate") renderSimulate();
+  else if(view==="care") renderCare();
+  else if(view==="profile") renderProfile();
+}
+function renderAll(){ renderNav(); renderView(state.view); }
+</script>
+
+<script>
+/* ============ HOME ============ */
+function greeting(){
+  var h=new Date().getHours();
+  return h<12 ? "Good morning" : h<18 ? "Good afternoon" : "Good evening";
+}
+function renderHome(){
+  var p=person(), last=state.history[p.id][0];
+  document.getElementById("view-home").innerHTML =
+  '<div class="home-top">'+
+    '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="24" r="13" fill="none" stroke="#6c5fb5" stroke-width="3.5"/><circle cx="30" cy="24" r="13" fill="none" stroke="#a99fd8" stroke-width="3.5"/><circle cx="24.5" cy="24" r="3.2" fill="#2a2733"/></svg>'+
+    "<div><b>NAYDA</b><span>SKIN TWIN</span></div>"+
+    '<span class="tag grey" style="margin-left:auto">Demo</span>'+
+    '<button class="avatar '+p.av+'" data-action="nav" data-arg="profile" aria-label="Open profile">'+p.initials+"</button>"+
+  "</div>"+
+  '<h1 class="greet serif">'+greeting()+", "+p.first+"</h1>"+
+  '<p class="greet-sub">Here\'s how your skin is doing today.</p>'+
+
+  '<div class="card status-card">'+
+    '<span class="lbl">YOUR SKIN TODAY</span>'+
+    '<div class="orb" aria-hidden="true"><span class="ring"></span><span class="ring2"></span><span class="core">'+icon("i-drop")+"</span></div>"+
+    "<h2>"+esc(last ? "Checked in — thank you" : p.statusShort)+"</h2>"+
+    "<p>"+esc(last ? "You told us your skin feels "+last.label.toLowerCase()+(last.intensity ? " ("+last.intensity.toLowerCase()+")" : "")+". Your twin is learning from it." : p.statusLine)+"</p>"+
+  "</div>"+
+
+  '<div class="mini-grid">'+
+    '<button class="mini-card" data-action="nav" data-arg="twin">'+tile("i-wind","blue")+
+      "<small>Today's exposure</small><b>"+esc(p.exposureLevel)+"</b><p>"+esc(p.exposureText)+"</p></button>"+
+    '<button class="mini-card" data-action="nav" data-arg="twin">'+tile("i-spark","lav")+
+      "<small>Latest insight</small><b>"+esc(p.latestInsight)+"</b><p>Tap to explore your twin</p></button>"+
+  "</div>"+
+
+  '<button class="btn btn-p" data-action="open-sheet" data-arg="checkin">'+icon("i-check")+
+    (last ? "Update today's check-in" : "Check in with my skin")+"</button>"+
+
+  '<div class="home-insight">'+icon("i-leaf")+"<p>"+esc(p.homeInsight)+
+    ' <button data-action="nav" data-arg="simulate" style="color:var(--violet-d);font-weight:600;padding:2px">See what could help →</button></p></div>';
+}
+
+/* ============ MY TWIN ============ */
+function dotsHTML(n){
+  var s='<span class="dots" aria-hidden="true">';
+  for(var i=0;i<5;i++) s+='<i class="'+(i<n?"on":"")+'"></i>';
+  return s+"</span>";
+}
+function twinViz(p){
+  var pos=[[62,52],[298,52],[62,196],[298,196]];
+  var nodes=p.factors.map(function(f,i){
+    var x=pos[i][0], y=pos[i][1], on=state.factorSel===i;
+    return '<line x1="180" y1="124" x2="'+x+'" y2="'+y+'" stroke="'+(on?"#6c5fb5":"#cfc8e8")+'" stroke-width="'+(on?2.4:1.4)+'" stroke-dasharray="3 5"/>'+
+    '<g class="viz-node'+(on?" on":"")+'" data-action="factor-node" data-arg="'+i+'" role="button" aria-label="'+esc(f.full)+'">'+
+      '<circle class="halo" cx="'+x+'" cy="'+y+'" r="'+(on?27:23)+'"/>'+
+      '<use href="#'+f.icon+'" x="'+(x-11)+'" y="'+(y-11)+'" width="22" height="22" color="'+(on?"#55479c":"#8b84ad")+'"/>'+
+      '<text x="'+x+'" y="'+(y+(y<124?-36:44))+'">'+esc(f.name)+"</text></g>";
+  }).join("");
+  return '<svg viewBox="0 0 360 248" role="img" aria-label="Abstract model of your skin twin with four factors around it">'+
+    '<defs><radialGradient id="coreG" cx="35%" cy="30%"><stop offset="0%" stop-color="#b7a9e6"/><stop offset="60%" stop-color="#7a6cc4"/><stop offset="100%" stop-color="#5b4ea6"/></radialGradient></defs>'+
+    '<circle class="viz-ring" cx="180" cy="124" r="72" fill="none" stroke="#c9bfe9" stroke-width="1.6" stroke-dasharray="4 7"/>'+
+    '<circle cx="180" cy="124" r="56" fill="none" stroke="#d7e1ef" stroke-width="1.4"/>'+
+    nodes+
+    '<g class="viz-core"><circle cx="180" cy="124" r="42" fill="url(#coreG)"/>'+
+    '<use href="#i-twin" x="163" y="107" width="34" height="34" color="#ffffff"/></g>'+
+    '<text x="180" y="192" text-anchor="middle" style="font-family:DM Sans,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;fill:#55479c">YOUR SKIN TWIN</text>'+
+  "</svg>";
+}
+function accSection(id,iconId,tileCls,title,body){
+  var open=state.twinOpen===id;
+  return '<div class="acc'+(open?" open":"")+'">'+
+    '<button class="acc-head" data-action="twin-acc" data-arg="'+id+'" aria-expanded="'+open+'">'+
+      tile(iconId,tileCls)+"<b>"+title+'</b><span class="chev">›</span></button>'+
+    '<div class="acc-body">'+body+"</div></div>";
+}
+function renderTwin(){
+  var p=person(), sel=p.factors[state.factorSel] || p.factors[0];
+  var factors=p.factors.map(function(f,i){
+    return '<button class="factor '+f.level+'" data-action="factor" data-arg="'+i+'" aria-expanded="false">'+
+      '<span class="frow">'+tile(f.icon,f.tile)+"<b>"+esc(f.full)+'</b><span class="fword">'+esc(f.word)+"</span></span>"+
+      '<span class="track"><i style="width:'+f.width+'%"></i></span>'+
+      '<span class="fdetail">'+esc(f.detail)+"</span></button>";
+  }).join("");
+  var history=p.history.map(function(h){
+    return '<div class="tl'+(h.hot?" hot":"")+'"><small>'+esc(h.when)+"</small><b>"+esc(h.title)+"</b><p>"+esc(h.text)+"</p></div>";
+  }).join("");
+  var why=p.why.map(function(w,i){
+    return '<div class="why-step"><span class="n">'+(i+1)+"</span><div><b>"+esc(w.t)+"</b><p>"+esc(w.p)+"</p></div></div>";
+  }).join("");
+  var learnBlock;
+  if(state.learning){
+    learnBlock='<div class="skeleton" aria-label="Simulating a week of feedback"><i></i><i></i><i></i></div>'+
+      '<p class="small muted" style="margin-top:12px">Adding a simulated week of check-ins…</p>';
+  } else if(state.learnedWeek[p.id]){
+    learnBlock=p.learnWeek.map(function(e){
+      return '<div class="learn-event"><time>'+esc(e[0])+"</time><div><b>"+esc(e[1])+"</b><span>"+esc(e[2])+"</span></div></div>";
+    }).join("")+'<div class="note good" style="margin-top:12px">'+icon("i-spark")+
+      "<p><b>What your twin learned:</b> "+esc(p.learnSummary)+"</p></div>";
+  } else {
+    learnBlock='<p class="muted small">Watch it improve with more feedback — a simulated week of fictional check-ins, demonstrating the idea. Not a validated clinical model.</p>'+
+      '<button class="btn btn-soft" data-action="learn" style="margin-top:14px;min-height:50px">Simulate 7 more days of feedback</button>';
+  }
+  var confDots=state.learnedWeek[p.id] ? 5 : p.confidenceDots;
+  var confWord=state.learnedWeek[p.id] ? "Fairly confident" : p.confidenceWord;
+
+  document.getElementById("view-twin").innerHTML =
+  '<div class="screen-head"><h1 class="serif">My Twin</h1>'+
+  "<p>A living model of your skin — not a face, not a photo. Tap a factor to explore it.</p></div>"+
+
+  '<div class="card twin-viz">'+twinViz(p)+
+    '<div class="factor-detail"><span class="tag">'+esc(sel.word)+"</span>"+
+    "<b style=\"display:block;margin-top:9px\">"+esc(sel.full)+"</b><p>"+esc(sel.detail)+"</p></div></div>"+
+
+  '<div class="flow" aria-label="How your twin learns"><span class="dot" aria-hidden="true"></span>'+
+    [["i-sun","Daily life"],["i-check","Skin feedback"],["i-spark","AI learning"],["i-sim","Better predictions"]].map(function(s){
+      return '<div class="flow-step">'+tile(s[0],"lav")+"<b>"+s[1]+"</b></div>";
+    }).join("")+"</div>"+
+
+  accSection("affects","i-wind","blue","What affects my skin?",
+    '<p class="small muted" style="margin-bottom:4px">Tap any factor to see why your twin thinks it matters for you.</p>'+factors)+
+
+  accSection("learned","i-spark","lav","What has my twin learned?",
+    '<p class="muted" style="margin-bottom:16px">'+esc(p.learned)+"</p>"+
+    '<div class="timeline">'+history+"</div>"+
+    '<details class="more"><summary>Why did my skin respond this way?</summary><div class="more-body">'+why+"</div></details>"+
+    '<details class="more"><summary>Watch your twin learn</summary><div class="more-body">'+learnBlock+"</div></details>")+
+
+  accSection("knows","i-shield","sage","How well does it know my skin?",
+    '<p style="margin-bottom:8px"><b>'+confWord+"</b> &nbsp;"+dotsHTML(confDots)+"</p>"+
+    '<p class="muted small">'+esc(p.confidenceText.replace(String(p.days),String(daysLearned(p))))+"</p>"+
+    '<p class="muted small" style="margin-top:12px"><b style="color:var(--ink)">Still learning:</b> '+esc(p.stillLearning)+"</p>"+
+    '<details class="more"><summary>Learn more — the numbers</summary><div class="more-body">'+
+      '<table class="stat-table">'+
+      "<tr><td>Days of check-ins</td><td>"+daysLearned(p)+"</td></tr>"+
+      "<tr><td>Twin confidence (simulated)</td><td>"+(p.confidencePct+(state.learnedWeek[p.id]?2:0))+"%</td></tr>"+
+      "<tr><td>Estimated strain today</td><td>"+p.burdenToday+" / 100</td></tr>"+
+      p.factors.map(function(f){return "<tr><td>"+esc(f.full)+"</td><td>"+esc(f.word)+"</td></tr>";}).join("")+
+      "</table><p class=\"tiny\" style=\"margin-top:10px\">Fictional, simulated estimates with real uncertainty — not clinically validated measurements. Confidence grows with the amount and quality of your check-ins.</p>"+
+    "</div></details>")+
+
+  '<p class="tiny" style="margin-top:16px;text-align:center">Patterns are estimates from fictional demo data — not medical conclusions.</p>';
+}
+
+/* ============ SIMULATE ============ */
+function renderSimulate(){
+  var p=person();
+  var sel=p.scenarios.filter(function(s){return s.id===state.scenario[p.id];})[0] || p.scenarios[0];
+  var usual=p.scenarios[0];
+  var cards=p.scenarios.map(function(s){
+    return '<button class="scen '+(s.id===sel.id?"on":"")+'" data-action="scenario" data-arg="'+s.id+'" aria-pressed="'+(s.id===sel.id)+'">'+
+      '<span class="srow">'+tile(s.icon,s.tile)+"<span><h3>"+esc(s.title)+"</h3><p>"+esc(s.desc)+'</p></span><span class="pick">'+icon("i-check")+"</span></span>"+
+      '<span class="strain"><span class="track"><i style="width:'+s.width+"%;background:"+s.color+'"></i></span><b>'+esc(s.strain)+"</b></span></button>";
+  }).join("");
+  var compare=p.scenarios.map(function(s){
+    return '<div class="compare-row"><b>'+esc(s.short)+'</b><span class="track"><i style="width:'+s.width+"%;background:"+s.color+'"></i></span><span class="val">'+s.score+"</span></div>";
+  }).join("");
+  var delta=usual.score-sel.score;
+  document.getElementById("view-simulate").innerHTML =
+  '<div class="screen-head"><h1 class="serif">What if tomorrow<br>were different?</h1>'+
+  "<p>Pick a version of your day, "+p.first+". Hygiene is never removed — only breaks and care are added.</p></div>"+
+
+  cards+
+
+  '<div class="card"><span class="tag">Estimated strain, compared</span>'+
+    '<div style="margin-top:12px">'+compare+"</div>"+
+    '<p class="small muted" style="margin-top:8px">'+
+      (delta>0 ? "<b style=\"color:var(--sage-d)\">"+delta+" points gentler</b> than your usual day, based on your past patterns."
+               : "This is your current baseline — the other days show what gentler could look like.")+"</p>"+
+    '<details class="more"><summary>How that day might feel</summary><div class="more-body">'+
+      "<p style=\"margin-bottom:6px\">"+esc(sel.explain)+"</p>"+
+      sel.day.map(function(d){
+        return '<div class="day-point"><small>'+esc(d[0])+"</small><div><b>"+esc(d[1])+"</b><p>"+esc(d[2])+"</p></div></div>";
+      }).join("")+
+      '<p class="tiny" style="margin-top:12px">Confidence: '+(state.learnedWeek[p.id]?"fairly confident":"getting clearer")+" after "+daysLearned(p)+
+      " days of check-ins. The true outcome could reasonably sit a step above or below each estimate.</p>"+
+    "</div></details></div>"+
+
+  '<div class="note warm" style="margin-top:14px">'+icon("i-shield")+
+  "<p><b>Estimates, not medical predictions.</b> Illustrative simulations from your past patterns — not validated guarantees, and never a substitute for a dermatologist.</p></div>"+
+  '<button class="btn btn-o" data-action="nav" data-arg="care" style="margin-top:14px">Care ideas for the gentler day '+icon("i-arrow")+"</button>";
+}
+
+/* ============ CARE ============ */
+function bottleSVG(color,brand){
+  return '<svg viewBox="0 0 44 76" aria-hidden="true">'+
+    '<rect x="16" y="2" width="12" height="9" rx="2.5" fill="'+color+'"/>'+
+    '<path d="M13 14c0-2 2-3 4-3h10c2 0 4 1 4 3l2.5 8c.6 2 .9 4 .9 6v40a6 6 0 0 1-6 6h-13a6 6 0 0 1-6-6V28c0-2 .3-4 .9-6L13 14Z" fill="#ffffff" stroke="'+color+'" stroke-width="2"/>'+
+    '<rect x="14" y="34" width="16" height="3.4" rx="1.7" fill="'+color+'" opacity=".75"/>'+
+    '<rect x="16.5" y="42" width="11" height="3" rx="1.5" fill="'+color+'" opacity=".4"/>'+
+    '<circle cx="22" cy="57" r="4.4" fill="none" stroke="'+color+'" stroke-width="1.8" opacity=".65"/></svg>';
+}
+function renderCare(){
+  var p=person(), choice=state.careChoice[p.id];
+  var recs=p.care.map(function(r,i){
+    var id="rec"+i, on=choice===id;
+    return '<article class="rec '+(on?"selected":"")+'">'+
+      '<div class="rec-art" style="background:'+r.art+'" aria-hidden="true">'+bottleSVG(r.bottle,r.brand)+"</div>"+
+      '<div style="flex:1;min-width:0"><span class="tag peach">'+esc(r.tag)+"</span>"+
+      "<h3>"+esc(r.title)+"</h3>"+
+      '<p class="why"><b style="color:var(--ink)">'+esc(r.brand)+'.</b> '+esc(r.why)+"</p>"+
+      '<div class="rec-foot"><span class="price">'+esc(r.price)+"<small>Indicative price</small></span>"+
+      '<button class="add-btn '+(on?"btn-p":"btn-o")+'" data-action="care" data-arg="'+id+'" style="width:auto;min-height:44px">'+
+        (on ? "In my plan ✓" : "Add to plan")+"</button></div></div></article>";
+  }).join("");
+  var noneOn=choice==="none";
+  document.getElementById("view-care").innerHTML =
+  '<div class="screen-head"><h1 class="serif">Care</h1>'+
+  "<p>Gentle ideas matched to what your twin has learned, "+p.first+".</p></div>"+
+
+  '<div class="note good" style="margin-bottom:16px">'+icon("i-leaf")+"<p><b>For today:</b> "+esc(p.careIdea)+"</p></div>"+
+
+  recs+
+
+  '<article class="rec '+(noneOn?"selected":"")+'">'+
+    '<div class="rec-art" style="background:var(--lav);color:var(--violet-d)" aria-hidden="true">'+icon("i-leaf")+"</div>"+
+    '<div style="flex:1;min-width:0"><span class="tag sage">Always an option</span>'+
+    "<h3>Buy nothing — habits only</h3>"+
+    '<p class="why">Protective breaks, gentler cleansing at home and consistent check-ins often help on their own. Products are optional; your twin keeps learning either way.</p>'+
+    '<div class="rec-foot"><span class="price">0 DH</span>'+
+    '<button class="add-btn '+(noneOn?"btn-p":"btn-o")+'" data-action="care" data-arg="none" style="width:auto;min-height:44px">'+
+      (noneOn ? "In my plan ✓" : "Choose this")+"</button></div></div></article>"+
+
+  (choice ? '<div class="note good" style="margin-bottom:14px">'+icon("i-check")+
+    "<p><b>Saved to your plan for this demo.</b> Nothing has been ordered or paid for.</p></div>" : "")+
+
+  '<button class="card derm-card" data-action="open-sheet" data-arg="derm">'+tile("i-steth","blue")+
+    "<span><b style=\"font-size:16px\">Your dermatologist</b>"+
+    '<p class="small muted" style="margin-top:2px">Dr. Lina Mansouri sees only what you share. Only she can diagnose or prescribe.</p></span>'+
+    '<span class="chev">›</span></button>'+
+
+  '<details class="more" style="border-top:none"><summary>How the brands fit in</summary><div class="more-body">'+
+    "<p>CeraVe supports barrier-focused routines, La Roche-Posay supports sensitive skin and photoprotection, and Vichy contributes to daily and seasonal routines. Education is kept separate from commercial recommendations, which are always labelled — and L'Oréal never accesses your individual records.</p>"+
+  "</div></details>";
+}
+
+/* ============ PROFILE ============ */
+function row(iconId,tileCls,title,sub,val,sheet){
+  return '<button class="row" data-action="open-sheet" data-arg="'+sheet+'">'+tile(iconId,tileCls)+
+    "<span><b>"+title+"</b><p>"+sub+'</p></span><span class="val">'+(val||"")+'</span><span class="chev">›</span></button>';
+}
+function renderProfile(){
+  var p=person();
+  var seg=Object.keys(PEOPLE).map(function(id){
+    var q=PEOPLE[id];
+    return '<button class="'+(state.persona===id?"on":"")+'" data-action="persona" data-arg="'+id+'" aria-pressed="'+(state.persona===id)+'">'+
+      q.first+"<small>"+q.role+" · phototype "+q.phototype+"</small></button>";
+  }).join("");
+  document.getElementById("view-profile").innerHTML =
+  '<div class="profile-head"><span class="avatar '+p.av+'">'+p.initials+"</span>"+
+    "<div><h1>"+p.name+"</h1><p>"+p.role+" · "+p.skinType+" skin</p>"+
+    '<span class="tag" style="margin-top:7px">Phototype '+p.phototype+"</span></div></div>"+
+
+  '<p class="tiny" style="margin:0 4px 8px">Demo profile — two fictional workers, so you can see how differently each twin learns.</p>'+
+  '<div class="segment" role="group" aria-label="Demo profile">'+seg+"</div>"+
+
+  '<p class="group-lbl">My skin</p><div class="rows">'+
+    row("i-user","lav","Skin profile","Type, sensitivity, routine",p.profile.skin,"skin-profile")+
+    row("i-sun","peach","Skin phototype","Designed for phototypes I–VI",p.phototype,"phototype")+
+    row("i-history","blue","Skin history","Check-ins and past responses","","history")+
+  "</div>"+
+
+  '<p class="group-lbl">Privacy &amp; sharing</p><div class="rows">'+
+    row("i-lock","sage","Privacy &amp; consent","You decide what NAYDA may use","","privacy")+
+    row("i-share","blue","Shared with dermatologist","Only what you choose",state.consent.dermShare?"On":"Off","derm")+
+  "</div>"+
+
+  '<p class="group-lbl">Connected</p><div class="rows">'+
+    row("i-nfc","lav","NFC station","Optional workplace badge","Connected","nfc")+
+    row("i-gear","peach","App settings","Your data, export &amp; reset","","settings")+
+  "</div>"+
+
+  '<p class="tiny" style="margin-top:22px;text-align:center">NAYDA is a concept prototype with fictional demo data. Estimates are illustrative and simulated — not clinically validated, not a diagnosis, and never a substitute for a dermatologist. Your employer never sees your individual health data.</p>';
+}
+</script>
+
+<script>
+/* ============ SHEETS ============ */
+function openSheet(name){
+  state.sheet=name;
+  document.getElementById("sheetWrap").classList.add("open");
+  renderSheet();
+  document.querySelector(".sheet-close").focus();
+}
+function closeSheet(){
+  state.sheet=null;
+  document.getElementById("sheetWrap").classList.remove("open");
+}
+function setSheet(title,body,foot){
+  document.getElementById("sheetTitle").textContent=title;
+  var b=document.getElementById("sheetBody");
+  b.innerHTML=body; b.scrollTop=0;
+  var f=document.getElementById("sheetFoot");
+  if(foot){ f.innerHTML=foot; f.style.display="block"; }
+  else { f.innerHTML=""; f.style.display="none"; }
+}
+function renderSheet(){
+  var name=state.sheet;
+  if(name==="checkin") sheetCheckin();
+  else if(name==="skin-profile") sheetSkinProfile();
+  else if(name==="phototype") sheetPhototype();
+  else if(name==="history") sheetHistory();
+  else if(name==="privacy") sheetPrivacy();
+  else if(name==="derm") sheetDerm();
+  else if(name==="nfc") sheetNFC();
+  else if(name==="settings") sheetSettings();
+}
+
+/* ---- check-in ---- */
+function sheetCheckin(){
+  var p=person(), ck=state.checkin;
+  if(ck.saved){
+    var f=FEELINGS.filter(function(x){return x.id===ck.feeling;})[0];
+    setSheet("Check-in",
+      '<div class="success"><div class="big-check">'+icon("i-check")+"</div>"+
+      "<h3>Thank you, "+p.first+"</h3>"+
+      "<p>Your skin feels <b>"+esc(f?f.label.toLowerCase():"")+"</b>"+
+      (ck.intensity ? " ("+esc(ck.intensity.toLowerCase())+")" : "")+
+      ". Your twin will use this to keep learning — calm days count just as much as difficult ones.</p>"+
+      '<p class="tiny" style="margin-top:14px">Demo only: entries stay in this tab and are never stored or sent anywhere.</p></div>',
+      '<button class="btn btn-p" data-action="checkin-done">Done</button>');
+    return;
+  }
+  var feelings=FEELINGS.map(function(fl){
+    return '<button class="feel '+(ck.feeling===fl.id?"on":"")+'" data-action="feeling" data-arg="'+fl.id+'" aria-pressed="'+(ck.feeling===fl.id)+'">'+
+      tile(fl.icon,fl.tile)+"<b>"+fl.label+'</b><span class="check">'+icon("i-check")+"</span></button>";
+  }).join("");
+  var intensity=["Mild","Moderate","Strong"].map(function(v){
+    return '<button class="'+(ck.intensity===v?"on":"")+'" data-action="intensity" data-arg="'+v+'" aria-pressed="'+(ck.intensity===v)+'">'+v+"</button>";
+  }).join("");
+  var chips=EXPOSURES.map(function(e){
+    return '<button class="chip '+(ck.exposures.indexOf(e)>-1?"on":"")+'" data-action="exposure" data-arg="'+esc(e)+'" aria-pressed="'+(ck.exposures.indexOf(e)>-1)+'">'+esc(e)+"</button>";
+  }).join("");
+  setSheet("Daily check-in",
+    '<p class="muted" style="margin-bottom:16px">How does your skin feel today? One tap is enough.</p>'+feelings+
+    '<span class="field-lbl">How strong is it? <span>(optional)</span></span>'+
+    '<div class="intensity">'+intensity+"</div>"+
+    '<span class="field-lbl">Anything notable today? <span>(optional)</span></span>'+
+    '<div class="chip-row">'+chips+"</div>"+
+    '<label class="field-lbl" for="ckComment">Add a note <span>(optional)</span></label>'+
+    '<textarea id="ckComment" rows="2" maxlength="240" placeholder="For example: new gloves at work today…">'+esc(ck.comment)+"</textarea>",
+    '<button class="btn btn-p" data-action="save-checkin" '+(ck.feeling?"":"disabled")+">Save check-in</button>");
+}
+function keepComment(){
+  var t=document.getElementById("ckComment");
+  if(t) state.checkin.comment=t.value;
+}
+
+/* ---- skin profile ---- */
+function profileSelect(key,label,options,current){
+  return '<div class="set-row"><div><b>'+label+'</b></div><select data-profile="'+key+'" aria-label="'+label+'">'+
+    options.map(function(o){return '<option'+(o===current?" selected":"")+">"+esc(o)+"</option>";}).join("")+"</select></div>";
+}
+function sheetSkinProfile(){
+  var p=person(), prof=Object.assign({},p.profile,state.profileEdits[p.id]||{});
+  setSheet("Skin profile",
+    '<p class="muted small" style="margin-bottom:8px">The starting point your twin learned from. Update anything that changes.</p>'+
+    profileSelect("skin","Skin type",["Dry","Combination","Oily","Normal"],prof.skin)+
+    profileSelect("sensitivity","Sensitivity",["Sensitive","Reactive","Not particularly sensitive"],prof.sensitivity)+
+    profileSelect("dryness","Dryness",["Often dry","Sometimes dry","Rarely dry"],prof.dryness)+
+    profileSelect("routine","Current routine",["Basic moisturiser","Light moisturiser","Full routine","No routine yet"],prof.routine)+
+    profileSelect("work","Work environment",["Hospital — intensive care","Laboratory","Office","Outdoors","Other"],prof.work)+
+    '<div class="set-row"><div><b>Main concerns</b><p>'+esc(prof.concerns)+'</p></div><span class="tag grey">Onboarding</span></div>'+
+    '<div class="set-row"><div><b>Daily exposures</b><p>'+esc(prof.exposures)+'</p></div><span class="tag grey">Onboarding</span></div>');
+}
+function sheetPhototype(){
+  var p=person();
+  var types=[["I","#f2d7c4"],["II","#eac39e"],["III","#d9a878"],["IV","#b97f52"],["V","#8a5a36"],["VI","#5d3b22"]];
+  setSheet("Skin phototype",
+    '<p class="muted small">You are phototype <b style="color:var(--ink)">'+p.phototype+"</b>. NAYDA is designed and validated for every phototype, I to VI — with no facial recognition and no reading of skin colour. Your twin learns from what you report, not from how you look.</p>"+
+    '<div class="photo-types">'+types.map(function(t){
+      return '<div class="'+(t[0]===p.phototype?"me":"")+'" style="background:'+t[1]+'">'+t[0]+
+        (t[0]===p.phototype?"<small>you</small>":"<small>&nbsp;</small>")+"</div>";
+    }).join("")+"</div>"+
+    '<div class="note">'+icon("i-shield")+"<p>Redness and irritation can look different across phototypes, which is why NAYDA asks how your skin <b>feels</b> — and why inclusive testing across I–VI is part of the design, not an afterthought.</p></div>");
+}
+function sheetHistory(){
+  var p=person(), hist=state.history[p.id];
+  var mine=hist.length ? hist.map(function(h){
+      return '<div class="history-item"><time>'+esc(h.when)+"</time><div><b>"+esc(h.label)+
+        (h.intensity?' <span class="tag grey">'+esc(h.intensity)+"</span>":"")+"</b>"+
+        (h.exposures.length?"<p>"+esc(h.exposures.join(" · "))+"</p>":"")+
+        (h.comment?"<p>“"+esc(h.comment)+"”</p>":"")+"</div></div>";
+    }).join("")
+    : '<p class="muted small">No check-ins yet in this demo session. Your first one takes a few seconds — and “normal” is valuable information too.</p>';
+  setSheet("Skin history",
+    '<p class="group-lbl" style="margin-top:2px">This session</p><div class="card" style="padding:6px 18px">'+mine+"</div>"+
+    '<p class="group-lbl">What your twin remembers</p><div class="card"><div class="timeline">'+
+    p.history.map(function(h){
+      return '<div class="tl'+(h.hot?" hot":"")+'"><small>'+esc(h.when)+"</small><b>"+esc(h.title)+"</b><p>"+esc(h.text)+"</p></div>";
+    }).join("")+"</div></div>"+
+    '<button class="btn btn-p" data-action="open-sheet" data-arg="checkin" style="margin-top:16px">Check in with my skin</button>');
+}
+
+/* ---- privacy ---- */
+function switchRow(key,title,desc){
+  var on=!!state.consent[key];
+  return '<div class="set-row"><div><b>'+title+"</b><p>"+desc+'</p></div>'+
+    '<button class="switch" data-action="consent" data-arg="'+key+'" aria-pressed="'+on+'" aria-label="'+title+'"></button></div>';
+}
+function sheetPrivacy(){
+  setSheet("Privacy & consent",
+    '<p class="muted small" style="margin-bottom:6px">You decide what NAYDA may use. Changing your mind takes effect immediately, and refusing never has professional consequences. Your employer never sees your individual health data — only anonymised group statistics.</p>'+
+    switchRow("checkins","Daily check-ins","Let your twin learn from how your skin feels each day.")+
+    switchRow("exposures","Exposure tracking","Record washing, glove use and environment to find your patterns.")+
+    switchRow("photos","Optional photos","Share photos you choose with your dermatologist. Never required, never facial recognition.")+
+    switchRow("dermShare","Share with my dermatologist","Let Dr. Mansouri see your check-ins and pattern summary.")+
+    switchRow("research","Anonymous research","Contribute anonymised data to improve NAYDA for all phototypes I–VI."));
+}
+
+/* ---- dermatologist ---- */
+function sheetDerm(){
+  var p=person(), appt=state.appointment[p.id];
+  var slots=["Tue 10:30","Thu 14:00","Fri 09:15"].map(function(s){
+    return '<button class="chip '+(appt===s?"on":"")+'" data-action="slot" data-arg="'+s+'" aria-pressed="'+(appt===s)+'">'+s+"</button>";
+  }).join("");
+  setSheet("Your dermatologist",
+    '<div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">'+tile("i-steth","blue")+
+    "<div><b style=\"font-size:16px\">Dr. Lina Mansouri</b>"+
+    '<p class="small muted">Sees only what you explicitly share. Only she can diagnose or prescribe — NAYDA never does.</p></div></div>'+
+    (state.consent.dermShare
+      ? '<div class="note good">'+icon("i-check")+"<p><b>Sharing is on.</b> Shared: your check-ins, exposure patterns and twin summary. Not shared: anything with your employer, and no photos unless you turn photo sharing on.</p></div>"
+      : '<div class="note warm">'+icon("i-lock")+"<p><b>Sharing is off.</b> Dr. Mansouri cannot see your data. Turn it on in Privacy &amp; consent whenever you like.</p></div>")+
+    '<p class="group-lbl">Shared photos</p>'+
+    '<div class="photo-row">'+
+      '<div class="photo-tile pt1"><span>3 weeks ago</span></div>'+
+      '<div class="photo-tile pt2"><span>2 weeks ago</span></div>'+
+      '<div class="photo-tile pt3"><span>Last week</span></div></div>'+
+    '<p class="tiny" style="margin-top:8px">Photos are always optional and chosen by you. No facial recognition.</p>'+
+    '<div class="card" style="margin-top:16px"><b style="font-size:15px">Dr. Mansouri\'s last note</b>'+
+    '<p class="muted small" style="margin-top:6px">“Pattern is consistent with barrier strain. Keep the care breaks, and let us review again in a month — sooner if discomfort persists.”</p></div>'+
+    '<span class="field-lbl">Book a follow-up</span><div class="chip-row">'+slots+"</div>"+
+    (appt ? '<p class="small" style="margin-top:14px"><b>Requested: '+esc(appt)+'.</b> In this demo nothing is sent; in the real service the practice would confirm with you directly.</p>' : ""));
+}
+
+/* ---- NFC ---- */
+function sheetNFC(){
+  var log=state.nfcLog.map(function(l){
+    return '<div class="log-item"><time>'+esc(l.time)+"</time>"+icon(l.icon)+"<span>"+esc(l.text)+"</span></div>";
+  }).join("");
+  setSheet("NFC station",
+    '<p class="muted small">Tap a badge to log washing, gloves and breaks without a phone. The badge holds only a pseudonymous ID — no health data. Taking part is voluntary, and your employer sees anonymised group statistics only.</p>'+
+    '<button class="nfc-pad" id="nfcPad" data-action="nfc-scan">'+icon("i-nfc")+"<b>Tap badge</b><span>Simulate an NFC scan</span></button>"+
+    '<p class="small" style="text-align:center" id="nfcStatus"><span class="tag sage">Station connected</span> &nbsp;Ward air: 21.5°C · humidity 38%</p>'+
+    '<span class="field-lbl">Log an activity</span>'+
+    '<div class="act-grid">'+
+      '<button class="act" data-action="nfc-log" data-arg="Handwashing logged|i-drop">'+icon("i-drop")+"Handwashing</button>"+
+      '<button class="act" data-action="nfc-log" data-arg="Gloves on — session started|i-glove">'+icon("i-glove")+"Gloves on</button>"+
+      '<button class="act" data-action="nfc-log" data-arg="Barrier-care break logged|i-leaf">'+icon("i-leaf")+"Care break</button>"+
+      '<button class="act" data-action="nfc-log" data-arg="Disinfection logged|i-spark">'+icon("i-spark")+"Disinfection</button>"+
+    "</div>"+
+    '<p class="group-lbl">Today at the station</p><div class="card" style="padding:6px 18px">'+log+"</div>");
+}
+function nowTime(){
+  var n=new Date();
+  return String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+}
+
+/* ---- settings ---- */
+function sheetSettings(){
+  var p=person();
+  setSheet("App settings",
+    '<p class="group-lbl" style="margin-top:2px">Your data</p>'+
+    '<div class="rows">'+
+      '<button class="row" data-action="export">'+tile("i-share","blue")+
+        "<span><b>Download my demo data</b><p>Profile, check-ins and care plan as a file</p></span><span class=\"chev\">›</span></button>"+
+      '<button class="row" data-action="reset">'+tile("i-history","rose")+
+        "<span><b>Delete demo data</b><p>Clear this session and start over</p></span><span class=\"chev\">›</span></button>"+
+    "</div>"+
+    '<p class="group-lbl">About this demo</p>'+
+    '<div class="card"><p class="muted small">NAYDA SKIN TWIN is a concept prototype for L\'Oréal Brandstorm 2027, shown with two fictional workers. Everything lives only in this tab — nothing is stored or sent anywhere. In the real service you could export or delete everything at any time.</p>'+
+    '<details class="more"><summary>Detailed data</summary><div class="more-body">'+
+      '<table class="stat-table">'+
+      "<tr><td>Days of check-ins</td><td>"+daysLearned(p)+"</td></tr>"+
+      "<tr><td>Twin confidence (simulated)</td><td>"+(p.confidencePct+(state.learnedWeek[p.id]?2:0))+"%</td></tr>"+
+      "<tr><td>Estimated strain today</td><td>"+p.burdenToday+" / 100</td></tr>"+
+      p.scenarios.map(function(s){return "<tr><td>"+esc(s.title)+"</td><td>"+s.score+" / 100</td></tr>";}).join("")+
+      "</table><p class=\"tiny\" style=\"margin-top:10px\">Fictional, simulated estimates with uncertainty — not clinically validated measurements.</p>"+
+    "</div></details></div>");
+}
+
+/* ============ ACTIONS ============ */
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-action]");
+  if(!el) return;
+  var action=el.getAttribute("data-action"), arg=el.getAttribute("data-arg"), p=person();
+  if(action==="nav"){ closeSheet(); go(arg); }
+  else if(action==="open-sheet"){ openSheet(arg); }
+  else if(action==="close-sheet"){ closeSheet(); }
+  else if(action==="persona"){
+    if(arg!==state.persona){
+      state.persona=arg; state.factorSel=0;
+      state.checkin={feeling:null,intensity:null,exposures:[],comment:"",saved:false};
+      renderAll();
+      toast("Now viewing "+person().name+"'s demo twin.");
+    }
+  }
+  else if(action==="twin-acc"){ state.twinOpen = state.twinOpen===arg ? null : arg; renderTwin(); }
+  else if(action==="factor-node"){ state.factorSel=parseInt(arg,10); renderTwin(); }
+  else if(action==="factor"){
+    var open=el.classList.toggle("open");
+    el.setAttribute("aria-expanded", open ? "true" : "false");
+    state.factorSel=parseInt(arg,10);
+  }
+  else if(action==="learn"){
+    state.learning=true; renderTwin();
+    setTimeout(function(){
+      state.learning=false; state.learnedWeek[p.id]=true; renderTwin();
+      toast("Simulated week added — your twin is a little more confident.");
+    },1100);
+  }
+  else if(action==="scenario"){ state.scenario[p.id]=arg; renderSimulate(); }
+  else if(action==="care"){
+    state.careChoice[p.id]=arg; renderCare();
+    toast(arg==="none" ? "Plan saved: habits only, no purchase." : "Added to your plan. Nothing ordered.");
+  }
+  else if(action==="slot"){
+    state.appointment[p.id]=arg; renderSheet();
+    toast("Follow-up requested for "+arg+" (demo).");
+  }
+  else if(action==="feeling"){ keepComment(); state.checkin.feeling=arg; renderSheet(); }
+  else if(action==="intensity"){
+    keepComment();
+    state.checkin.intensity = state.checkin.intensity===arg ? null : arg;
+    renderSheet();
+  }
+  else if(action==="exposure"){
+    keepComment();
+    var i=state.checkin.exposures.indexOf(arg);
+    if(i>-1) state.checkin.exposures.splice(i,1); else state.checkin.exposures.push(arg);
+    renderSheet();
+  }
+  else if(action==="save-checkin"){
+    var ck=state.checkin;
+    var f=FEELINGS.filter(function(x){return x.id===ck.feeling;})[0];
+    if(!f) return;
+    keepComment();
+    state.history[p.id].unshift({when:"Today", label:f.label, intensity:ck.intensity,
+      exposures:ck.exposures.slice(), comment:ck.comment.trim()});
+    ck.saved=true;
+    renderSheet(); renderView(state.view);
+  }
+  else if(action==="checkin-done"){
+    closeSheet();
+    state.checkin={feeling:null,intensity:null,exposures:[],comment:"",saved:false};
+    go("home");
+    toast("Check-in saved. Your twin just learned a little more.");
+  }
+  else if(action==="consent"){
+    state.consent[arg]=!state.consent[arg];
+    el.setAttribute("aria-pressed", state.consent[arg] ? "true" : "false");
+    toast(state.consent[arg] ? "Turned on. You can change this any time." : "Turned off. Your choice takes effect now.");
+  }
+  else if(action==="nfc-scan"){
+    if(el.classList.contains("scanning")) return;
+    el.classList.add("scanning");
+    document.getElementById("nfcStatus").innerHTML='<span class="tag">Reading badge…</span>';
+    setTimeout(function(){
+      state.nfcLog.push({time:nowTime(), icon:"i-nfc", text:"Badge recognised — "+p.first+"'s pseudonymous ID"});
+      if(state.sheet==="nfc") renderSheet();
+      toast("Badge recognised. No health data on the badge itself.");
+    },1000);
+  }
+  else if(action==="nfc-log"){
+    var parts=arg.split("|");
+    state.nfcLog.push({time:nowTime(), icon:parts[1], text:parts[0]});
+    renderSheet();
+    toast("Logged at the station (demo).");
+  }
+  else if(action==="export"){
+    var data={profile:p.name, role:p.role, phototype:p.phototype, daysOfCheckins:daysLearned(p),
+      checkinsThisSession:state.history[p.id], carePlan:state.careChoice[p.id],
+      note:"Fictional NAYDA demo data exported from the prototype."};
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="nayda-demo-data.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    toast("Your demo data has been downloaded.");
+  }
+  else if(action==="reset"){
+    state.history={salma:[],amine:[]};
+    state.checkin={feeling:null,intensity:null,exposures:[],comment:"",saved:false};
+    state.careChoice={salma:null,amine:null};
+    state.appointment={salma:null,amine:null};
+    state.learnedWeek={salma:false,amine:false};
+    state.profileEdits={};
+    renderSheet(); renderView(state.view);
+    toast("Demo data deleted. Everything starts fresh.");
+  }
+});
+document.addEventListener("change",function(e){
+  var sel=e.target.closest("[data-profile]");
+  if(!sel) return;
+  var p=person();
+  if(!state.profileEdits[p.id]) state.profileEdits[p.id]={};
+  state.profileEdits[p.id][sel.getAttribute("data-profile")]=sel.value;
+  renderView(state.view);
+  toast("Profile updated for this demo session.");
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape" && state.sheet) closeSheet();
+});
+go("home");
+</script>
+</body>
+</html>
