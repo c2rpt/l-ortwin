@@ -720,12 +720,44 @@ $("deleteConfirmInput").addEventListener("input", function(e){
 $("deleteCancel").addEventListener("click", closeDeleteModal);
 $("deleteModal").addEventListener("click", function(e){
   if (e.target === this) closeDeleteModal(); });
+/* Verification documents must be removed through the Storage API —
+   direct deletion from storage tables is blocked by Supabase. */
+async function removeVerificationDocs(uid){
+  async function collect(prefix){
+    var res = await sb.storage.from("verification-docs").list(prefix, { limit: 1000 });
+    if (res.error) {
+      if (/not found/i.test(res.error.message || "")) return [];
+      throw res.error;
+    }
+    var paths = [];
+    for (var i = 0; i < (res.data || []).length; i++) {
+      var entry = res.data[i];
+      if (!entry || !entry.name) continue;
+      var path = prefix + "/" + entry.name;
+      if (entry.id === null) paths = paths.concat(await collect(path));
+      else paths.push(path);
+    }
+    return paths;
+  }
+  var paths = await collect(String(uid));
+  if (!paths.length) return;
+  var res = await sb.storage.from("verification-docs").remove(paths);
+  if (res.error) throw res.error;
+}
 $("deleteConfirm").addEventListener("click", async function(){
   if (!pendingDelete) return;
   if ($("deleteConfirmInput").value.trim() !== pendingDelete.expected) return;
   var label = pendingDelete.label, uid = profileId(pendingDelete.user);
-  this.disabled = true; this.textContent = "Deleting…";
+  this.disabled = true; this.textContent = "Removing documents…";
   try {
+    try {
+      await removeVerificationDocs(uid);
+    } catch (docErr) {
+      throw new Error("Could not remove verification documents: " +
+        (docErr && docErr.message ? docErr.message : docErr) +
+        ". Account was not deleted.");
+    }
+    this.textContent = "Deleting…";
     var res = await sb.rpc("delete_user_account", { target_user: uid });
     if (res.error) throw res.error;
     closeDeleteModal();
