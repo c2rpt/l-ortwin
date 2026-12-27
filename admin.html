@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Ortwin Admin — Dermatologist verification</title>
+<script>
+/* Theme: saved choice wins, otherwise follow the system. */
+(function(){try{
+  var saved=localStorage.getItem("ortwin-admin-theme");
+  var dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+</script>
 <style>
   :root{
     --bg:#faf7f2; --card:#ffffff; --ink:#2b2135; --muted:#7a6f86;
@@ -12,13 +20,31 @@
     --line:#e9e1d8; --ok:#1e7d4f; --ok-bg:#e6f4ec; --warn:#9a6a00; --warn-bg:#fdf3d7;
     --bad:#b3261e; --bad-bg:#fdecea; --radius:16px;
     --shadow:0 2px 14px rgba(43,33,53,.07);
+    --header-bg:rgba(250,247,242,.92); --input-bg:#ffffff;
+    --attention-bg:#fffdf4; --attention-line:#e8d48a;
+    --reject-bg:#fff8f7; --reject-line:#f0d4d1;
+    --senior-bg:linear-gradient(135deg,#7c5cbf,#4b3577);
+    --admin-bg:#4a5568; --toast-bg:#2b2135; --toast-ink:#ffffff;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#17121f; --card:#221a30; --ink:#f2ecfa; --muted:#b3a6c9;
+    --lav:#a48fd0; --lav-soft:#2e2445; --lav-deep:#c4b2e8;
+    --line:#3a2f52; --ok:#4cc38a; --ok-bg:#173528; --warn:#e8c268; --warn-bg:#3a2f14;
+    --bad:#ff9d97; --bad-bg:#40201f;
+    --shadow:0 2px 14px rgba(0,0,0,.45);
+    --header-bg:rgba(23,18,31,.92); --input-bg:#1c1528;
+    --attention-bg:#2c2410; --attention-line:#6b5a1e;
+    --reject-bg:#2c1a1a; --reject-line:#5c3532;
+    --admin-bg:#5b6b82; --toast-bg:#f2ecfa; --toast-ink:#2b2135;
+    color-scheme:dark;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased}
   a{color:var(--lav-deep)}
-  header{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);
+  header{position:sticky;top:0;z-index:20;background:var(--header-bg);
     backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
   .logo{width:34px;height:34px;border-radius:50%;flex:none;
@@ -37,17 +63,17 @@
   label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
   input[type=email],input[type=password],input[type=text],input[type=search],textarea,select{
     width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
-    font-size:15px;background:#fff;color:var(--ink);outline:none}
+    font-size:15px;background:var(--input-bg);color:var(--ink);outline:none}
   input:focus,textarea:focus{border-color:var(--lav);box-shadow:0 0 0 3px var(--lav-soft)}
   textarea{resize:vertical;min-height:64px;font-family:inherit}
   .btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
-    background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;
+    background:var(--card);color:var(--ink);padding:10px 16px;border-radius:999px;
     font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;line-height:1}
   .btn:hover{border-color:var(--lav)}
-  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink);width:100%;
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);width:100%;
     justify-content:center;padding:14px;margin-top:18px;font-size:15px}
   .btn.approve{background:var(--ok);border-color:var(--ok);color:#fff}
-  .btn.reject{background:#fff;border-color:#eec5c2;color:var(--bad)}
+  .btn.reject{background:var(--card);border-color:#eec5c2;color:var(--bad)}
   .btn.small{padding:7px 12px;font-size:13px}
   .btn:disabled{opacity:.5;cursor:wait}
   .note{font-size:13px;color:var(--muted);line-height:1.55;margin-top:14px}
@@ -58,11 +84,11 @@
     padding:16px;box-shadow:var(--shadow)}
   .stat b{font-size:30px;display:block;line-height:1.1}
   .stat span{font-size:13px;color:var(--muted)}
-  .stat.attention{border-color:#e8d48a;background:#fffdf4}
+  .stat.attention{border-color:var(--attention-line);background:var(--attention-bg)}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
   .tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);
-    background:#fff;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted)}
-  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+    background:var(--card);font-weight:600;font-size:14px;cursor:pointer;color:var(--muted)}
+  .tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
   .toolbar input[type=search]{flex:1;min-width:200px;width:auto}
   .doc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -90,9 +116,9 @@
   .check{display:flex;gap:9px;align-items:flex-start;font-size:14px;padding:5px 0;cursor:pointer}
   .check input{margin-top:2px;width:17px;height:17px;accent-color:var(--lav-deep)}
   .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .links .btn{background:#fff}
+  .links .btn{background:var(--card)}
   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
-  .reject-box{display:none;margin-top:14px;background:#fff8f7;border:1px solid #f0d4d1;
+  .reject-box{display:none;margin-top:14px;background:var(--reject-bg);border:1px solid var(--reject-line);
     border-radius:14px;padding:14px}
   .empty{text-align:center;color:var(--muted);padding:46px 20px;font-size:15px}
   .empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:6px}
@@ -103,24 +129,43 @@
   tr:last-child td{border-bottom:none}
   .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;
     background:var(--lav-soft);color:var(--lav-deep)}
-  .pill.admin{background:var(--ink);color:#fff}
   .pill.owner{background:linear-gradient(135deg,#c9a227,#8a6d1a);color:#fff;
     box-shadow:0 1px 6px rgba(160,120,20,.35)}
   .role-badge{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;
     font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
   .role-badge.owner{background:linear-gradient(135deg,#c9a227,#8a6d1a);color:#fff}
-  .role-badge.admin{background:var(--ink);color:#fff}
+  .pill.senior{background:var(--senior-bg);color:#fff;
+    box-shadow:0 1px 6px rgba(90,60,160,.4)}
+  .pill.admin{background:var(--admin-bg);color:#fff}
+  .role-badge.senior{background:var(--senior-bg);color:#fff}
+  .role-badge.admin{background:var(--admin-bg);color:#fff}
+  .role-ico{display:inline-block;vertical-align:-2px;margin-right:4px}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px;
+    font-size:12.5px;color:var(--muted)}
+  .user-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   .btn.promote{background:var(--lav-deep);border-color:var(--lav-deep);color:#fff}
-  .btn.demote{background:#fff;border-color:#eec5c2;color:var(--bad)}
+  html[data-theme="dark"] .btn.promote{color:#241a38}
+  .btn.senior-btn{background:var(--senior-bg);border-color:transparent;color:#fff}
+  .btn.delete-btn{background:var(--bad-bg);border-color:var(--reject-line);color:var(--bad)}
+  .btn.danger{background:#b3261e;border-color:#b3261e;color:#fff}
+  .btn.danger:disabled{opacity:.45;cursor:not-allowed}
+  #themeBtn{width:38px;height:38px;padding:0;justify-content:center;border-radius:50%;
+    font-size:17px;flex:none}
+  #deleteModal{position:fixed;inset:0;background:rgba(20,12,30,.62);z-index:55;display:none;
+    align-items:center;justify-content:center;padding:18px}
+  #deleteModal.open{display:flex}
+  .delete-box{max-width:480px}
+  .delete-box h2{color:var(--bad)}
+  .btn.demote{background:var(--card);border-color:#eec5c2;color:var(--bad)}
   .table-wrap{overflow-x:auto}
   #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
-    background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-size:14px;
+    background:var(--toast-bg);color:var(--toast-ink);padding:13px 20px;border-radius:999px;font-size:14px;
     font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   #modal{position:fixed;inset:0;background:rgba(43,33,53,.55);z-index:50;display:none;
     align-items:center;justify-content:center;padding:18px}
   #modal.open{display:flex}
-  .modal-box{background:#fff;border-radius:18px;max-width:860px;width:100%;max-height:92vh;
+  .modal-box{background:var(--card);border-radius:18px;max-width:860px;width:100%;max-height:92vh;
     overflow:auto;padding:18px}
   .modal-box img{max-width:100%;border-radius:12px;display:block;margin:0 auto}
   .modal-box iframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:12px}
@@ -138,6 +183,7 @@
     <div class="brand">ORTWIN<small>ADMIN</small></div>
     <div class="spacer"></div>
     <div class="who hidden" id="who"></div>
+    <button class="btn small" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
     <button class="btn small hidden" id="signOutBtn" type="button">Sign out</button>
   </div>
 </header>
@@ -170,7 +216,7 @@
     <div class="card center-card">
       <h1>No admin access</h1>
       <p class="sub">This account is signed in, but it is not an Ortwin admin.
-        Ask the owner to promote your account to admin, then sign in again.</p>
+        Ask the Owner or a Senior Admin to promote your account, then sign in again.</p>
       <button class="btn primary" id="deniedSignOut" type="button">Sign out</button>
     </div>
   </section>
@@ -207,6 +253,7 @@
         <input type="search" id="userSearch" placeholder="Search username, name, city, country…">
       </div>
       <p class="note hidden" id="promoteNote" style="margin:0 0 12px"></p>
+      <div class="legend" id="roleLegend"></div>
       <div class="card table-wrap" style="padding:6px 8px">
         <table>
           <thead><tr>
@@ -230,6 +277,22 @@
     <div id="modalBody"></div>
     <p class="note">Private document, shown through a signed link that expires in
       10 minutes. Do not share it.</p>
+  </div>
+</div>
+
+<div id="deleteModal" role="dialog" aria-modal="true" aria-label="Delete account">
+  <div class="modal-box delete-box">
+    <h2 id="deleteTitle">Delete account?</h2>
+    <p class="sub" id="deleteText" style="margin-bottom:6px"></p>
+    <p class="note" style="margin-top:6px">This permanently deletes the account,
+      check-ins, exposures, Twin data, dermatologist profile and verification
+      documents. <b>It cannot be undone.</b></p>
+    <label for="deleteConfirmInput" id="deleteConfirmLabel"></label>
+    <input type="text" id="deleteConfirmInput" autocomplete="off" spellcheck="false">
+    <div class="actions" style="justify-content:flex-end">
+      <button class="btn" id="deleteCancel" type="button">Cancel</button>
+      <button class="btn danger" id="deleteConfirm" type="button" disabled>Delete forever</button>
+    </div>
   </div>
 </div>
 
@@ -259,11 +322,8 @@ function show(id){
   $("signOutBtn").classList.toggle("hidden", !signedIn);
   $("who").classList.toggle("hidden", !signedIn);
   if (signedIn) {
-    var isOwner = !!(state.profile && state.profile.is_owner === true);
-    var isAdmin = !!(state.profile && state.profile.is_admin === true);
     $("who").innerHTML = esc(state.user.email || "") +
-      (isOwner ? '<span class="role-badge owner">★ Owner</span>'
-       : isAdmin ? '<span class="role-badge admin">Admin</span>' : "");
+      roleBadge(callerRole(), "role-badge");
   }
 }
 var toastTimer = null;
@@ -408,14 +468,16 @@ function renderStats(){
   var rejected = state.derms.filter(function(d){return d.verification_status==="rejected";}).length;
   var patients = state.users.filter(function(u){return (u.role||"patient")==="patient";}).length;
   var doctors = state.users.filter(function(u){return u.role==="dermatologist";}).length;
-  var admins = state.users.filter(function(u){return u.is_admin === true || u.is_owner === true;}).length;
+  var seniors = state.users.filter(function(u){return accessRole(u)==="senior";}).length;
+  var admins = state.users.filter(function(u){return accessRole(u)==="admin";}).length;
   var cards = [
     { n:pending, label:"Pending review", cls: pending ? " attention" : "" },
     { n:verified, label:"Verified dermatologists", cls:"" },
     { n:rejected, label:"Rejected", cls:"" },
     { n:state.users.length, label:"Total users", cls:"" },
     { n:patients + " / " + doctors, label:"Patients / dermatologists", cls:"" },
-    { n:admins, label:"Admins (incl. owner)", cls:"" }
+    { n:seniors, label:"Senior Admins", cls:"" },
+    { n:admins, label:"Admins", cls:"" }
   ];
   $("stats").innerHTML = cards.map(function(c){
     return '<div class="stat' + c.cls + '"><b>' + esc(c.n) + "</b><span>" +
@@ -450,7 +512,9 @@ function dermCard(d){
   }).join("");
   return '<article class="doc-card" data-uid="' + esc(d.user_id) + '">' +
     '<div class="doc-head"><div class="avatar">' + esc(initials(d)) + "</div>" +
-      "<div><h3>Dr. " + esc(fullName(d)) + "</h3>" +
+      "<div><h3>Dr. " + esc(fullName(d)) +
+      roleBadge(accessRole(state.users.find(function(u){
+        return String(profileId(u)) === String(d.user_id); })), "role-badge") + "</h3>" +
       '<div class="meta">' + esc([d.specialty, d.city, d.country].filter(Boolean).join(" · ")) +
       " · Applied " + esc(fmtDate(d.submitted_at || d.created_at)) + "</div></div>" +
       '<span class="badge ' + esc(status) + '">' + esc(status) + "</span></div>" +
@@ -517,15 +581,47 @@ function renderQueue(){
 
 function profileId(u){ return u.id || u.user_id || ""; }
 function isOwnerUser(){ return !!(state.profile && state.profile.is_owner === true); }
+function isSeniorUser(){ return !!(state.profile && state.profile.is_senior_admin === true); }
+function callerRole(){ /* owner > senior > admin > null */
+  if (isOwnerUser()) return "owner";
+  if (isSeniorUser()) return "senior";
+  if (state.profile && state.profile.is_admin === true) return "admin";
+  return null;
+}
+function accessRole(u){
+  if (!u) return null;
+  if (u.is_owner === true) return "owner";
+  if (u.is_senior_admin === true) return "senior";
+  if (u.is_admin === true) return "admin";
+  return null;
+}
+var SHIELD_FILL = '<svg class="role-ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/></svg>';
+var SHIELD_LINE = '<svg class="role-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/></svg>';
+function roleBadge(role, cls){
+  if (role === "owner") return '<span class="' + cls + ' owner">★ Owner</span>';
+  if (role === "senior") return '<span class="' + cls + ' senior">◆ ' + SHIELD_FILL + 'Senior Admin</span>';
+  if (role === "admin") return '<span class="' + cls + ' admin">' + SHIELD_LINE + 'Admin</span>';
+  return "";
+}
+function roleLegendHTML(){
+  return "<span>Hierarchy:</span>" + roleBadge("owner","pill") +
+    "<span>›</span>" + roleBadge("senior","pill") +
+    "<span>›</span>" + roleBadge("admin","pill") +
+    "<span>Owner manages Senior Admins; Senior Admins manage Admins and can " +
+    "delete regular accounts; Admins review dermatologists.</span>";
+}
 
 function renderUsers(){
   var q = state.userQuery.trim().toLowerCase();
-  var owner = isOwnerUser();
+  var caller = callerRole();
   var note = $("promoteNote");
   note.classList.remove("hidden");
-  note.textContent = owner
-    ? "As owner, you can promote users to admin or remove admin access. Admins can review dermatologists and see the user list; only you can change who is an admin."
-    : "Only the owner can promote admins.";
+  note.textContent = caller === "owner"
+    ? "As Owner, you manage Senior Admins and Admins, and can delete accounts. Nobody can demote or delete you."
+    : caller === "senior"
+    ? "As Senior Admin, you can promote/remove Admins and delete regular accounts. Only the Owner manages Senior Admins."
+    : "Admins review dermatologists. Only Senior Admins and the Owner can change roles or delete accounts.";
+  $("roleLegend").innerHTML = roleLegendHTML();
   var list = state.users.filter(function(u){
     if (!q) return true;
     return [u.username, u.first_name, u.last_name, u.city, u.country, u.role]
@@ -535,17 +631,28 @@ function renderUsers(){
   $("usersBody").innerHTML = list.map(function(u){
     var name = [u.first_name, u.last_name].filter(Boolean).join(" ");
     var loc = [u.city, u.country].filter(Boolean).join(", ");
-    var access = u.is_owner === true
-      ? '<span class="pill owner">★ Owner</span>'
-      : u.is_admin === true ? '<span class="pill admin">admin</span>' : "—";
-    var action = "";
-    if (owner && u.is_owner !== true) {
-      action = u.is_admin === true
-        ? '<button class="btn small demote" type="button" data-admin-action="demote" data-uid="' +
-            esc(profileId(u)) + '">Remove admin</button>'
-        : '<button class="btn small promote" type="button" data-admin-action="promote" data-uid="' +
-            esc(profileId(u)) + '">Make admin</button>';
+    var role = accessRole(u);
+    var access = role ? roleBadge(role, "pill") : "—";
+    var uid = esc(profileId(u));
+    var isSelf = state.user && String(profileId(u)) === String(state.user.id);
+    var btns = [];
+    function btn(action, cls, label){
+      return '<button class="btn small ' + cls + '" type="button" data-user-action="' +
+        action + '" data-uid="' + uid + '">' + label + "</button>";
     }
+    if (caller === "owner" && role !== "owner") {
+      if (role === "senior") btns.push(btn("demote-senior","demote","Remove Senior Admin"));
+      else btns.push(btn("promote-senior","senior-btn","◆ Make Senior Admin"));
+      if (role === "admin") btns.push(btn("demote","demote","Remove admin"));
+      else if (role !== "senior") btns.push(btn("promote","promote","Make admin"));
+      if (!isSelf) btns.push(btn("delete","delete-btn","Delete account"));
+    } else if (caller === "senior" && role !== "owner" && role !== "senior") {
+      if (role === "admin") btns.push(btn("demote","demote","Remove admin"));
+      else btns.push(btn("promote","promote","Make admin"));
+      if (!isSelf) btns.push(btn("delete","delete-btn","Delete account"));
+    }
+    var action = btns.length
+      ? '<div class="user-actions">' + btns.join("") + "</div>" : "";
     return "<tr><td>" + (u.username ? "@" + esc(u.username) : "—") + "</td>" +
       "<td>" + esc(name || "—") + "</td><td>" + esc(loc || "—") + "</td>" +
       '<td><span class="pill">' + esc(u.role || "patient") + "</span></td>" +
@@ -585,34 +692,113 @@ async function viewDocument(d){
   $("modal").classList.add("open");
 }
 
-$("usersBody").addEventListener("click", async function(e){
-  var btn = e.target.closest("[data-admin-action]");
-  if (!btn) return;
-  if (!isOwnerUser()) { toast("Only the owner can promote admins."); return; }
-  var uid = btn.getAttribute("data-uid");
-  var makeAdmin = btn.getAttribute("data-admin-action") === "promote";
-  var u = state.users.find(function(x){ return String(profileId(x)) === String(uid); });
-  if (!u) return;
+var pendingDelete = null;
+function openDeleteModal(u){
   var label = u.username ? "@" + u.username
     : ([u.first_name, u.last_name].filter(Boolean).join(" ") || "this user");
-  var msg = makeAdmin
-    ? "Make " + label + " an admin?\n\nThey will be able to sign in here, " +
-      "review dermatologist applications and documents, approve/reject doctors, " +
-      "and see the user list. Only you, the owner, can undo this."
-    : "Remove admin access from " + label + "?\n\nThey will immediately lose " +
-      "access to this admin site. Their Ortwin account stays unchanged.";
+  var expected = u.username || "DELETE";
+  pendingDelete = { user: u, expected: expected, label: label };
+  $("deleteTitle").textContent = "Delete " + label + "?";
+  $("deleteText").textContent = "You are about to permanently delete the Ortwin account of " + label + ".";
+  $("deleteConfirmLabel").textContent = u.username
+    ? "Type the username (" + u.username + ") to confirm"
+    : "Type DELETE to confirm";
+  $("deleteConfirmInput").value = "";
+  $("deleteConfirm").disabled = true;
+  $("deleteModal").classList.add("open");
+  setTimeout(function(){ $("deleteConfirmInput").focus(); }, 50);
+}
+function closeDeleteModal(){
+  pendingDelete = null;
+  $("deleteModal").classList.remove("open");
+  $("deleteConfirmInput").value = "";
+}
+$("deleteConfirmInput").addEventListener("input", function(e){
+  $("deleteConfirm").disabled = !pendingDelete ||
+    e.target.value.trim() !== pendingDelete.expected;
+});
+$("deleteCancel").addEventListener("click", closeDeleteModal);
+$("deleteModal").addEventListener("click", function(e){
+  if (e.target === this) closeDeleteModal(); });
+$("deleteConfirm").addEventListener("click", async function(){
+  if (!pendingDelete) return;
+  if ($("deleteConfirmInput").value.trim() !== pendingDelete.expected) return;
+  var label = pendingDelete.label, uid = profileId(pendingDelete.user);
+  this.disabled = true; this.textContent = "Deleting…";
+  try {
+    var res = await sb.rpc("delete_user_account", { target_user: uid });
+    if (res.error) throw res.error;
+    closeDeleteModal();
+    toast("Account deleted: " + label);
+    await loadAll();
+  } catch (err) {
+    toast("Could not delete account: " + (err && err.message ? err.message : err));
+  } finally {
+    this.disabled = false; this.textContent = "Delete forever";
+  }
+});
+
+$("usersBody").addEventListener("click", async function(e){
+  var btn = e.target.closest("[data-user-action]");
+  if (!btn) return;
+  var caller = callerRole();
+  var action = btn.getAttribute("data-user-action");
+  var uid = btn.getAttribute("data-uid");
+  var u = state.users.find(function(x){ return String(profileId(x)) === String(uid); });
+  if (!u) return;
+  var role = accessRole(u);
+  var label = u.username ? "@" + u.username
+    : ([u.first_name, u.last_name].filter(Boolean).join(" ") || "this user");
+  /* Client-side gating mirrors the RPC rules; the database enforces them. */
+  if (action === "delete") {
+    if (caller !== "owner" && caller !== "senior") {
+      toast("Only Senior Admins and the Owner can delete accounts."); return; }
+    if (role === "owner") { toast("The Owner account cannot be deleted."); return; }
+    if (caller === "senior" && role === "senior") {
+      toast("Senior Admins cannot delete other Senior Admins."); return; }
+    if (state.user && String(uid) === String(state.user.id)) {
+      toast("You cannot delete your own account here."); return; }
+    openDeleteModal(u);
+    return;
+  }
+  var rpc = null, args = null, msg = "", done = "";
+  if (action === "promote" || action === "demote") {
+    if (caller !== "owner" && caller !== "senior") {
+      toast("Only Senior Admins and the Owner can change Admins."); return; }
+    if (role === "owner" || role === "senior") {
+      toast("Admin status cannot be changed on Owner/Senior Admin accounts."); return; }
+    var makeAdmin = action === "promote";
+    rpc = "set_admin"; args = { target_user: uid, make_admin: makeAdmin };
+    msg = makeAdmin
+      ? "Make " + label + " an Admin?\n\nThey will be able to sign in here, " +
+        "review dermatologist applications and documents, and approve/reject doctors."
+      : "Remove Admin access from " + label + "?\n\nThey will immediately lose " +
+        "access to this admin site. Their Ortwin account stays unchanged.";
+    done = makeAdmin ? "✓ " + label + " is now an Admin."
+                     : label + " is no longer an Admin.";
+  } else if (action === "promote-senior" || action === "demote-senior") {
+    if (caller !== "owner") {
+      toast("Only the Owner can change Senior Admins."); return; }
+    if (role === "owner") { toast("The Owner cannot be demoted."); return; }
+    var makeSenior = action === "promote-senior";
+    rpc = "set_senior_admin"; args = { target_user: uid, make_senior: makeSenior };
+    msg = makeSenior
+      ? "Make " + label + " a Senior Admin?\n\nSenior Admins can promote/remove " +
+        "Admins and delete regular user accounts. Only you, the Owner, can undo this."
+      : "Remove Senior Admin from " + label + "?\n\nThey will lose Senior Admin " +
+        "powers immediately. Their Ortwin account stays unchanged.";
+    done = makeSenior ? "◆ " + label + " is now a Senior Admin."
+                      : label + " is no longer a Senior Admin.";
+  } else return;
   if (!confirm(msg)) return;
   btn.disabled = true;
   try {
-    var res = await sb.rpc("set_admin",
-      { target_user: uid, make_admin: makeAdmin });
+    var res = await sb.rpc(rpc, args);
     if (res.error) throw res.error;
-    toast(makeAdmin ? "✓ " + label + " is now an admin."
-                    : label + " is no longer an admin.");
+    toast(done);
     await loadAll();
   } catch (err) {
-    toast("Could not update admin access: " +
-      (err && err.message ? err.message : err));
+    toast("Could not update access: " + (err && err.message ? err.message : err));
     btn.disabled = false;
   }
 });
@@ -728,11 +914,25 @@ async function enterApp(user){
   }
   if (res.error) throw res.error;
   state.profile = res.data;
-  if (!res.data || (res.data.is_admin !== true && res.data.is_owner !== true)) {
+  if (!res.data || (res.data.is_admin !== true && res.data.is_senior_admin !== true &&
+      res.data.is_owner !== true)) {
     show("deniedView"); return; }
   await loadAll();
   show("appView");
 }
+
+function applyThemeIcon(){
+  var dark = document.documentElement.getAttribute("data-theme") === "dark";
+  $("themeBtn").textContent = dark ? "☀️" : "🌙";
+  $("themeBtn").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+}
+$("themeBtn").addEventListener("click", function(){
+  var dark = document.documentElement.getAttribute("data-theme") !== "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  try { localStorage.setItem("ortwin-admin-theme", dark ? "dark" : "light"); } catch (e) {}
+  applyThemeIcon();
+});
+applyThemeIcon();
 
 (async function init(){
   try {
