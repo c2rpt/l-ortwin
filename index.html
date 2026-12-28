@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://c2rpt.github.io/ortwin/">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="dns-prefetch" href="https://rtfqqslnyyviligdeifc.supabase.co">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" id="themeColorMeta" content="#faf7f2">
 <script>/* Ortwin theme: saved choice wins, else follow the system. Runs before paint. */
@@ -11,6 +16,56 @@ if(t!=="light"&&t!=="dark")t=(window.matchMedia&&window.matchMedia("(prefers-col
 document.documentElement.setAttribute("data-theme",t);
 var m=document.getElementById("themeColorMeta");if(m)m.setAttribute("content",t==="dark"?"#17141f":"#faf7f2");
 }catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+</script>
+<script>/* Ortwin device detection: phone / tablet / desktop from viewport width
+   (the same breakpoints the CSS uses), refreshed on resize, rotate and
+   breakpoint change. Also sets --app-h, a pixel height fallback for
+   browsers without dvh units, and tiny polyfills for older browsers. */
+(function(){
+  try{
+    if(window.Element&&!Element.prototype.matches)
+      Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector;
+    if(window.Element&&!Element.prototype.closest){
+      Element.prototype.closest=function(sel){var el=this;
+        while(el&&el.nodeType===1){if(el.matches&&el.matches(sel))return el;el=el.parentElement;}
+        return null;};
+    }
+    if(window.NodeList&&!NodeList.prototype.forEach)NodeList.prototype.forEach=Array.prototype.forEach;
+    if(!Object.assign){Object.assign=function(t){for(var i=1;i<arguments.length;i++){var src=arguments[i];
+      for(var k in src){if(Object.prototype.hasOwnProperty.call(src,k))t[k]=src[k];}}return t;};}
+  }catch(e){}
+  var root=document.documentElement,lastW=0,timer=null;
+  function classify(force){
+    var w=window.innerWidth||root.clientWidth||0;
+    var h=window.innerHeight||root.clientHeight||0;
+    var device=w<600?"phone":(w<1024?"tablet":"desktop");
+    root.setAttribute("data-device",device);
+    var coarse=false;
+    try{coarse=!!(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches);}catch(e){}
+    root.setAttribute("data-input",coarse?"touch":"mouse");
+    /* On phones, ignore height-only resizes (browser toolbars showing/hiding
+       while scrolling) so the app does not jump; width changes always count. */
+    if(force||device!=="phone"||w!==lastW){
+      try{root.style.setProperty("--app-h",h+"px");}catch(e){}
+    }
+    lastW=w;
+  }
+  classify(true);
+  if(window.addEventListener){
+    window.addEventListener("resize",function(){
+      clearTimeout(timer);timer=setTimeout(function(){classify(false);},80);});
+    window.addEventListener("orientationchange",function(){
+      setTimeout(function(){classify(true);},150);});
+  }
+  if(window.matchMedia){
+    ["(max-width: 599px)","(min-width: 600px) and (max-width: 1023px)","(min-width: 1024px)"]
+    .forEach(function(q){
+      var mq=window.matchMedia(q),fn=function(){classify(true);};
+      if(mq.addEventListener)mq.addEventListener("change",fn);
+      else if(mq.addListener)mq.addListener(fn);
+    });
+  }
+})();
 </script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -74,7 +129,7 @@ svg.ic{width:21px;height:21px;flex:none}
 
 /* ---------- bottom nav ---------- */
 .bottomnav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.94);
-  backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30;
   padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .bottomnav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;
   border-radius:18px;font-size:10.5px;font-weight:600;color:var(--ink3);min-height:56px;transition:color .18s,background .18s}
@@ -508,7 +563,7 @@ input:focus{border-color:var(--lav2);outline:none;box-shadow:0 0 0 3px rgba(108,
 .ob-summary .sum-row button{color:var(--violet-d);font-weight:700;font-size:13px;padding:6px 4px;flex:none}
 /* ---------- oauth ---------- */
 .oauth-stack{display:grid;gap:10px}
-.oauth-btn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:56px;border-radius:99px;font-weight:700;font-size:15.5px;background:#fff;box-shadow:inset 0 0 0 1.5px #ddd6ea,0 10px 22px -14px rgba(42,39,51,.35);color:var(--ink)}
+.oauth-btn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:56px;border-radius:99px;font-weight:700;font-size:15.5px;background:#fff;box-shadow:inset 0 0 0 1.5px #ddd6ea,0 10px 22px -14px rgba(42,39,51,.35);color:#1f1f1f}
 .oauth-btn:active{transform:scale(.985)}
 .oauth-btn:disabled{opacity:.55}
 .oauth-btn svg{width:21px;height:21px;flex:none}
@@ -1014,6 +1069,216 @@ input[type=text],input[type=email],input[type=password],input[type=search],texta
 [data-theme="dark"] .sheet-backdrop,[data-theme="dark"] .lang-overlay{background:rgba(8,6,14,.62)}
 [data-theme="dark"] .filter-field select{background-color:var(--card)}
 
+
+/* =====================================================================
+   Device-adaptive layout + browser fallbacks (2026-12-28)
+   The app is full-bleed at every size — no fixed phone frame — so it
+   fills Samsung Internet, foldables, tablets and PC windows alike.
+   Breakpoints (mirrored by the data-device script in <head>):
+     phone   < 600px   full-bleed app, bottom navigation
+     tablet  600-1023  wider centred content, 2-3 column grids
+     desktop >= 1024   left sidebar navigation, max ~1200px content
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+.stage{display:block;padding:0;
+  min-height:100vh;min-height:var(--app-h,100vh);min-height:100dvh}
+.phone{width:100%;max-width:none;min-height:0;border-radius:0;box-shadow:none;
+  height:100vh;height:var(--app-h,100vh);height:100dvh}
+[data-theme="dark"] .phone{box-shadow:none}
+.side-brand{display:none}
+.sheet-wrap,.lang-overlay{top:0;right:0;bottom:0;left:0}
+.phone.sheet-open .theme-toggle{opacity:0;pointer-events:none}
+/* 16px form text everywhere: prevents iOS Safari auto-zoom on focus */
+input[type=text],input[type=email],input[type=password],input[type=search],
+textarea,select,.ob input[type=text],.ob textarea,
+.filter-field select,.field select{font-size:16px}
+/* auth screens centre inside the scroll area instead of assuming 100dvh */
+.screens{padding-top:0}
+.view{padding-top:calc(max(env(safe-area-inset-top,0px),8px) + 46px)}
+#view-auth.on{display:flex;flex-direction:column;justify-content:center;justify-content:safe center}
+#view-auth{min-height:100%;padding-top:calc(max(env(safe-area-inset-top,0px),8px) + 46px)}
+.auth-wrap{min-height:0;flex:0 0 auto}
+#view-auth.is-onboarding{justify-content:flex-start;padding:0}
+#view-auth.is-onboarding .ob{flex:1 1 auto;height:auto;min-height:0}
+.ob-head{padding-top:calc(max(env(safe-area-inset-top,0px),8px) + 44px)}
+#view-legal{padding-top:calc(max(env(safe-area-inset-top,0px),8px) + 46px)}
+.lang-card{max-height:calc(100vh - 36px);max-height:calc(var(--app-h,100vh) - 36px);max-height:calc(100dvh - 36px)}
+/* Google button: readable in BOTH themes (official Google colours) */
+.oauth-btn{background:#fff;color:#1f1f1f}
+.oauth-btn:hover{background:#f8f9fa}
+[data-theme="dark"] .oauth-btn{background:#131314;color:#e3e3e3;
+  box-shadow:inset 0 0 0 1.5px #8e918f,0 10px 22px -14px rgba(0,0,0,.7)}
+[data-theme="dark"] .oauth-btn:hover{background:#1f1f20}
+@supports not (aspect-ratio:4/3){
+  .prod-img,.prod-detail-img,.buy-thumb{min-height:120px}
+  .photo-tile{min-height:84px}
+}
+@media (forced-colors:active){.oauth-btn{border:1px solid ButtonText}}
+@media (max-width:599px){
+  .stage{padding:0}
+  .phone{width:100%;border-radius:0;box-shadow:none}
+}
+@media (max-width:360px){
+  .ob .choice-grid.three{grid-template-columns:1fr 1fr}
+  .act-grid{grid-template-columns:repeat(3,1fr)}
+}
+/* short landscape phones: keep chrome compact so content stays reachable */
+@media (max-height:500px) and (max-width:1023px){
+  .view,#view-auth,#view-legal{padding-top:calc(max(env(safe-area-inset-top,0px),6px) + 40px)}
+  .ob-head{padding-top:calc(max(env(safe-area-inset-top,0px),6px) + 38px)}
+  .auth-logo{width:44px;height:44px;margin-bottom:8px}
+  .auth-brand{margin-bottom:12px}
+  .bottomnav button{min-height:46px}
+}
+
+/* ---------- tablet: 600-1023px ---------- */
+@media (min-width:600px) and (max-width:1023px){
+  .stage{background:radial-gradient(820px 560px at 15% 6%,#e9e3f6 0,transparent 60%),
+    radial-gradient(820px 600px at 88% 94%,#dfe9f4 0,transparent 60%),#f3efe8}
+  [data-theme="dark"] .stage{background:radial-gradient(820px 560px at 15% 6%,#2c2447 0,transparent 60%),
+    radial-gradient(820px 600px at 88% 94%,#1d2a42 0,transparent 60%),#100d17}
+  .phone.auth-mode,.phone.legal-mode{background:transparent}
+  .screens{scrollbar-width:thin}
+  .screens::-webkit-scrollbar{display:block;width:8px}
+  .screens::-webkit-scrollbar-thumb{background:var(--lav2);border-radius:99px}
+  .view{max-width:800px;width:100%;margin-left:auto;margin-right:auto;
+    padding:64px 34px 42px}
+  #view-auth,#view-legal{padding:64px 34px 42px}
+  .auth-wrap{max-width:520px}
+  .welcome-wrap{background:var(--card);border:1px solid var(--line);border-radius:32px;
+    box-shadow:var(--shadow);padding:36px 40px 30px}
+  .legal-doc{max-width:720px;background:var(--card);border:1px solid var(--line);
+    border-radius:30px;box-shadow:var(--shadow);padding:34px 40px}
+  #view-auth.is-onboarding{padding:0}
+  .ob{max-width:600px;width:calc(100% - 48px);align-self:center;margin:24px 0;
+    background:var(--card);border:1px solid var(--line);border-radius:30px;
+    box-shadow:var(--shadow);overflow:hidden}
+  .ob-head{padding-top:20px}
+  .theme-toggle{top:18px;right:22px}
+  [dir="rtl"] .theme-toggle{right:auto;left:22px}
+  .bottomnav{display:flex;justify-content:center;gap:6px;
+    padding:8px 16px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottomnav button{flex:0 1 150px}
+  .screen-head h1{font-size:34px}
+  .greet{font-size:34px}
+  .mini-grid{gap:16px}
+  .prod-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .place-list{grid-template-columns:1fr 1fr}
+  #view-simulate.on,#view-care.on{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+  #view-simulate.on>*:not(.scen),#view-care.on>*:not(.rec){grid-column:1/-1}
+  .scen,.rec{margin-bottom:0;height:100%}
+  .twin-section{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+  .twin-section>h2,.twin-section>.sub,
+  .twin-section>.card:not(.insight-card):not(.factor-group),
+  .twin-section>.btn,.twin-section>.note,.twin-section>.skeleton,.twin-section>.tiny{grid-column:1/-1}
+  .twin-section .insight-card,.twin-section .factor-group{margin-bottom:0}
+  .twin-hero svg,.twin-viz svg{max-width:620px;margin-left:auto;margin-right:auto}
+  .sheet{left:50%;right:auto;bottom:24px;width:min(620px,calc(100% - 48px));
+    transform:translateX(-50%);border-radius:28px;max-height:calc(100% - 48px);
+    animation-name:sheetUpC}
+  .lang-card{max-width:420px}
+  .toast{bottom:calc(var(--nav-h) + 24px)}
+}
+@keyframes sheetUpC{from{transform:translate(-50%,44px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
+
+/* ---------- desktop / PC: 1024px and up ---------- */
+@media (min-width:1024px){
+  .stage{background:radial-gradient(900px 600px at 12% 4%,#e9e3f6 0,transparent 60%),
+    radial-gradient(900px 640px at 90% 96%,#dfe9f4 0,transparent 60%),#f3efe8}
+  [data-theme="dark"] .stage{background:radial-gradient(900px 600px at 12% 4%,#2c2447 0,transparent 60%),
+    radial-gradient(900px 640px at 90% 96%,#1d2a42 0,transparent 60%),#100d17}
+  .phone{display:grid;grid-template-columns:252px minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);background:var(--bg)}
+  .phone.auth-mode,.phone.legal-mode{grid-template-columns:minmax(0,1fr);background:transparent}
+  .screens{grid-column:2;grid-row:1;min-width:0;scrollbar-width:thin}
+  .screens::-webkit-scrollbar{display:block;width:10px}
+  .screens::-webkit-scrollbar-thumb{background:var(--lav2);border-radius:99px;border:2px solid var(--bg)}
+  .phone.auth-mode .screens,.phone.legal-mode .screens{grid-column:1}
+  /* bottom navigation becomes a left sidebar */
+  .bottomnav{grid-column:1;grid-row:1;display:flex;flex-direction:column;
+    justify-content:flex-start;gap:6px;padding:126px 18px 96px;
+    border-top:none;border-inline-end:1px solid var(--line);
+    background:rgba(255,255,255,.55)}
+  [data-theme="dark"] .bottomnav{background:rgba(25,21,36,.6)}
+  .bottomnav button{flex:none;flex-direction:row;justify-content:flex-start;gap:13px;
+    min-height:54px;padding:13px 16px;border-radius:16px;font-size:15px;text-align:left}
+  [dir="rtl"] .bottomnav button{text-align:right}
+  .bottomnav button .ic{width:22px;height:22px}
+  .side-brand{display:flex;align-items:center;gap:12px;position:absolute;z-index:31;
+    top:36px;left:26px;right:auto;inset-inline-start:26px;inset-inline-end:auto}
+  .side-brand .mark{width:38px;height:38px;flex:none}
+  .side-brand b{letter-spacing:.17em;font-size:16px;display:block;line-height:1.15}
+  .side-brand span{font-size:9px;letter-spacing:.3em;color:var(--violet);font-weight:700}
+  .phone.auth-mode .side-brand,.phone.legal-mode .side-brand{display:none}
+  .phone:not(.auth-mode):not(.legal-mode) .theme-toggle{top:auto;bottom:28px;
+    left:auto;right:auto;inset-inline-start:26px;inset-inline-end:auto}
+  .phone.auth-mode .theme-toggle,.phone.legal-mode .theme-toggle{top:20px;right:24px}
+  [dir="rtl"] .phone.auth-mode .theme-toggle,
+  [dir="rtl"] .phone.legal-mode .theme-toggle{right:auto;left:24px}
+  .view{max-width:1120px;width:100%;margin-left:auto;margin-right:auto;
+    padding:36px 44px 60px}
+  #view-profile{max-width:900px}
+  #view-auth,#view-legal{padding:64px 44px 52px}
+  .auth-wrap{max-width:520px}
+  .welcome-wrap{background:var(--card);border:1px solid var(--line);border-radius:34px;
+    box-shadow:var(--shadow);padding:40px 44px 34px}
+  .legal-doc{max-width:760px;background:var(--card);border:1px solid var(--line);
+    border-radius:30px;box-shadow:var(--shadow);padding:38px 44px}
+  .legal-doc p,.legal-doc li{font-size:15.5px}
+  #view-auth.is-onboarding{padding:0}
+  .ob{max-width:620px;width:calc(100% - 64px);align-self:center;margin:28px 0;
+    background:var(--card);border:1px solid var(--line);border-radius:32px;
+    box-shadow:var(--shadow);overflow:hidden}
+  .ob-head{padding-top:22px}
+  .home-top .mark,.home-top>div{display:none}
+  .screen-head h1{font-size:36px}
+  .greet{font-size:36px}
+  .status-card{padding:28px 32px}
+  .mini-grid{gap:16px}
+  .mini-card{min-height:118px;padding:18px}
+  .prod-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .place-list{grid-template-columns:1fr 1fr}
+  #view-simulate.on,#view-care.on{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  #view-simulate.on>*:not(.scen),#view-care.on>*:not(.rec){grid-column:1/-1}
+  .scen,.rec{margin-bottom:0;height:100%}
+  .twin-section{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .twin-section>h2,.twin-section>.sub,
+  .twin-section>.card:not(.insight-card):not(.factor-group),
+  .twin-section>.btn,.twin-section>.note,.twin-section>.skeleton,.twin-section>.tiny{grid-column:1/-1}
+  .twin-section .insight-card,.twin-section .factor-group{margin-bottom:0}
+  .twin-hero svg,.twin-viz svg{max-width:640px;margin-left:auto;margin-right:auto}
+  .sheet{left:50%;right:auto;bottom:32px;width:min(680px,calc(100% - 64px));
+    transform:translateX(-50%);border-radius:30px;max-height:calc(100% - 64px);
+    animation-name:sheetUpC}
+  .lang-card{max-width:440px}
+  .toast{bottom:32px;left:calc(50% + 126px)}
+  [dir="rtl"] .toast{left:calc(50% - 126px)}
+  .phone.auth-mode .toast,.phone.legal-mode .toast{left:50%}
+}
+@media (min-width:1280px){
+  .prod-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:1440px){
+  .phone{grid-template-columns:264px minmax(0,1fr)}
+  .view{max-width:1200px}
+  .toast{left:calc(50% + 132px)}
+  [dir="rtl"] .toast{left:calc(50% - 132px)}
+  .phone.auth-mode .toast,.phone.legal-mode .toast{left:50%}
+}
+/* mouse / trackpad affordances */
+@media (hover:hover) and (pointer:fine){
+  .bottomnav button:hover{color:var(--violet-d);background:var(--lav)}
+  .mini-card:hover,.scen:hover,.prod-card:hover{transform:translateY(-2px)}
+  .chip:hover,.choice:hover,.feel:hover,.lang-opt:hover{border-color:var(--lav2)}
+  .row:hover{background:var(--bg)}
+}
+@media print{
+  .bottomnav,.theme-toggle,.side-brand,.toast{display:none!important}
+  .stage,.phone{height:auto;min-height:0}
+  .phone{display:block;overflow:visible}
+  .screens{overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -1074,6 +1339,7 @@ input[type=text],input[type=email],input[type=password],input[type=search],texta
     <section class="view" id="view-care" aria-label="Care"></section>
     <section class="view" id="view-profile" aria-label="Profile"></section>
   </div>
+  <div class="side-brand" data-no-i18n aria-hidden="true"><svg class="mark" viewBox="0 0 48 48"><circle cx="19" cy="24" r="13" fill="none" stroke="#6c5fb5" stroke-width="3.5"/><circle cx="30" cy="24" r="13" fill="none" stroke="#a99fd8" stroke-width="3.5"/><circle cx="24.5" cy="24" r="3.2" fill="#2a2733"/></svg><div><b>ORTWIN</b><span>SKIN TWIN</span></div></div>
   <nav class="bottomnav" id="bottomNav" aria-label="Main navigation"></nav>
   <div class="sheet-wrap" id="sheetWrap" role="dialog" aria-modal="true" aria-label="Panel">
     <div class="sheet-backdrop" data-action="close-sheet"></div>
@@ -2793,13 +3059,13 @@ function renderProfile(){
 /* ============ SHEETS ============ */
 function openSheet(name){
   state.sheet=name;
-  document.getElementById("sheetWrap").classList.add("open");
+  document.getElementById("sheetWrap").classList.add("open");document.getElementById("phone").classList.add("sheet-open");
   renderSheet();
   document.querySelector(".sheet-close").focus();
 }
 function closeSheet(){
   state.sheet=null;
-  document.getElementById("sheetWrap").classList.remove("open");
+  document.getElementById("sheetWrap").classList.remove("open");document.getElementById("phone").classList.remove("sheet-open");
 }
 function setSheet(title,body,foot){
   document.getElementById("sheetTitle").textContent=title;
@@ -3218,9 +3484,9 @@ function renderAuth(){
     html='<div class="auth-wrap welcome-wrap">'+brandHTML("Get to know your skin.")+
       '<div class="public-intro">'+'<p><b>Ortwin</b> is your personal Skin Twin. It learns how your skin responds to daily life by connecting your check-ins and exposures to the patterns that follow.</p>'+'<p class="public-note">A student prototype created for L&rsquo;Oréal Brandstorm 2027. Ortwin is not a medical device and does not diagnose or treat skin conditions.</p>'+'</div>'+
       '<div class="auth-actions">'+authMessages()+
-      '<button class="btn btn-p" data-action="auth-screen" data-arg="register">Create an account</button>'+
+      '<button class="btn btn-p" data-action="auth-screen" data-arg="login">Log in</button>'+
+      '<button class="btn btn-o" data-action="auth-screen" data-arg="register">Create an account</button>'+
       '<button class="btn btn-soft" data-action="auth-screen" data-arg="register-derm">'+icon("i-steth")+'Sign up as a dermatologist</button>'+
-      '<button class="btn btn-o" data-action="auth-screen" data-arg="login">Log in</button>'+
       oauthHTML()+
       '<button class="btn btn-soft" data-action="explore-demo">Explore demo</button>'+
       '<p class="hint" style="text-align:center;margin-top:8px">The demo shows a fictional Visitor profile. Your real account and Skin Twin stay completely separate.</p>'+
@@ -5114,7 +5380,7 @@ function renderCatalogCare(){
 function openProductSheet(id){
   var x=productById(id);if(!x)return;
   state.sheet="product";state.productId=id;
-  document.getElementById("sheetWrap").classList.add("open");
+  document.getElementById("sheetWrap").classList.add("open");document.getElementById("phone").classList.add("sheet-open");
   renderProductSheet();
 }
 function renderProductSheet(){
@@ -5142,7 +5408,7 @@ function openCompareSheet(){
   var items=state.catalog.compare.map(productById).filter(Boolean);
   if(items.length<2)return;
   state.sheet="compare";
-  document.getElementById("sheetWrap").classList.add("open");
+  document.getElementById("sheetWrap").classList.add("open");document.getElementById("phone").classList.add("sheet-open");
   var ctx=profileContext();
   function rowCells(label,fn){return '<tr><td>'+label+'</td>'+items.map(function(x){return '<td>'+fn(x)+'</td>';}).join("")+'</tr>';}
   setSheet("Compare products",
@@ -5206,7 +5472,7 @@ function openBuySheet(id){
   if(!productById(id))return;
   state.buy={productId:id,phase:"intro",places:[],radiusKm:0,originLabel:"",notice:"",coords:null};
   state.sheet="buy";state.productId=id;
-  document.getElementById("sheetWrap").classList.add("open");
+  document.getElementById("sheetWrap").classList.add("open");document.getElementById("phone").classList.add("sheet-open");
   renderBuySheet();
 }
 function buyWebSearchURL(x){return "https://www.google.com/search?q="+encodeURIComponent(x.brand+" "+x.name+" buy");}
