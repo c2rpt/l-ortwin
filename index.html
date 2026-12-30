@@ -415,11 +415,11 @@ textarea:focus{border-color:var(--lav2);outline:none;box-shadow:0 0 0 3px rgba(1
 .switch[aria-pressed="true"]::after{left:24px}
 select{font-family:inherit;font-size:14.5px;padding:12px 13px;border:1.5px solid var(--line);border-radius:13px;
   background:#fff;color:var(--ink);max-width:56%}
-.nfc-pad{width:168px;height:168px;margin:8px auto;border-radius:50%;display:grid;place-content:center;text-align:center;gap:5px;
+.log-pad{width:168px;height:168px;margin:8px auto;border-radius:50%;display:grid;place-content:center;text-align:center;gap:5px;
   background:var(--lav);border:2px dashed var(--lav2);color:var(--violet-d)}
-.nfc-pad .ic{width:44px;height:44px;margin:auto}
-.nfc-pad b{font-size:15px}.nfc-pad span{font-size:12px;color:var(--ink2)}
-.nfc-pad.scanning{animation:pulse 1s ease infinite}
+.log-pad .ic{width:44px;height:44px;margin:auto}
+.log-pad b{font-size:15px}.log-pad span{font-size:12px;color:var(--ink2)}
+.log-pad.logging{animation:pulse 1s ease infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(108,95,181,.3)}50%{box-shadow:0 0 0 22px rgba(108,95,181,0)}}
 .log-item{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .log-item:last-child{border-bottom:none}
@@ -889,7 +889,7 @@ input[type=text],input[type=email],input[type=password],input[type=search],texta
   .set-row{padding:13px 0;gap:12px}
   .set-row b{font-size:14.5px}
   select{font-size:15px;padding:11px 12px}
-  .nfc-pad{width:148px;height:148px}
+  .log-pad{width:148px;height:148px}
   .act-grid{gap:8px}
   .act{min-height:68px;padding:11px 3px;font-size:11.5px;border-radius:14px}
   #view-auth{padding:14px 18px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -1296,7 +1296,6 @@ textarea,select,.ob input[type=text],.ob textarea,
 <symbol id="i-glove" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21v-8.5M8 12.5V6a1.8 1.8 0 0 1 3.6 0V5a1.8 1.8 0 0 1 3.6 0v1a1.8 1.8 0 0 1 3.6 0v6.5c0 5-3 8.5-7.3 8.5H8Z"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></symbol>
-<symbol id="i-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/></symbol>
 <symbol id="i-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v6a4 4 0 0 0 8 0V3"/><path d="M9 13v3a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2.2"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
 <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 11 10 5 20 4c-.5 10-6 15-13 15"/><path d="M5 19c2-5 5-8 9-10"/></symbol>
@@ -1456,7 +1455,7 @@ var I18N_DICT=[
 ["Alcohol-based disinfectants protect you, but frequent use can leave skin feeling dry.","Les désinfectants à base d'alcool vous protègent, mais un usage fréquent peut dessécher la peau.","المطهّرات الكحولية تحميك، لكن الاستخدام المتكرر قد يترك البشرة جافة."],
 ["Long stretches in gloves trap warmth and moisture, which some skin reacts to the same evening.","De longues périodes en gants retiennent chaleur et humidité, ce à quoi certaines peaux réagissent le soir même.","فترات طويلة بالقفازات تحبس الحرارة والرطوبة، وتتفاعل بعض أنواع البشرة مع ذلك في المساء نفسه."],
 ["Time outdoors combines sun, wind and temperature — your twin separates what it can.","Le temps dehors combine soleil, vent et température — votre Twin distingue ce qu'il peut.","يجمع الوقت في الخارج بين الشمس والرياح والحرارة — ويفصل توأمك ما يستطيع."],
-["Your working environment shapes many exposures at once. Station taps help your twin see workday patterns.","Votre environnement de travail façonne de nombreuses expositions à la fois. Les badges à la station aident votre Twin à voir les tendances des journées de travail.","تشكّل بيئة عملك تعرّضات كثيرة في آن واحد. تساعد تمريرات المحطة توأمك على رؤية أنماط أيام العمل."],
+["Your working environment shapes many exposures at once. Workday check-ins in the app help your twin see workday patterns.","Votre environnement de travail façonne de nombreuses expositions à la fois. Les bilans de journée de travail dans l'application aident votre Twin à voir les tendances des journées de travail.","تشكّل بيئة عملك تعرّضات كثيرة في آن واحد. تساعد تسجيلات يوم العمل في التطبيق توأمك على رؤية أنماط أيام العمل."],
 ["Poor sleep can make skin feel more reactive the next day for some people.","Un mauvais sommeil peut rendre la peau plus réactive le lendemain chez certaines personnes.","قد يجعل النوم السيئ البشرة أكثر حساسية في اليوم التالي لدى بعض الناس."],
 ["Stress and skin often move together; your own reports show whether they do for you.","Le stress et la peau évoluent souvent ensemble ; vos propres bilans montrent si c'est votre cas.","غالباً ما يتحرك التوتر والبشرة معاً؛ وتقاريرك تُظهر ما إذا كان ذلك ينطبق عليك."],
 ["Consistency makes your other patterns easier to read — skipped days are useful data too.","La régularité rend vos autres tendances plus lisibles — les jours sautés sont aussi des données utiles.","الانتظام يجعل أنماطك الأخرى أسهل قراءة — والأيام المتخطاة بيانات مفيدة أيضاً."],
@@ -1471,7 +1470,7 @@ var I18N_DICT=[
 ["Tag “Disinfectant” on days you use it a lot, and note how skin feels that evening.","Étiquetez « Désinfectant » les jours d'usage intensif, et notez les sensations du soir.","ضع علامة «مطهّر» في أيام الاستخدام الكثير، ولاحظ إحساس بشرتك في المساء."],
 ["Tag “Long time in gloves” after long sessions, and check in that evening.","Étiquetez « Longtemps en gants » après de longues sessions, et faites le bilan le soir même.","ضع علامة «وقت طويل بالقفازات» بعد الجلسات الطويلة، وسجّل في المساء نفسه."],
 ["Tag “Long time outdoors” on days spent mostly outside.","Étiquetez « Longtemps dehors » les journées passées surtout à l'extérieur.","ضع علامة «وقت طويل في الخارج» في الأيام التي تقضيها غالباً خارجاً."],
-["Use the NFC station (Profile → NFC station) or check in after workdays so work patterns can emerge.","Utilisez la station NFC (Profil → Station NFC) ou faites un bilan après le travail pour faire émerger les tendances professionnelles.","استخدم محطة NFC (الملف الشخصي ← محطة NFC) أو سجّل بعد أيام العمل لتظهر أنماط العمل."],
+["Use the workday check-in (Profile → Workday check-in) or check in after workdays so work patterns can emerge.","Utilisez le bilan de journée de travail (Profil → Bilan de journée de travail) ou faites un bilan après le travail pour faire émerger les tendances professionnelles.","استخدم تسجيل يوم العمل (الملف الشخصي ← تسجيل يوم العمل) أو سجّل بعد أيام العمل لتظهر أنماط العمل."],
 ["Tag “Poor sleep” after rough nights and see how the next day feels.","Étiquetez « Mauvais sommeil » après les mauvaises nuits et observez le lendemain.","ضع علامة «نوم سيئ» بعد الليالي الصعبة ولاحظ إحساس اليوم التالي."],
 ["Tag “Stressful day” when it applies — calm days matter just as much.","Étiquetez « Journée stressante » quand c'est le cas — les jours calmes comptent autant.","ضع علامة «يوم مرهق» عندما ينطبق — فالأيام الهادئة مهمة بالقدر نفسه."],
 ["Tag “Skipped my routine” on days you skip it, so your twin can compare.","Étiquetez « Routine sautée » les jours où vous la sautez, pour que votre Twin compare.","ضع علامة «تخطيت روتيني» في أيام التخطي ليتمكن توأمك من المقارنة."],
@@ -1701,7 +1700,7 @@ var I18N_DICT=[
 ["Privacy & consent","Confidentialité et consentement","الخصوصية والموافقة"],["You decide what ORTWIN may use","Vous décidez ce qu'ORTWIN peut utiliser","أنت تقرر ما يمكن لـ ORTWIN استخدامه"],
 ["You decide what Ortwin may use","Vous décidez ce qu'Ortwin peut utiliser","أنت تقرر ما يمكن لـ Ortwin استخدامه"],
 ["Shared with dermatologist","Partagé avec le dermatologue","مشارك مع طبيب الجلدية"],["Only what you choose","Seulement ce que vous choisissez","فقط ما تختاره"],
-["Connected","Connecté","متصل"],["NFC station","Station NFC","محطة NFC"],["Optional workplace badge","Badge de travail facultatif","شارة عمل اختيارية"],
+["Connected","Connecté","متصل"],["Workday check-in","Bilan de journée de travail","تسجيل يوم العمل"],["Log washing, gloves and breaks in the app","Enregistrez lavage, gants et pauses dans l'application","سجّل الغسل والقفازات والاستراحات في التطبيق"],
 ["App settings","Paramètres de l'application","إعدادات التطبيق"],["Your data, export & reset","Vos données, export et réinitialisation","بياناتك، التصدير وإعادة التعيين"],
 ["Create my own account","Créer mon propre compte","إنشاء حسابي الخاص"],["Leave demo","Quitter la démo","مغادرة العرض التجريبي"],
 ["Demo profile · Dry, sensitive skin","Profil de démo · Peau sèche et sensible","ملف تجريبي · بشرة جافة وحساسة"],
@@ -1750,20 +1749,21 @@ var I18N_DICT=[
 ["Dr. Mansouri's last note","Dernière note de la Dre Mansouri","آخر ملاحظة للدكتورة منصوري"],
 ["“Pattern is consistent with barrier strain. Keep the care breaks, and let us review again in a month — sooner if discomfort persists.”","« La tendance est cohérente avec une contrainte de la barrière. Gardez les pauses de soin, et revoyons cela dans un mois — plus tôt si l'inconfort persiste. »","«النمط متسق مع إجهاد الحاجز. حافظ على استراحات العناية، ولنراجع مجدداً بعد شهر — أو أبكر إذا استمر الانزعاج.»"],
 ["Book a follow-up","Réserver un suivi","حجز متابعة"],["Tue 10:30","Mar. 10:30","الثلاثاء 10:30"],["Thu 14:00","Jeu. 14:00","الخميس 14:00"],["Fri 09:15","Ven. 09:15","الجمعة 09:15"],
-["Tap a badge to log washing, gloves and breaks without a phone. The badge holds only a pseudonymous ID — no health data. Taking part is voluntary, and your employer sees anonymised group statistics only.","Touchez un badge pour enregistrer lavage, gants et pauses sans téléphone. Le badge ne contient qu'un identifiant pseudonyme — aucune donnée de santé. La participation est volontaire, et votre employeur ne voit que des statistiques de groupe anonymisées.","مرّر شارة لتسجيل الغسل والقفازات والاستراحات دون هاتف. تحمل الشارة معرّفاً مستعاراً فقط — لا بيانات صحية. المشاركة طوعية، ولا يرى صاحب عملك إلا إحصاءات جماعية مجهولة."],
-["Tap badge","Toucher le badge","مرّر الشارة"],["Simulate an NFC scan","Simuler un scan NFC","محاكاة مسح NFC"],
-["Simulate and save a scan","Simuler et enregistrer un scan","محاكاة مسح وحفظه"],
-["Station connected","Station connectée","المحطة متصلة"],["Ward air: 21.5°C · humidity 38%","Air du service : 21,5 °C · humidité 38 %","هواء الجناح: 21.5°م · الرطوبة 38%"],
+["Log washing, gloves and breaks right here in the app — no extra hardware. Taking part is voluntary, and your employer sees anonymised group statistics only.","Enregistrez lavage, gants et pauses directement dans l'application — aucun matériel supplémentaire. La participation est volontaire, et votre employeur ne voit que des statistiques de groupe anonymisées.","سجّل الغسل والقفازات والاستراحات هنا في التطبيق — دون أي أجهزة إضافية. المشاركة طوعية، ولا يرى صاحب عملك إلا إحصاءات جماعية مجهولة."],
+["Log workday","Enregistrer la journée","سجّل يوم العمل"],["One tap in the app","Un toucher dans l'application","ضغطة واحدة في التطبيق"],
+["Save a check-in to your account","Enregistrer un bilan dans votre compte","حفظ تسجيل في حسابك"],
+["App check-in","Bilan dans l'application","تسجيل في التطبيق"],
 ["Log an activity","Enregistrer une activité","تسجيل نشاط"],["Gloves on","Gants mis","ارتداء القفازات"],["Care break","Pause de soin","استراحة عناية"],
-["Disinfection","Désinfection","تطهير"],["Today at the station","Aujourd'hui à la station","اليوم في المحطة"],
-["Badge recognised at the station","Badge reconnu à la station","تم التعرف على الشارة في المحطة"],
-["Badge recognised at simulated station","Badge reconnu à la station simulée","تم التعرف على الشارة في المحطة المحاكاة"],
+["Disinfection","Désinfection","تطهير"],["Today's log","Journal du jour","سجل اليوم"],
+["Workday check-in logged","Bilan de journée de travail enregistré","تم تسجيل يوم العمل"],
+["Workday check-in logged","Bilan de journée de travail enregistré","تم تسجيل يوم العمل"],
 ["Handwashing logged","Lavage des mains enregistré","تم تسجيل غسل اليدين"],["Gloves on — session started","Gants mis — session commencée","ارتداء القفازات — بدأت الجلسة"],
 ["Barrier-care break logged","Pause de soin barrière enregistrée","تم تسجيل استراحة عناية بالحاجز"],["Disinfection logged","Désinfection enregistrée","تم تسجيل التطهير"],
-["Reading badge…","Lecture du badge…","جارٍ قراءة الشارة…"],
-["Badge recognised. No health data on the badge itself.","Badge reconnu. Aucune donnée de santé sur le badge lui-même.","تم التعرف على الشارة. لا بيانات صحية على الشارة نفسها."],
-["Station scan saved to your account.","Scan de station enregistré dans votre compte.","حُفظ مسح المحطة في حسابك."],
+["Logging…","Enregistrement…","جارٍ التسجيل…"],
+["Workday check-in logged in the app.","Bilan de journée de travail enregistré dans l'application.","تم تسجيل يوم العمل في التطبيق."],
+["Workday check-in saved to your account.","Bilan de journée de travail enregistré dans votre compte.","حُفظ تسجيل يوم العمل في حسابك."],
 ["Activity saved to your account.","Activité enregistrée dans votre compte.","حُفظ النشاط في حسابك."],
+["Your app","Votre application","تطبيقك"],["In the app","Dans l'application","في التطبيق"],["Logged in the app (demo).","Enregistré dans l'application (démo).","تم التسجيل في التطبيق (تجريبي)."],
 ["Your data","Vos données","بياناتك"],["Export demo data (JSON)","Exporter les données de démo (JSON)","تصدير بيانات العرض التجريبي (JSON)"],
 ["Raw demo data file — not the dermatologist report","Fichier de données de démo brutes — pas le rapport pour le dermatologue","ملف بيانات تجريبية خام — ليس تقرير طبيب الجلدية"],
 ["Delete demo data","Supprimer les données de démo","حذف بيانات العرض التجريبي"],["Clear this session and start over","Effacer cette session et recommencer","مسح هذه الجلسة والبدء من جديد"],
@@ -1778,7 +1778,7 @@ var I18N_DICT=[
 ["Connected login methods","Méthodes de connexion connectées","طرق تسجيل الدخول المرتبطة"],["Email and Google on one account","E-mail et Google sur un seul compte","البريد وGoogle في حساب واحد"],
 ["My account","Mon compte","حسابي"],["Type, concerns, work and exposures","Type, préoccupations, travail et expositions","النوع والاهتمامات والعمل والتعرّضات"],
 ["Saved to your account","Enregistré dans votre compte","محفوظ في حسابك"],["Only what you choose","Seulement ce que vous choisissez","فقط ما تختاره"],
-["Connected & data","Connexion et données","الاتصال والبيانات"],["Simulated station, saved records","Station simulée, enregistrements sauvegardés","محطة محاكاة، سجلات محفوظة"],
+["App & data","Application et données","التطبيق والبيانات"],["Log activities from your phone","Enregistrez vos activités depuis votre téléphone","سجّل الأنشطة من هاتفك"],
 ["Export, demo & delete","Export, démo et suppression","التصدير والعرض والحذف"],["Your data controls","Vos contrôles de données","ضوابط بياناتك"],
 ["Your records are protected by row-level security: your account can access only its own rows. Employers never see individual skin records. Estimates are not a diagnosis.","Vos dossiers sont protégés par la sécurité au niveau des lignes : votre compte ne peut accéder qu'à ses propres lignes. Les employeurs ne voient jamais les dossiers cutanés individuels. Les estimations ne sont pas un diagnostic.","سجلاتك محمية بأمن على مستوى الصفوف: لا يستطيع حسابك الوصول إلا إلى صفوفه. لا يرى أصحاب العمل سجلات البشرة الفردية أبداً. التقديرات ليست تشخيصاً."],
 ["Not set","Non défini","غير محدد"],["not set","non défini","غير محدد"],["Not sure yet","Pas encore sûr","غير متأكد بعد"],["Not sure","Pas sûr","غير متأكد"],
@@ -1807,9 +1807,9 @@ var I18N_DICT=[
 ["Personal information saved.","Informations personnelles enregistrées.","تم حفظ المعلومات الشخصية."],
 ["Skin profile saved to your account.","Profil de peau enregistré dans votre compte.","حُفظ ملف البشرة في حسابك."],
 ["Password changed securely.","Mot de passe changé en sécurité.","تم تغيير كلمة المرور بأمان."],
-["This simulates a station tap, then saves the activity to your private account. A real badge would hold only a pseudonymous ID — no health data. Employers see no individual records.","Ceci simule un badge à la station, puis enregistre l'activité dans votre compte privé. Un vrai badge ne contiendrait qu'un identifiant pseudonyme — aucune donnée de santé. Les employeurs ne voient aucun dossier individuel.","هذا يحاكي تمرير شارة في المحطة، ثم يحفظ النشاط في حسابك الخاص. الشارة الحقيقية تحمل معرّفاً مستعاراً فقط — لا بيانات صحية. لا يرى أصحاب العمل أي سجلات فردية."],
-["Simulated station ready","Station simulée prête","المحطة المحاكاة جاهزة"],["Saved station records","Enregistrements de station sauvegardés","سجلات المحطة المحفوظة"],
-["No station records yet.","Aucun enregistrement de station pour l'instant.","لا سجلات محطة بعد."],
+["Log washing, gloves and breaks from your phone. Each activity saves to your private account. Employers see no individual records.","Enregistrez lavage, gants et pauses depuis votre téléphone. Chaque activité s'enregistre dans votre compte privé. Les employeurs ne voient aucun dossier individuel.","سجّل الغسل والقفازات والاستراحات من هاتفك. يُحفظ كل نشاط في حسابك الخاص. لا يرى أصحاب العمل أي سجلات فردية."],
+["App check-in ready","Bilan dans l'application prêt","تسجيل التطبيق جاهز"],["Saved workday records","Enregistrements de journée de travail sauvegardés","سجلات يوم العمل المحفوظة"],
+["No workday records yet.","Aucun enregistrement de journée de travail pour l'instant.","لا سجلات يوم عمل بعد."],
 ["Data & account","Données et compte","البيانات والحساب"],["Export my data (JSON)","Exporter mes données (JSON)","تصدير بياناتي (JSON)"],
 ["Raw data file for your records — not the dermatologist report","Fichier de données brutes pour vos archives — pas le rapport pour le dermatologue","ملف بيانات خام لسجلاتك — ليس تقرير طبيب الجلدية"],
 ["View labelled demo","Voir la démo étiquetée","عرض العرض التجريبي الموضّح"],
@@ -2291,7 +2291,7 @@ var I18N_PATTERNS=[
 [/^What could improve this: (.+)$/,"Ce qui pourrait améliorer ceci : $1t","ما قد يحسّن هذا: $1t"],
 [/^(\d+) check-ins? · (\d+) exposure records?$/,"$1 bilans · $2 enregistrements d'exposition","$1 تقرير · $2 سجل تعرّض"],
 [/^(\d+) obs$/,"$1 obs.","$1 ملاحظة"],
-[/^Also recorded (\d+) times? at the station \/ in exposure records\.$/,"Également enregistré $1 fois à la station / dans les enregistrements d'exposition.","سُجّل أيضاً $1 مرة في المحطة / في سجلات التعرّض."],
+[/^Also recorded (\d+) times? in the app \/ in exposure records\.$/,"Également enregistré $1 fois dans l'application / dans les enregistrements d'exposition.","سُجّل أيضاً $1 مرة في التطبيق / في سجلات التعرّض."],
 [/^\. Correlation in your reports is not causation — other things change on the same days, and small numbers can mislead\.$/,". Une corrélation dans vos rapports n'est pas une causalité — d'autres choses changent les mêmes jours, et les petits nombres peuvent tromper.",". الارتباط في تقاريرك ليس سببية — أشياء أخرى تتغير في الأيام نفسها، والأعداد الصغيرة قد تضلّل."],
 [/^· next morning: (.+)$/,"· lendemain matin : $1t","· صباح اليوم التالي: $1t"],
 [/^Not enough check-ins in the previous (\d+) days to compare honestly yet\.$/,"Pas assez de bilans dans les $1 jours précédents pour comparer honnêtement pour l'instant.","تقارير غير كافية في الـ $1 يوماً السابقة للمقارنة بصدق بعد."],
@@ -2316,7 +2316,6 @@ var I18N_PATTERNS=[
 [/^Handwashing (.+) · Gloves (.+) · Sun (.+)$/,"Lavage des mains $1t · Gants $2t · Soleil $3t","غسل اليدين $1t · القفازات $2t · الشمس $3t"],
 [/^Follow-up requested for (.+) \(demo\)\.$/,"Suivi demandé pour $1t (démo).","تم طلب متابعة في $1t (تجريبي)."],
 [/^Requested: (.+)\. In this demo nothing is sent; in the real service the practice would confirm with you directly\.$/,"Demandé : $1t. Dans cette démo rien n'est envoyé ; dans le vrai service, le cabinet confirmerait directement avec vous.","المطلوب: $1t. في هذا العرض لا يُرسل شيء؛ وفي الخدمة الحقيقية ستؤكد العيادة معك مباشرة."],
-[/^Badge recognised — (.+)'s pseudonymous ID$/,"Badge reconnu — identifiant pseudonyme de $1","تم التعرف على الشارة — المعرّف المستعار لـ $1"],
 [/^Now viewing (.+)'s demo twin\.$/,"Vous voyez maintenant le Twin de démo de $1.","تعرض الآن توأم $1 التجريبي."],
 [/^We sent a verification link to (.+)\. Open it to activate your account, then return here\.$/,"Nous avons envoyé un lien de vérification à $1. Ouvrez-le pour activer votre compte, puis revenez ici.","أرسلنا رابط تحقق إلى $1. افتحه لتفعيل حسابك، ثم عد إلى هنا."],
 [/^We sent a verification link\. Open it to activate your account, then return here\.$/,"Nous avons envoyé un lien de vérification. Ouvrez-le pour activer votre compte, puis revenez ici.","أرسلنا رابط تحقق. افتحه لتفعيل حسابك، ثم عد إلى هنا."],
@@ -2728,8 +2727,8 @@ var state = {
   appointment:{visitor:null},
   learnedWeek:{visitor:false}, learning:false,
   twinOpen:"affects", factorSel:0,
-  nfcLog:[
-    {time:"07:58", icon:"i-nfc", text:"Badge recognised at the station"},
+  workLog:[
+    {time:"07:58", icon:"i-phone", text:"Workday check-in logged"},
     {time:"08:04", icon:"i-drop", text:"Handwashing logged"},
     {time:"10:32", icon:"i-glove", text:"Gloves on — session started"},
     {time:"12:15", icon:"i-leaf", text:"Barrier-care break logged"}
@@ -3043,8 +3042,8 @@ function renderProfile(){
     row("i-share","blue","Shared with dermatologist","Only what you choose",state.consent.dermShare?"On":"Off","derm")+
   "</div>"+
 
-  '<p class="group-lbl">Connected</p><div class="rows">'+
-    row("i-nfc","lav","NFC station","Optional workplace badge","Connected","nfc")+
+  '<p class="group-lbl">Your app</p><div class="rows">'+
+    row("i-phone","lav","Workday check-in","Log washing, gloves and breaks in the app","In the app","worklog")+
     row("i-gear","peach","App settings","Your data, export &amp; reset","","settings")+
     row("i-compass","lav","Language","English · Français · العربية",LANG_META[currentLang].native,"language")+
   "</div>"+
@@ -3089,7 +3088,7 @@ function renderSheet(){
   else if(name==="history") sheetHistory();
   else if(name==="privacy") sheetPrivacy();
   else if(name==="derm") sheetDerm();
-  else if(name==="nfc") sheetNFC();
+  else if(name==="worklog") sheetWorklog();
   else if(name==="settings") sheetSettings();
 }
 
@@ -3221,23 +3220,23 @@ function sheetDerm(){
     (appt ? '<p class="small" style="margin-top:14px"><b>Requested: '+esc(appt)+'.</b> In this demo nothing is sent; in the real service the practice would confirm with you directly.</p>' : ""));
 }
 
-/* ---- NFC ---- */
-function sheetNFC(){
-  var log=state.nfcLog.map(function(l){
+/* ---- workday check-in ---- */
+function sheetWorklog(){
+  var log=state.workLog.map(function(l){
     return '<div class="log-item"><time>'+esc(l.time)+"</time>"+icon(l.icon)+"<span>"+esc(l.text)+"</span></div>";
   }).join("");
-  setSheet("NFC station",
-    '<p class="muted small">Tap a badge to log washing, gloves and breaks without a phone. The badge holds only a pseudonymous ID — no health data. Taking part is voluntary, and your employer sees anonymised group statistics only.</p>'+
-    '<button class="nfc-pad" id="nfcPad" data-action="nfc-scan">'+icon("i-nfc")+"<b>Tap badge</b><span>Simulate an NFC scan</span></button>"+
-    '<p class="small" style="text-align:center" id="nfcStatus"><span class="tag sage">Station connected</span> &nbsp;Ward air: 21.5°C · humidity 38%</p>'+
+  setSheet("Workday check-in",
+    '<p class="muted small">Log washing, gloves and breaks right here in the app — no extra hardware. Taking part is voluntary, and your employer sees anonymised group statistics only.</p>'+
+    '<button class="log-pad" id="logPad" data-action="worklog-start">'+icon("i-phone")+"<b>Log workday</b><span>One tap in the app</span></button>"+
+    '<p class="small" style="text-align:center" id="logStatus"><span class="tag sage">App check-in</span></p>'+
     '<span class="field-lbl">Log an activity</span>'+
     '<div class="act-grid">'+
-      '<button class="act" data-action="nfc-log" data-arg="Handwashing logged|i-drop">'+icon("i-drop")+"Handwashing</button>"+
-      '<button class="act" data-action="nfc-log" data-arg="Gloves on — session started|i-glove">'+icon("i-glove")+"Gloves on</button>"+
-      '<button class="act" data-action="nfc-log" data-arg="Barrier-care break logged|i-leaf">'+icon("i-leaf")+"Care break</button>"+
-      '<button class="act" data-action="nfc-log" data-arg="Disinfection logged|i-spark">'+icon("i-spark")+"Disinfection</button>"+
+      '<button class="act" data-action="worklog-log" data-arg="Handwashing logged|i-drop">'+icon("i-drop")+"Handwashing</button>"+
+      '<button class="act" data-action="worklog-log" data-arg="Gloves on — session started|i-glove">'+icon("i-glove")+"Gloves on</button>"+
+      '<button class="act" data-action="worklog-log" data-arg="Barrier-care break logged|i-leaf">'+icon("i-leaf")+"Care break</button>"+
+      '<button class="act" data-action="worklog-log" data-arg="Disinfection logged|i-spark">'+icon("i-spark")+"Disinfection</button>"+
     "</div>"+
-    '<p class="group-lbl">Today at the station</p><div class="card" style="padding:6px 18px">'+log+"</div>");
+    '<p class="group-lbl">Today\'s log</p><div class="card" style="padding:6px 18px">'+log+"</div>");
 }
 function nowTime(){
   var n=new Date();
@@ -3340,21 +3339,21 @@ document.addEventListener("click",function(e){
     el.setAttribute("aria-pressed", state.consent[arg] ? "true" : "false");
     toast(state.consent[arg] ? "Turned on. You can change this any time." : "Turned off. Your choice takes effect now.");
   }
-  else if(action==="nfc-scan"){
-    if(el.classList.contains("scanning")) return;
-    el.classList.add("scanning");
-    document.getElementById("nfcStatus").innerHTML='<span class="tag">Reading badge…</span>';
+  else if(action==="worklog-start"){
+    if(el.classList.contains("logging")) return;
+    el.classList.add("logging");
+    document.getElementById("logStatus").innerHTML='<span class="tag">Logging…</span>';
     setTimeout(function(){
-      state.nfcLog.push({time:nowTime(), icon:"i-nfc", text:"Badge recognised — "+p.first+"'s pseudonymous ID"});
-      if(state.sheet==="nfc") renderSheet();
-      toast("Badge recognised. No health data on the badge itself.");
+      state.workLog.push({time:nowTime(), icon:"i-phone", text:"Workday check-in logged"});
+      if(state.sheet==="worklog") renderSheet();
+      toast("Workday check-in logged in the app.");
     },1000);
   }
-  else if(action==="nfc-log"){
+  else if(action==="worklog-log"){
     var parts=arg.split("|");
-    state.nfcLog.push({time:nowTime(), icon:parts[1], text:parts[0]});
+    state.workLog.push({time:nowTime(), icon:parts[1], text:parts[0]});
     renderSheet();
-    toast("Logged at the station (demo).");
+    toast("Logged in the app (demo).");
   }
   else if(action==="export"){
     var data={profile:p.name, role:p.role, phototype:p.phototype, daysOfCheckins:daysLearned(p),
@@ -4189,7 +4188,7 @@ function renderRealProfile(){
       state.dermProfile?'<span data-no-i18n>'+esc(state.dermProfile.city||"")+'</span>':"","derm-profile")+
   '</div>':"")+
   '<p class="group-lbl">Connected &amp; data</p><div class="rows">'+
-    row("i-nfc","lav","NFC station","Simulated station, saved records","","nfc")+
+    row("i-phone","lav","Workday check-in","Log activities from your phone","","worklog")+
     row("i-gear","peach","Export, demo &amp; delete","Your data controls","","settings")+
   '</div><button class="btn btn-o" data-action="logout" style="margin-top:20px">Log out</button>'+
   '<p class="tiny" style="margin-top:20px;text-align:center">Your records are protected by row-level security: your account can access only its own rows. Employers never see individual skin records. Estimates are not a diagnosis.</p>'+'<p class="legal-links"><button type="button" data-action="legal" data-arg="privacy">Privacy Policy</button><span aria-hidden="true">·</span><button type="button" data-action="legal" data-arg="terms">Terms of Use</button></p>';
@@ -4319,18 +4318,18 @@ function renderRealSheet(name){
       '<button class="btn btn-p" type="submit">Change password</button></form>');
     return true;
   }
-  if(name==="nfc"){
-    var logs=state.realExposures.filter(function(r){return r.source==="nfc_station";}).slice(0,12);
-    setSheet("NFC station",'<p class="muted small">This simulates a station tap, then saves the activity to your private account. A real badge would hold only a pseudonymous ID — no health data. Employers see no individual records.</p>'+
-      '<button class="nfc-pad" id="nfcPad" data-action="nfc-scan">'+icon("i-nfc")+'<b>Tap badge</b><span>Simulate and save a scan</span></button>'+
-      '<p class="small" style="text-align:center" id="nfcStatus"><span class="tag sage">Simulated station ready</span></p>'+
+  if(name==="worklog"){
+    var logs=state.realExposures.filter(function(r){return r.source==="app_checkin";}).slice(0,12);
+    setSheet("Workday check-in",'<p class="muted small">Log washing, gloves and breaks from your phone. Each activity saves to your private account. Employers see no individual records.</p>'+
+      '<button class="log-pad" id="logPad" data-action="worklog-start">'+icon("i-phone")+'<b>Log workday</b><span>Save a check-in to your account</span></button>'+
+      '<p class="small" style="text-align:center" id="logStatus"><span class="tag sage">App check-in ready</span></p>'+
       '<span class="field-lbl">Log an activity</span><div class="act-grid">'+
-      '<button class="act" data-action="nfc-log" data-arg="Handwashing logged|i-drop">'+icon("i-drop")+'Handwashing</button>'+
-      '<button class="act" data-action="nfc-log" data-arg="Gloves on — session started|i-glove">'+icon("i-glove")+'Gloves on</button>'+
-      '<button class="act" data-action="nfc-log" data-arg="Barrier-care break logged|i-leaf">'+icon("i-leaf")+'Care break</button>'+
-      '<button class="act" data-action="nfc-log" data-arg="Disinfection logged|i-spark">'+icon("i-spark")+'Disinfection</button></div>'+
-      '<p class="group-lbl">Saved station records</p><div class="card" style="padding:6px 18px">'+
-      (logs.length?logs.map(function(r){return '<div class="log-item"><time>'+esc(fmtDate(r.created_at))+'</time>'+icon("i-nfc")+'<span>'+esc((r.detail&&r.detail.label)||r.kind)+'</span></div>';}).join(""):'<p class="muted small" style="padding:12px 0">No station records yet.</p>')+'</div>');
+      '<button class="act" data-action="worklog-log" data-arg="Handwashing logged|i-drop">'+icon("i-drop")+'Handwashing</button>'+
+      '<button class="act" data-action="worklog-log" data-arg="Gloves on — session started|i-glove">'+icon("i-glove")+'Gloves on</button>'+
+      '<button class="act" data-action="worklog-log" data-arg="Barrier-care break logged|i-leaf">'+icon("i-leaf")+'Care break</button>'+
+      '<button class="act" data-action="worklog-log" data-arg="Disinfection logged|i-spark">'+icon("i-spark")+'Disinfection</button></div>'+
+      '<p class="group-lbl">Saved workday records</p><div class="card" style="padding:6px 18px">'+
+      (logs.length?logs.map(function(r){return '<div class="log-item"><time>'+esc(fmtDate(r.created_at))+'</time>'+icon("i-phone")+'<span>'+esc((r.detail&&r.detail.label)||r.kind)+'</span></div>';}).join(""):'<p class="muted small" style="padding:12px 0">No workday records yet.</p>')+'</div>');
     return true;
   }
   if(name==="settings"){
@@ -4449,7 +4448,7 @@ async function exportRealData(){
 }
 async function saveExposureRecord(label,source){
   var res=await sb.from("exposure_records").insert({user_id:state.user.id,kind:label,
-    detail:{label:label,simulated_station:source==="nfc_station"},source:source}).select("*").single();
+    detail:{label:label,via_app:source==="app_checkin"},source:source}).select("*").single();
   if(res.error)throw res.error;
   state.realExposures.unshift(res.data);
 }
@@ -4463,7 +4462,7 @@ document.addEventListener("click",async function(e){
     "signup-role","derm-setup-done","derm-dir-scope","derm-dir-retry","derm-share-report",
     "prod-filter-clear","prod-fav","prod-compare-toggle","prod-open","prod-compare-open","prod-compare-clear","prod-plan",
     "prod-buy","prod-buy-locate","prod-buy-city","prod-buy-profile","prod-buy-again","prod-buy-back"].indexOf(action)>-1 ||
-    (state.mode==="real"&&["save-checkin","checkin-done","scenario","care","consent","export","nfc-scan","nfc-log","twin-acc","factor-node"].indexOf(action)>-1);
+    (state.mode==="real"&&["save-checkin","checkin-done","scenario","care","consent","export","worklog-start","worklog-log","twin-acc","factor-node"].indexOf(action)>-1);
   if(handled){e.preventDefault();e.stopPropagation();}
   try{
     if(action==="auth-screen"){showAuth(arg);}
@@ -4594,14 +4593,14 @@ document.addEventListener("click",async function(e){
       toast(consent[dbKey]?"Turned on and saved.":"Turned off and saved.");
     }
     else if(state.mode==="real"&&action==="export"){await exportRealData();}
-    else if(state.mode==="real"&&action==="nfc-scan"){
-      if(el.classList.contains("scanning"))return;
-      el.classList.add("scanning");
-      var status=document.getElementById("nfcStatus");if(status)status.innerHTML='<span class="tag">Reading badge…</span>';
+    else if(state.mode==="real"&&action==="worklog-start"){
+      if(el.classList.contains("logging"))return;
+      el.classList.add("logging");
+      var status=document.getElementById("logStatus");if(status)status.innerHTML='<span class="tag">Logging…</span>';
       await new Promise(function(r){setTimeout(r,700);});
-      await saveExposureRecord("Badge recognised at simulated station","nfc_station");
-      if(state.sheet==="nfc")renderSheet();
-      toast("Station scan saved to your account.");
+      await saveExposureRecord("Workday check-in logged","app_checkin");
+      if(state.sheet==="worklog")renderSheet();
+      toast("Workday check-in saved to your account.");
     }
     else if(state.mode==="real"&&action==="twin-acc"){
       state.twinOpen=state.twinOpen===arg?null:arg;renderRealTwin();
@@ -4609,8 +4608,8 @@ document.addEventListener("click",async function(e){
     else if(state.mode==="real"&&action==="factor-node"){
       state.factorSel=parseInt(arg,10);renderRealTwin();
     }
-    else if(state.mode==="real"&&action==="nfc-log"){
-      await saveExposureRecord(arg.split("|")[0],"nfc_station");
+    else if(state.mode==="real"&&action==="worklog-log"){
+      await saveExposureRecord(arg.split("|")[0],"app_checkin");
       renderSheet();toast("Activity saved to your account.");
     }
   }catch(err){
@@ -5830,9 +5829,9 @@ var TWIN_FACTORS=[
   simQ:"What if I spent less time outdoors?",
   hint:function(s){return s.work_environment==="Outdoors"?"Your profile says you mainly work outdoors.":null;}},
  {key:"occupational",group:"Daily activities",name:"Occupational exposure",short:"Work",icon:"i-brief",tile:"lav",
-  labels:[],recordKinds:["Badge recognised at simulated station","Badge recognised at the station"],
-  explain:"Your working environment shapes many exposures at once. Station taps help your twin see workday patterns.",
-  improve:"Use the NFC station (Profile → NFC station) or check in after workdays so work patterns can emerge.",
+  labels:[],recordKinds:["Workday check-in logged"],
+  explain:"Your working environment shapes many exposures at once. Workday check-ins in the app help your twin see workday patterns.",
+  improve:"Use the workday check-in (Profile → Workday check-in) or check in after workdays so work patterns can emerge.",
   simQ:"What if my workday included protective breaks?",
   hint:function(s){return (s.occupation||s.work_environment)?("Your profile: "+[s.occupation,s.work_environment].filter(Boolean).join(" · ")+"."):null;}},
  {key:"sleep",group:"Personal factors",name:"Sleep",short:"Sleep",icon:"i-moon",tile:"lav",
@@ -5911,10 +5910,10 @@ function buildVisitorDays(startOffset,count,seed,prev){
     else if(ex.indexOf("Poor sleep")>-1&&ex.indexOf("Stressful day")>-1&&r<0.30)feeling="redness";
     else if(r<0.10)feeling=rnd()<0.5?"dry_tight":"different";
     out.push({date:date,feeling:feeling,intensity:feeling==="normal"?null:(rnd()<0.6?1:2),exposures:ex,note:""});
-    if(wash)records.push({date:date,kind:"Handwashing logged",source:"nfc_station"});
-    if(gloves)records.push({date:date,kind:"Gloves on — session started",source:"nfc_station"});
-    if(dis)records.push({date:date,kind:"Disinfection logged",source:"nfc_station"});
-    if(rnd()<0.7)records.push({date:date,kind:"Badge recognised at simulated station",source:"nfc_station"});
+    if(wash)records.push({date:date,kind:"Handwashing logged",source:"app_checkin"});
+    if(gloves)records.push({date:date,kind:"Gloves on — session started",source:"app_checkin"});
+    if(dis)records.push({date:date,kind:"Disinfection logged",source:"app_checkin"});
+    if(rnd()<0.7)records.push({date:date,kind:"Workday check-in logged",source:"app_checkin"});
     prev=ex;
   }
   return {checkins:out,records:records,lastExposures:prev};
@@ -5953,7 +5952,7 @@ function realDataset(){
       exposures:Array.isArray(r.exposures)?r.exposures:[],note:r.note||""};
   }).sort(function(a,b){return a.date<b.date?-1:1;});
   var records=(state.realExposures||[]).map(function(r){
-    return {date:String(r.created_at).slice(0,10),kind:r.kind,source:r.source};
+    return {date:String(r.created_at).slice(0,10),kind:["Handwashing logged","Gloves on — session started","Barrier-care break logged","Disinfection logged","Workday check-in logged"].indexOf(r.kind)>-1?r.kind:"Workday check-in logged",source:r.source};
   });
   var created=(state.profile&&state.profile.created_at)||(state.skinProfile&&state.skinProfile.created_at)||null;
   return {checkins:checkins,records:records,profileCreated:created?String(created).slice(0,10):null,
@@ -6218,7 +6217,7 @@ function factorDetailHTML(f,a,ds){
       "<div class=\"stat-box\"><b>"+(f.count?pct(f.rate):"—")+"</b><span>Not-normal same day</span></div>"+
       "<div class=\"stat-box\"><b>"+(f.nextRate===null?"—":pct(f.nextRate))+"</b><span>Not-normal next morning</span></div>"+
     "</div>"+
-    (f.records?'<p class="small muted">Also recorded '+f.records+" time"+(f.records===1?"":"s")+" at the station / in exposure records.</p>":"")+
+    (f.records?'<p class="small muted">Also recorded '+f.records+" time"+(f.records===1?"":"s")+" in the app / in exposure records.</p>":"")+
     '<p class="small muted" style="margin-top:8px"><b style="color:var(--ink)">Confidence:</b> '+esc(f.confidence)+
     ". Correlation in your reports is not causation — other things change on the same days, and small numbers can mislead.</p>"+
     (obs?'<p class="group-lbl" style="margin:16px 0 2px">Recent observations</p><div class="obs-list">'+obs+"</div>"
@@ -6407,8 +6406,8 @@ renderProfile=function(){
     row("i-steth","blue","Dermatologists near you","Verified dermatologists in your city and country","","derm-directory")+
   "</div>"+
 
-  '<p class="group-lbl">Connected</p><div class="rows">'+
-    row("i-nfc","lav","NFC station","Optional workplace badge","Connected","nfc")+
+  '<p class="group-lbl">Your app</p><div class="rows">'+
+    row("i-phone","lav","Workday check-in","Log washing, gloves and breaks in the app","In the app","worklog")+
     row("i-gear","peach","App settings","Your data, export &amp; reset","","settings")+
     row("i-compass","lav","Language","English · Français · العربية",LANG_META[currentLang].native,"language")+
   "</div>"+
@@ -6699,7 +6698,7 @@ en:{
  intensityAvg:"Average reported intensity: {x} of 3, when reported.",
  recent:"Most recent entries", colDate:"Date", colFeeling:"How skin felt", colDetail:"Exposures & notes",
  exposures:"Exposures", expMention:"{name} — mentioned in {n} check-ins",
- station:"{name} — {n} station records", noExp:"No exposures recorded yet.",
+ worklog:"{name} — {n} app check-in records", noExp:"No exposures recorded yet.",
  patterns:"Patterns observed",
  patTitle:"{factor} and how the skin feels",
  patNext:"The morning after days mentioning {factor}, skin felt not-normal {x} of {y} times ({pct}%), compared with {base}% across all check-ins.",
@@ -6739,7 +6738,7 @@ fr:{
  intensityAvg:"Intensité moyenne signalée : {x} sur 3, lorsqu'elle est indiquée.",
  recent:"Entrées les plus récentes", colDate:"Date", colFeeling:"Sensation de la peau", colDetail:"Expositions et notes",
  exposures:"Expositions", expMention:"{name} — mentionné dans {n} bilans",
- station:"{name} — {n} enregistrements à la station", noExp:"Aucune exposition enregistrée pour le moment.",
+ worklog:"{name} — {n} enregistrements dans l'application", noExp:"Aucune exposition enregistrée pour le moment.",
  patterns:"Tendances observées",
  patTitle:"{factor} et les sensations de la peau",
  patNext:"Le matin suivant les journées mentionnant {factor}, la peau ne se sentait pas normale {x} fois sur {y} ({pct} %), contre {base} % sur l'ensemble des bilans.",
@@ -6779,7 +6778,7 @@ ar:{
  intensityAvg:"متوسط الشدة المُبلّغ عنها: {x} من 3، عند الإبلاغ عنها.",
  recent:"أحدث الإدخالات", colDate:"التاريخ", colFeeling:"إحساس البشرة", colDetail:"التعرّضات والملاحظات",
  exposures:"التعرّضات", expMention:"{name} — ذُكر في {n} تقريراً",
- station:"{name} — {n} سجلاً في المحطة", noExp:"لا توجد تعرّضات مسجّلة بعد.",
+ worklog:"{name} — {n} سجلاً في التطبيق", noExp:"لا توجد تعرّضات مسجّلة بعد.",
  patterns:"الأنماط الملاحظة",
  patTitle:"{factor} وإحساس البشرة",
  patNext:"في الصباح التالي للأيام التي ذُكر فيها {factor}، لم تشعر البشرة بأنها طبيعية {x} من {y} مرة ({pct}٪)، مقارنة بـ {base}٪ في جميع التقارير.",
@@ -6909,7 +6908,7 @@ function dermReportModel(){
   var kinds={};
   (ds.records||[]).forEach(function(r){ kinds[r.kind]=(kinds[r.kind]||0)+1; });
   Object.keys(kinds).sort(function(x,y){return kinds[y]-kinds[x];}).slice(0,4)
-    .forEach(function(k){ expBullets.push(fill(rs("station"),{name:t(k),n:kinds[k]})); });
+    .forEach(function(k){ expBullets.push(fill(rs("worklog"),{name:t(k),n:kinds[k]})); });
   sections.push({title:rs("exposures"),
     bullets:expBullets.length?expBullets:null,
     paras:expBullets.length?[]:[rs("noExp")]});
