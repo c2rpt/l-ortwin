@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ortwin Admin — Dermatologist verification</title>
+<title>L’Ortwin Admin — Dermatologist verification</title>
 <script>
 /* Theme: saved choice wins, otherwise follow the system. */
 (function(){try{
@@ -180,7 +180,7 @@
 <header>
   <div class="bar">
     <div class="logo" aria-hidden="true"></div>
-    <div class="brand">ORTWIN<small>ADMIN</small></div>
+    <div class="brand">L’ORTWIN<small>ADMIN</small></div>
     <div class="spacer"></div>
     <div class="who hidden" id="who"></div>
     <button class="btn small" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
@@ -194,7 +194,7 @@
   <section id="loginView" class="hidden">
     <div class="card center-card">
       <h1>Admin sign in</h1>
-      <p class="sub">Review and verify dermatologist applications for Ortwin.</p>
+      <p class="sub">Review and verify dermatologist applications for L’Ortwin.</p>
       <form id="loginForm">
         <label for="email">Email</label>
         <input type="email" id="email" autocomplete="email" required>
@@ -203,9 +203,9 @@
         <button class="btn primary" id="loginBtn" type="submit">Sign in</button>
         <div class="error" id="loginError" role="alert"></div>
       </form>
-      <p class="note">Use the email + password of an Ortwin account that has admin
+      <p class="note">Use the email + password of an L’Ortwin account that has admin
         access. If you normally sign in with Google, set a password for your account
-        in the Ortwin app first, then use it here.</p>
+        in the L’Ortwin app first, then use it here.</p>
       <p class="note">Access is enforced by the database (row-level security), not
         just this page — a non-admin account cannot read applications or documents,
         even with this file.</p>
@@ -215,7 +215,7 @@
   <section id="deniedView" class="hidden">
     <div class="card center-card">
       <h1>No admin access</h1>
-      <p class="sub">This account is signed in, but it is not an Ortwin admin.
+      <p class="sub">This account is signed in, but it is not an L’Ortwin admin.
         Ask the Owner or a Senior Admin to promote your account, then sign in again.</p>
       <button class="btn primary" id="deniedSignOut" type="button">Sign out</button>
     </div>
@@ -699,7 +699,7 @@ function openDeleteModal(u){
   var expected = u.username || "DELETE";
   pendingDelete = { user: u, expected: expected, label: label };
   $("deleteTitle").textContent = "Delete " + label + "?";
-  $("deleteText").textContent = "You are about to permanently delete the Ortwin account of " + label + ".";
+  $("deleteText").textContent = "You are about to permanently delete the L’Ortwin account of " + label + ".";
   $("deleteConfirmLabel").textContent = u.username
     ? "Type the username (" + u.username + ") to confirm"
     : "Type DELETE to confirm";
@@ -805,7 +805,7 @@ $("usersBody").addEventListener("click", async function(e){
       ? "Make " + label + " an Admin?\n\nThey will be able to sign in here, " +
         "review dermatologist applications and documents, and approve/reject doctors."
       : "Remove Admin access from " + label + "?\n\nThey will immediately lose " +
-        "access to this admin site. Their Ortwin account stays unchanged.";
+        "access to this admin site. Their L’Ortwin account stays unchanged.";
     done = makeAdmin ? "✓ " + label + " is now an Admin."
                      : label + " is no longer an Admin.";
   } else if (action === "promote-senior" || action === "demote-senior") {
@@ -818,7 +818,7 @@ $("usersBody").addEventListener("click", async function(e){
       ? "Make " + label + " a Senior Admin?\n\nSenior Admins can promote/remove " +
         "Admins and delete regular user accounts. Only you, the Owner, can undo this."
       : "Remove Senior Admin from " + label + "?\n\nThey will lose Senior Admin " +
-        "powers immediately. Their Ortwin account stays unchanged.";
+        "powers immediately. Their L’Ortwin account stays unchanged.";
     done = makeSenior ? "◆ " + label + " is now a Senior Admin."
                       : label + " is no longer a Senior Admin.";
   } else return;
